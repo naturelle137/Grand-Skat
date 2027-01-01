@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#1A100A</color>
+    <style name="Theme.GrandSkat" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorAccent">#E0A94A</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

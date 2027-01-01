@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: EUPL-1.2
+name: Fehler melden / Bug report
+description: Etwas funktioniert nicht wie erwartet. / Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: >-
+        Was hast du getan, was ist passiert und was hast du erwartet? Bildschirmfotos helfen.
+        / What did you do, what happened and what did you expect? Screenshots help.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Spielmodus / Game mode
+      options:
+        - Classic
+        - Mephisto
+        - God Mode
+        - Nicht im Spiel / Not in a game
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Spiel / Game
+      description: >-
+        Bei Fehlern in Regeln oder Abrechnung: Reizwert, Spiel, Ansagen, Punkte.
+        / For mistakes in rules or scoring: bid, game, announcements, score.
+      placeholder: 48, Grand Hand, Schneider angesagt / announced, +120
+  - type: input
+    id: device
+    attributes:
+      label: Gerät / Device
+      placeholder: Samsung Galaxy Tab A8
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android-Version / Android version
+      placeholder: "14"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App-Version / App version
+      placeholder: 0.1.0
+    validations:
+      required: true

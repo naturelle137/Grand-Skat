@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: EUPL-1.2
+# Rust version of CI and releases; the minimum is `rust-version` in Cargo.toml.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
+targets = ["aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android"]

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: EUPL-1.2
+[package]
+name = "grand-skat-engine"
+description = "Game sessions, scoring and computer players of Grand-Skat"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "EUPL-1.2"
+repository = "https://github.com/naturelle137/Grand-Skat"
+publish = false
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+# Rules, search and the neural card play come unchanged from Grand-Coach.
+# Raise the revision in all four lines together and copy the matching model.
+[dependencies]
+skat-core = { git = "https://github.com/naturelle137/grand-coach", rev = "6d842498c9313de81cea7e23f0f62bc7f0d79320", features = ["serde"] }
+skat-analysis = { git = "https://github.com/naturelle137/grand-coach", rev = "6d842498c9313de81cea7e23f0f62bc7f0d79320" }
+skat-nn = { git = "https://github.com/naturelle137/grand-coach", rev = "6d842498c9313de81cea7e23f0f62bc7f0d79320" }
+skat-ai = { git = "https://github.com/naturelle137/grand-coach", rev = "6d842498c9313de81cea7e23f0f62bc7f0d79320" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.21", default-features = false }
+
+[lints.rust]
+missing_docs = "warn"
+
+# The search crates gain from one unit; the tensor crates only take minutes.
+[profile.release]
+lto = "thin"
+
+[profile.release.package.skat-core]
+codegen-units = 1
+
+[profile.release.package.skat-analysis]
+codegen-units = 1
+
+# Optimised, but quick to rebuild: tests and emulator builds.
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[profile.test]
+opt-level = 2
+debug = "line-tables-only"
