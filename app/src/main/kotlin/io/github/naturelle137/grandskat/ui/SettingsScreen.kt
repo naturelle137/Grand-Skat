@@ -71,6 +71,14 @@ fun SettingsScreen(settings: Settings, onChange: (Settings) -> Unit, onBack: () 
                         { onChange(settings.copy(confirmCard = it)) },
                     )
                 }
+                Panel(Modifier.fillMaxWidth()) {
+                    Toggle(
+                        stringResource(R.string.check_updates),
+                        stringResource(R.string.check_updates_hint),
+                        settings.checkUpdates,
+                        { onChange(settings.copy(checkUpdates = it)) },
+                    )
+                }
             }
         }
     }

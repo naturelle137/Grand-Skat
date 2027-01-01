@@ -21,6 +21,8 @@ data class Settings(
     val speed: Speed = Speed.NORMAL,
     /** First tap raises a card, the second plays it. */
     val confirmCard: Boolean = false,
+    /** Looks for a new version once a day. */
+    val checkUpdates: Boolean = true,
     /** Last choice on the "new game" screen. */
     val table: Config = Config(),
 )
@@ -39,6 +41,18 @@ class Store(context: Context) {
     var lesson: Int
         get() = prefs.getInt("lesson", 0)
         set(value) = prefs.edit().putInt("lesson", value).apply()
+
+    /** A newer version found earlier, kept for starts without internet. */
+    var update: Update?
+        get() = prefs.getString("update", null)
+            ?.let { runCatching { EngineJson.decodeFromString<Update>(it) }.getOrNull() }
+            ?.takeIf { Updates.isNewer(it.version) }
+        set(value) = prefs.edit().putString("update", value?.let(EngineJson::encodeToString)).apply()
+
+    /** When GitHub last answered, in milliseconds since 1970. */
+    var checked: Long
+        get() = prefs.getLong("checked", 0)
+        set(value) = prefs.edit().putLong("checked", value).apply()
 
     /** The running series as written by the engine. */
     var series: String?

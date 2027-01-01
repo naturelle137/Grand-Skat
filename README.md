@@ -9,8 +9,8 @@
 ## Deutsch
 
 Skat am Kneipentisch gegen Gerda und Hinnerk: geben, reizen, spielen – sonst nichts. Keine
-Werbung, kein Konto, kein Internet. Grand Skat läuft auf Handys und Tablets ab Android 8 und ist
-bewusst sparsam, damit auch ältere Geräte Spaß machen.
+Werbung, kein Konto; ins Internet geht es nur für die Suche nach Updates. Grand Skat läuft auf
+Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Geräte Spaß machen.
 
 ### Drei Arten zu spielen
 
@@ -48,7 +48,9 @@ Wer Skat kann, lässt es einfach links liegen: Im Spiel redet dir niemand rein.
    es für diese Quelle.
 3. Starte Grand Skat.
 
-Eine neuere Version installierst du einfach darüber, Einstellungen und Serie bleiben erhalten.
+Gibt es eine neuere Version, zeigt Grand Skat oben auf dem Startbildschirm einen Knopf zum
+Herunterladen. Installiere sie einfach darüber, Einstellungen und Serie bleiben erhalten. Die tägliche
+Suche bei GitHub lässt sich in den Einstellungen abschalten.
 
 ### Mitmachen
 
@@ -75,8 +77,8 @@ Der Code steht unter der [EUPL-1.2](LICENSE), Bilder, Texte und das Modell der C
 ## English
 
 Skat at a pub table against Gerda and Hinnerk: deal, bid, play – and nothing else. No ads, no
-account, no internet. Grand Skat runs on phones and tablets with Android 8 or newer and is
-deliberately light, so that older devices are fun, too.
+account; it only goes online to look for updates. Grand Skat runs on phones and tablets with
+Android 8 or newer and is deliberately light, so that older devices are fun, too.
 
 ### Three ways to play
 
@@ -114,7 +116,9 @@ Skat, just ignore it: nobody talks you through your game.
    this source.
 3. Start Grand Skat.
 
-Install a newer version right over the old one; your settings and your series are kept.
+When there is a newer version, Grand Skat shows a download button at the top of the home screen.
+Install it right over the old one; your settings and your series are kept. The daily look at GitHub
+can be switched off in the settings.
 
 ### Joining in
 

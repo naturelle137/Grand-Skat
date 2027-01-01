@@ -18,6 +18,8 @@ import java.security.SecureRandom
 
 enum class Screen { HOME, SETUP, TABLE, TUTORIAL, SETTINGS, ABOUT }
 
+enum class UpdateCheck { IDLE, RUNNING, UP_TO_DATE, FAILED }
+
 /** Navigation, settings and the life of the running series. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = Store(app)
@@ -42,6 +44,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Lesson of the tutorial. */
     var lesson by mutableIntStateOf(store.lesson)
+        private set
+
+    /** A newer version to download. */
+    var update by mutableStateOf(store.update)
+        private set
+
+    var updateCheck by mutableStateOf(UpdateCheck.IDLE)
         private set
 
     val screen get() = stack.last()
@@ -138,6 +147,32 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         table = null
     }
 
+    /** Once a day, unless the player switched it off; without an answer again at the next start. */
+    fun checkUpdatesDaily() {
+        val age = System.currentTimeMillis() - store.checked
+        // A negative age: the clock was wrong.
+        if (settings.checkUpdates && age !in 0 until DAY) checkUpdates(silent = true)
+    }
+
+    /** A [silent] check does not report a failure. */
+    fun checkUpdates(silent: Boolean = false) {
+        if (updateCheck == UpdateCheck.RUNNING) return
+        updateCheck = UpdateCheck.RUNNING
+        viewModelScope.launch {
+            val answer = Updates.newest()
+            answer.onSuccess {
+                update = it
+                store.update = it
+                store.checked = System.currentTimeMillis()
+            }
+            updateCheck = when {
+                answer.isSuccess -> UpdateCheck.UP_TO_DATE
+                silent -> UpdateCheck.IDLE
+                else -> UpdateCheck.FAILED
+            }
+        }
+    }
+
     fun onForeground() {
         if (screen == Screen.TABLE) table?.resume()
         if (screen == Screen.SETUP) next?.prepare(next = false)
@@ -152,5 +187,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         Engine.stop()
         table?.close()
         next?.close()
+    }
+
+    private companion object {
+        const val DAY = 24 * 60 * 60 * 1000L
     }
 }
