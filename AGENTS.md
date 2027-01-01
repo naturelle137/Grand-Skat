@@ -11,7 +11,8 @@ All other docs: English, for agents, current state only, no more than necessary.
 - Greenhorn, Easy: Grand-Coach classic AI. Medium, Hard: Grand-Coach card-play network.
 - Defaults: German, French four-colour deck, Seeger-Fabian, Kontra/Re on, Bock off.
 - Reference device: Galaxy Tab A 2016 (SM-T580): Android 8.1, 32-bit ARM, 8 × Cortex-A53, 2 GB,
-  1920 × 1200. Every change must stay fluid there. No network permission.
+  1920 × 1200. Every change must stay fluid there. The network is only
+  for the update check (`Updates.kt`); the game must work without it.
 
 ## Structure
 - `engine/`: Rust, owns rules, series, scoring, saved state and opponents. Kotlin sends action
@@ -42,3 +43,4 @@ Dependencies: `scripts/notices.py`. New files from others: `docs/third-party.md`
    `./gradlew :app:lintRelease :app:assembleRelease`; the APK must hold `lib/arm64-v8a` and
    `lib/armeabi-v7a`.
 4. Tag `vX.Y.Z`, GitHub release with `Grand-Skat-X.Y.Z.apk` and its SHA-256, notes German first.
+   Installed apps find updates by this tag and the `.apk` asset; pre-releases count, drafts do not.

@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         model.onForeground()
+        model.checkUpdatesDaily()
     }
 
     override fun onStop() {
@@ -99,7 +100,13 @@ private fun App(model: AppViewModel, touches: () -> Int, onLanguage: () -> Unit)
     CardArt.Load()
     if (model.screen == Screen.TABLE || model.screen == Screen.TUTORIAL) KeepScreenOn(touches)
     when (model.screen) {
-        Screen.HOME -> HomeScreen(model.canContinue, model::setUp, model::resume, model::open)
+        Screen.HOME -> HomeScreen(
+            model.canContinue,
+            model.update.takeIf { model.settings.checkUpdates },
+            model::setUp,
+            model::resume,
+            model::open,
+        )
         Screen.SETUP -> SetupScreen(model.mode, model.settings.table, model.canContinue, model::choose, model::start, back)
         Screen.TABLE -> model.table?.let { table ->
             key(table) {
@@ -119,6 +126,6 @@ private fun App(model: AppViewModel, touches: () -> Int, onLanguage: () -> Unit)
             model.change(it)
             if (it.language != language) onLanguage()
         }, back)
-        Screen.ABOUT -> AboutScreen(back)
+        Screen.ABOUT -> AboutScreen(model.update, model.updateCheck, { model.checkUpdates() }, back)
     }
 }

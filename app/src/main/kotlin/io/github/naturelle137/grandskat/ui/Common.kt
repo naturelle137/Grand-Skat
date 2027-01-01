@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 package io.github.naturelle137.grandskat.ui
 
+import android.content.ActivityNotFoundException
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.naturelle137.grandskat.R
+import io.github.naturelle137.grandskat.Update
 
 private val buttonShape = RoundedCornerShape(14.dp)
 private val panelShape = RoundedCornerShape(18.dp)
@@ -112,6 +115,36 @@ fun SkatButton(
             textAlign = TextAlign.Center,
         )
     }
+}
+
+/** Opens a link in the browser. */
+@Composable
+fun rememberOpenLink(): (String) -> Unit {
+    val links = LocalUriHandler.current
+    return remember(links) {
+        {
+            try {
+                links.openUri(it)
+            } catch (_: IllegalArgumentException) {
+                // No browser on this device.
+            } catch (_: ActivityNotFoundException) {
+                // The same on older versions.
+            }
+        }
+    }
+}
+
+/** Downloads the APK of a newer version with the browser. */
+@Composable
+fun UpdateButton(update: Update, modifier: Modifier = Modifier) {
+    val open = rememberOpenLink()
+    SkatButton(
+        stringResource(R.string.update_download, update.version),
+        { open(update.url) },
+        modifier,
+        primary = true,
+        icon = R.drawable.ic_download,
+    )
 }
 
 /** Round icon button with a large touch target. */

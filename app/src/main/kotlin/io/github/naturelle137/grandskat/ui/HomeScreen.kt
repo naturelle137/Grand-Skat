@@ -31,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.naturelle137.grandskat.R
 import io.github.naturelle137.grandskat.Screen
+import io.github.naturelle137.grandskat.Update
 import io.github.naturelle137.grandskat.engine.LEFT
 import io.github.naturelle137.grandskat.engine.Mode
 import io.github.naturelle137.grandskat.engine.RIGHT
@@ -38,7 +39,13 @@ import io.github.naturelle137.grandskat.ui.table.HeldCards
 
 /** The three ways to play and everything around them. */
 @Composable
-fun HomeScreen(canContinue: Boolean, onMode: (Mode) -> Unit, onContinue: () -> Unit, onOpen: (Screen) -> Unit) {
+fun HomeScreen(
+    canContinue: Boolean,
+    update: Update?,
+    onMode: (Mode) -> Unit,
+    onContinue: () -> Unit,
+    onOpen: (Screen) -> Unit,
+) {
     val metrics = LocalMetrics.current
     Box(Modifier.fillMaxSize()) {
         Backdrop(Scene.PUB, dim = 0.55f)
@@ -59,6 +66,7 @@ fun HomeScreen(canContinue: Boolean, onMode: (Mode) -> Unit, onContinue: () -> U
                     fontSize = metrics.title * 1.5f,
                     lineHeight = metrics.title * 1.6f,
                 )
+                if (update != null) UpdateButton(update, Modifier.padding(end = metrics.gap))
                 IconAction(R.drawable.ic_settings, stringResource(R.string.settings), { onOpen(Screen.SETTINGS) })
                 IconAction(R.drawable.ic_info, stringResource(R.string.about), { onOpen(Screen.ABOUT) })
             }
