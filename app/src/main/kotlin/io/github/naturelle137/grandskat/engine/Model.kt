@@ -93,6 +93,7 @@ data class Legal(
     val kontraQuestion: Boolean,
     val reQuestion: Boolean,
     val concede: Boolean,
+    val offer: Boolean,
 )
 
 @Serializable
@@ -205,6 +206,7 @@ enum class EventKind {
     @SerialName("concede") CONCEDE,
     @SerialName("agree") AGREE,
     @SerialName("refuse") REFUSE,
+    @SerialName("offer") OFFER,
     @SerialName("finish") FINISH,
 }
 

@@ -395,6 +395,7 @@ private fun spoken(event: TableEvent, view: TableView): String = when (event.kin
     EventKind.RE -> stringResource(R.string.say_re)
     EventKind.NO_RE -> stringResource(R.string.say_no_re)
     EventKind.AGREE -> stringResource(if (view.declarer == HUMAN) R.string.say_accept else R.string.say_agree)
+    EventKind.OFFER -> stringResource(R.string.say_offer)
     EventKind.REFUSE -> stringResource(R.string.say_refuse)
     else -> "…"
 }

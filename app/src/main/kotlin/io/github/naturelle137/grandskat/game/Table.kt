@@ -154,7 +154,7 @@ class Table(
 
     private suspend fun ask(): String? {
         // Nothing to decide with the last card.
-        if (view.phase == Phase.PLAY && view.hand.size == 1 && !view.legal.run { kontra || kontraQuestion || reQuestion }) {
+        if (view.phase == Phase.PLAY && view.hand.size == 1 && !view.legal.run { kontra || kontraQuestion || reQuestion || offer }) {
             pause(CARD)
             return "play:${view.hand.single()}"
         }
@@ -216,7 +216,7 @@ class Table(
                     tricks = next.tricks
                 }
                 EventKind.REVEAL, EventKind.FINISH, EventKind.CONCEDE -> Unit
-                EventKind.AGREE, EventKind.REFUSE -> {
+                EventKind.OFFER, EventKind.AGREE, EventKind.REFUSE -> {
                     // One after the other: two long answers do not fit side by side.
                     event.player?.let { speech = mapOf(it to Speech(event, ++serial)) }
                     pause(ANSWER)

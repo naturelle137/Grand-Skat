@@ -102,7 +102,7 @@ pub struct Record {
 pub struct TableEvent {
     /// Kind: `bid`, `hold`, `pass`, `won`, `passedOut`, `hand`, `take`,
     /// `discard`, `announce`, `kontra`, `noKontra`, `re`, `noRe`, `reveal`,
-    /// `card`, `trick`, `concede`, `agree`, `refuse` or `finish`.
+    /// `card`, `trick`, `concede`, `agree`, `refuse`, `offer` or `finish`.
     pub kind: &'static str,
     /// Acting player (for `trick` its winner).
     pub player: Option<usize>,
@@ -110,6 +110,17 @@ pub struct TableEvent {
     pub value: u16,
     /// Cards of a `card` or `trick`, in play order.
     pub cards: Vec<u8>,
+}
+
+/// The computer players' offer to make the human declarer a present of the
+/// game; once per game.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+enum Offer {
+    /// The human has to answer; what the game would count.
+    Open(Stage),
+    Declined,
+    Accepted,
 }
 
 /// A running series.
@@ -123,10 +134,11 @@ pub struct Session {
     records: Vec<Record>,
     /// Games of Bock rounds still to play, the current one included.
     bock_left: u32,
-    /// The human gave the current game up, and how high it counts.
+    /// The current game was given up, and how high it counts.
     conceded: Option<Stage>,
     /// Trick in which the others last refused that.
     refused: Option<usize>,
+    offer: Option<Offer>,
     version: u32,
 }
 
@@ -143,6 +155,8 @@ struct Save {
     conceded: Option<Stage>,
     #[serde(default)]
     refused: Option<usize>,
+    #[serde(default)]
+    offer: Option<Offer>,
 }
 
 /// SplitMix64 step; separates the streams derived from one series seed.
@@ -183,6 +197,7 @@ impl Session {
             bock_left: 0,
             conceded: None,
             refused: None,
+            offer: None,
             version: 0,
         }
     }
@@ -250,6 +265,9 @@ impl Session {
         if self.conceded.is_some() {
             return None;
         }
+        if self.has_offer() {
+            return Some(HUMAN);
+        }
         let dealer = self.dealer();
         self.game.current_seat().map(|s| player_of(s, dealer))
     }
@@ -257,14 +275,74 @@ impl Session {
     /// The settled game, played out or given up.
     pub fn result(&self) -> Option<GameResult> {
         match self.conceded {
-            Some(stage) => concede::result(&self.game, seat_of(HUMAN, self.dealer()), stage),
+            Some(stage) => {
+                // A defender gave it up unless the human declared and gave in.
+                let giver = match self.is_gift() {
+                    true => HUMAN + 1,
+                    false => HUMAN,
+                };
+                concede::result(&self.game, seat_of(giver, self.dealer()), stage)
+            }
             None => self.game.result().copied(),
         }
     }
 
-    /// The human gave up the current game.
+    /// The current game was given up.
     pub fn is_conceded(&self) -> bool {
         self.conceded.is_some()
+    }
+
+    /// The human declarer got the current game as a present.
+    pub fn is_gift(&self) -> bool {
+        self.offer == Some(Offer::Accepted)
+    }
+
+    /// The human has to answer an offer of the computer players.
+    pub fn has_offer(&self) -> bool {
+        matches!(self.offer, Some(Offer::Open(_)))
+    }
+
+    /// The computer players may offer the human declarer the game: before the
+    /// first of them plays to a trick, and if they have not done so yet.
+    pub fn can_offer(&self) -> bool {
+        let human = seat_of(HUMAN, self.dealer());
+        let trick = self.game.current_trick();
+        self.offer.is_none()
+            && self.game.declarer() == Some(human)
+            && self.current().is_some_and(|p| p != HUMAN)
+            && self.game.phase() == Phase::Spiel
+            && (1..9).contains(&self.game.tricks().len())
+            && (trick.is_empty() || trick.len() == 1 && trick.leader == Some(human))
+    }
+
+    /// Both computer players, `first` and then the other, offer the human the
+    /// game, which would count `stage`.
+    pub fn offer(&mut self, first: usize, stage: Stage) -> Result<Vec<TableEvent>, String> {
+        if !self.can_offer() || !(1..3).contains(&first) {
+            return Err("no offer is possible now".into());
+        }
+        self.offer = Some(Offer::Open(stage));
+        self.version += 1;
+        Ok(vec![
+            said("offer", Some(first)),
+            said("agree", Some(3 - first)),
+        ])
+    }
+
+    /// The human takes the offered game or plays on.
+    pub fn reply(&mut self, accept: bool) -> Result<Vec<TableEvent>, String> {
+        let Some(Offer::Open(stage)) = self.offer else {
+            return Err("nothing was offered".into());
+        };
+        self.version += 1;
+        if !accept {
+            self.offer = Some(Offer::Declined);
+            return Ok(Vec::new());
+        }
+        self.offer = Some(Offer::Accepted);
+        self.conceded = Some(stage);
+        self.settle();
+        Ok(vec![said("finish", None)])
     }
 
     /// The human may offer to give up: on turn in card play with a choice
@@ -272,6 +350,7 @@ impl Session {
     pub fn can_concede(&self) -> bool {
         let question = |a: &Action| matches!(a, Action::KeinKontra | Action::Re | Action::KeinRe);
         self.current() == Some(HUMAN)
+            && !self.has_offer()
             && self.game.phase() == Phase::Spiel
             && self.game.tricks().len() < 9
             && self.refused != Some(self.game.tricks().len())
@@ -283,12 +362,6 @@ impl Session {
         if !self.can_concede() {
             return Err("giving up is not possible now".into());
         }
-        let said = |kind, player| TableEvent {
-            kind,
-            player,
-            value: 0,
-            cards: vec![],
-        };
         let mut events = vec![said("concede", Some(HUMAN))];
         events.extend(answer.refused.iter().map(|&p| said("refuse", Some(p))));
         events.extend(answer.agreed.map(|p| said("agree", Some(p))));
@@ -320,6 +393,9 @@ impl Session {
         if self.conceded.is_some() {
             return Err("the game was given up".into());
         }
+        if self.has_offer() {
+            return Err("the offer needs an answer".into());
+        }
         let events = self.game.apply(action).map_err(|e| format!("{e:?}"))?;
         self.history.push(action);
         self.version += 1;
@@ -330,11 +406,18 @@ impl Session {
         Ok(events.iter().map(|e| table_event(e, dealer)).collect())
     }
 
-    /// [`Session::act`] for the text form, or [`Session::concede`] for an
-    /// answer as `concede:` and JSON.
+    /// [`Session::act`] for the text form; also `concede:` and an answer as
+    /// JSON, `offer:` with player and stage as JSON, `accept` and `decline`.
     pub fn act_text(&mut self, action: &str) -> Result<Vec<TableEvent>, String> {
         if let Some(answer) = action.strip_prefix("concede:") {
             return self.concede(&serde_json::from_str(answer).map_err(|e| e.to_string())?);
+        }
+        if let Some(offer) = action.strip_prefix("offer:") {
+            let (first, stage) = serde_json::from_str(offer).map_err(|e| e.to_string())?;
+            return self.offer(first, stage);
+        }
+        if let "accept" | "decline" = action {
+            return self.reply(action == "accept");
         }
         let action = wire::decode(action).ok_or_else(|| format!("malformed action {action}"))?;
         self.act(action)
@@ -401,6 +484,7 @@ impl Session {
         self.game = deal(&self.config, self.seed, self.number);
         self.conceded = None;
         self.refused = None;
+        self.offer = None;
         self.history.clear();
         self.version += 1;
         true
@@ -418,6 +502,7 @@ impl Session {
             history: self.history.iter().map(|&a| wire::encode(a)).collect(),
             conceded: self.conceded,
             refused: self.refused,
+            offer: self.offer,
         };
         serde_json::to_string(&save).expect("a session is plain data")
     }
@@ -436,7 +521,10 @@ impl Session {
             game.apply(action).ok()?;
             history.push(action);
         }
-        if save.conceded.is_some() && game.phase() != Phase::Spiel {
+        let open = matches!(save.offer, Some(Offer::Open(_)));
+        if (save.conceded.is_some() || open) && game.phase() != Phase::Spiel
+            || open && save.conceded.is_some()
+        {
             return None;
         }
         let over =
@@ -456,8 +544,18 @@ impl Session {
             bock_left: save.bock_left,
             conceded: save.conceded,
             refused: save.refused,
+            offer: save.offer,
             version: 0,
         })
+    }
+}
+
+fn said(kind: &'static str, player: Option<usize>) -> TableEvent {
+    TableEvent {
+        kind,
+        player,
+        value: 0,
+        cards: vec![],
     }
 }
 

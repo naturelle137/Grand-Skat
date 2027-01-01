@@ -79,7 +79,7 @@ class Session private constructor(private val id: Long) : AutoCloseable {
         return outcome.events.takeIf { outcome.error == null }
     }
 
-    /** The decision of the computer player to move. */
+    /** The decision of the computer player to move, or an offer to give up; both for [act]. */
     suspend fun decide(): String? = withContext(thinking) {
         Engine.ready()
         NativeEngine.decide(id)

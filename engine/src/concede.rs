@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: EUPL-1.2
 
-//! Giving up a game before its end (ISkO 4.4.1 to 4.4.3): a defender makes
+//! Giving up a game before its end (ISkO 4.4.1 to 4.4.3): the defenders make
 //! the declarer a present of it, or the declarer gives in.
 //!
 //! The human asks, the computer players answer from what their seat may know:
 //! they deal the hidden cards many times as the auction and the play so far
 //! allow and look at how each deal ends with perfect play. A partner agrees
 //! if the defence has practically no deal left to win. A defender lets the
-//! declarer go unless Schneider is more likely than not.
+//! declarer go unless Schneider is more likely than not. Two computer
+//! defenders offer the human the game if each of them would agree.
 
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};

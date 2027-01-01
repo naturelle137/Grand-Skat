@@ -256,3 +256,88 @@ fn a_gift_counts_as_high_as_it_was_sure() {
     }
     panic!("no fitting game");
 }
+
+/// Plays until the computer players offer the human the game.
+fn until_gift(session: &mut Session, players: &Players) -> (usize, Stage) {
+    for _ in 0..200 {
+        while session.current().is_some() {
+            if let Some(offer) = players.offer(session) {
+                return offer;
+            }
+            step(session, players);
+        }
+        session.next_deal();
+    }
+    panic!("no offer");
+}
+
+#[test]
+fn the_opponents_offer_only_lost_games() {
+    let players = players();
+    for (mode, games, least) in [(Mode::Classic, 120, 8), (Mode::God, 14, 1)] {
+        let mut session = Session::new(config(mode, Level::Rookie), 12);
+        let (mut offers, mut wrong) = (0, 0);
+        for _ in 0..games {
+            let mut offered = false;
+            while session.current().is_some() {
+                offered = offered || players.offer(&session).is_some();
+                step(&mut session, &players);
+            }
+            offers += u32::from(offered);
+            wrong += u32::from(offered && !session.result().unwrap().won);
+            session.next_deal();
+        }
+        println!("{mode:?}: {offers} offers, {wrong} wrong");
+        assert!(offers >= least, "{mode:?}: only {offers} offers");
+        assert!(wrong * 10 <= offers, "{mode:?}: {wrong} of {offers}");
+    }
+}
+
+#[test]
+fn the_human_takes_an_offered_game() {
+    let players = players();
+    let mut session = Session::new(config(Mode::Classic, Level::Rookie), 1);
+    let (first, stage) = until_gift(&mut session, &players);
+    let text = serde_json::to_string(&(first, stage)).unwrap();
+    let events = session.act_text(&format!("offer:{text}")).unwrap();
+    let kinds: Vec<_> = events.iter().map(|e| (e.kind, e.player)).collect();
+    assert_eq!(kinds, [("offer", Some(first)), ("agree", Some(3 - first))]);
+    // The offer stays until it is answered, also after a restart.
+    let mut copy = Session::restore(&session.save()).unwrap();
+    for s in [&mut session, &mut copy] {
+        let view = s.view();
+        assert_eq!((view.phase, view.current), ("play", Some(0)));
+        assert!(view.legal.offer && !view.legal.concede && view.legal.cards.is_empty());
+        assert!(s.act(human_card(s)).is_err() && players.decide(s).is_none());
+        assert!(players.offer(s).is_none() && players.answer(s).is_none());
+        s.act_text("accept").unwrap();
+        let view = s.view();
+        let result = view.result.as_ref().unwrap();
+        assert!(result.won && result.conceded && view.phase == "finished");
+        assert_eq!(s.records().last().unwrap().declarer, Some(0));
+        assert!(s.records().last().unwrap().points[0] > 50);
+        assert!(s.act_text("accept").is_err());
+        let again = Session::restore(&s.save()).unwrap().view();
+        assert_eq!(again.result, view.result);
+        assert!(s.next_deal() && !s.has_offer() && !s.is_gift());
+    }
+}
+
+#[test]
+fn a_declined_offer_does_not_come_back() {
+    let players = players();
+    let mut session = Session::new(config(Mode::Classic, Level::Rookie), 1);
+    let (first, stage) = until_gift(&mut session, &players);
+    let number = session.number();
+    let current = session.current();
+    session.offer(first, stage).unwrap();
+    assert!(session.act_text("decline").unwrap().is_empty());
+    assert_eq!(session.current(), current);
+    session = Session::restore(&session.save()).unwrap();
+    while session.current().is_some() {
+        assert!(players.offer(&session).is_none());
+        step(&mut session, &players);
+    }
+    assert_eq!(session.number(), number);
+    assert!(!session.view().result.unwrap().conceded);
+}

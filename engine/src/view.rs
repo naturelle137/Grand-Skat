@@ -74,6 +74,8 @@ pub struct Legal {
     pub re_question: bool,
     /// The human may offer to give up the game.
     pub concede: bool,
+    /// The opponents offer the game; to be answered yes or no.
+    pub offer: bool,
 }
 
 /// A step of the multiplier and the count it reached.
@@ -94,7 +96,7 @@ pub struct ResultView {
     pub won: bool,
     /// The value did not reach the bid.
     pub overbid: bool,
-    /// Lost because the human gave up; `augen` mean nothing then.
+    /// Decided by giving up; `augen` mean nothing then.
     pub conceded: bool,
     /// Card points of the declarer with the Skat.
     pub augen: u8,
@@ -233,6 +235,7 @@ impl Session {
             false => legal(&own.legal_actions, own.bid),
         };
         legal.concede = self.can_concede();
+        legal.offer = self.has_offer();
         let by = |seat: Seat| player_of(seat, dealer);
 
         let mut calls = [None; 3];
@@ -267,7 +270,7 @@ impl Session {
             ResultView {
                 won: r.won,
                 overbid: r.ueberreizt,
-                conceded: conceded && r.won != (own.declarer == Some(own.seat)),
+                conceded: conceded && (self.is_gift() || r.won != (own.declarer == Some(own.seat))),
                 augen: r.outcome.declarer_augen,
                 schneider: r.schneider,
                 schwarz: r.schwarz,

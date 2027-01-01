@@ -156,6 +156,8 @@
     <string name="give_away">Concede</string>
     <string name="give_away_question">Concede the game?</string>
     <string name="give_away_hint">%1$s has to agree.</string>
+    <string name="offer_question">Accept the game?</string>
+    <string name="offer_hint">%1$s and %2$s give up. A certain Schneider counts.</string>
     <string name="give_up">Give up</string>
     <string name="give_up_question">Give up the game?</string>
     <string name="give_up_hint">One opponent has to agree.</string>
@@ -170,6 +172,7 @@
     <string name="say_re">Re!</string>
     <string name="say_no_re">Oh well …</string>
     <string name="say_agree">All right, it’s over.</string>
+    <string name="say_offer">It’s yours, we give up!</string>
     <string name="say_accept">Agreed!</string>
     <string name="say_refuse">No, let’s play on!</string>
 
