@@ -248,6 +248,31 @@ internal fun suitIcon(suit: Int, deck: Deck): Int = when (deck) {
     Deck.GERMAN -> intArrayOf(R.drawable.suit_acorns, R.drawable.suit_leaves, R.drawable.suit_hearts, R.drawable.suit_bells)
 }[suit]
 
+/** Ends a hopeless game early, if the others agree. Always there: whether it is hopeless is for the human to judge. */
+@Composable
+internal fun ConcedeButton(view: TableView, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val label = stringResource(if (view.declarer == HUMAN) R.string.give_up else R.string.give_away)
+    SkatButton(label, onClick, modifier, icon = R.drawable.ic_flag)
+}
+
+/** Makes sure that the human meant it, and says who decides. */
+@Composable
+internal fun ConcedeQuestion(view: TableView, onCancel: () -> Unit, onConcede: () -> Unit, modifier: Modifier = Modifier) {
+    val declares = view.declarer == HUMAN
+    val hint = when {
+        !declares -> stringResource(R.string.give_away_hint, playerName((1..2).first { it != view.declarer }))
+        view.hand.size >= FREE_CARDS -> stringResource(R.string.give_up_free_hint)
+        else -> stringResource(R.string.give_up_hint)
+    }
+    Question(stringResource(if (declares) R.string.give_up_question else R.string.give_away_question), hint, modifier) {
+        SkatButton(stringResource(R.string.no), onCancel, Modifier.weight(1f))
+        SkatButton(stringResource(if (declares) R.string.give_up else R.string.give_away), onConcede, Modifier.weight(1f), primary = true)
+    }
+}
+
+/** As in `engine/src/concede.rs`. */
+private const val FREE_CARDS = 9
+
 /** Kontra may be said at any time before the first own card. */
 @Composable
 internal fun KontraButton(view: TableView, act: (String) -> Unit, modifier: Modifier = Modifier) {

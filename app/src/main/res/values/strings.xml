@@ -155,6 +155,13 @@
     <string name="kontra_question">Kontra sagen?</string>
     <string name="re_question">Re sagen?</string>
     <string name="kontra_by">%1$s sagt Kontra</string>
+    <string name="give_away">Schenken</string>
+    <string name="give_away_question">Das Spiel schenken?</string>
+    <string name="give_away_hint">%1$s muss zustimmen.</string>
+    <string name="give_up">Aufgeben</string>
+    <string name="give_up_question">Das Spiel aufgeben?</string>
+    <string name="give_up_hint">Ein Gegner muss zustimmen.</string>
+    <string name="give_up_free_hint">Mit neun oder zehn Karten geht das ohne Zustimmung.</string>
     <string name="no">Nein</string>
     <string name="say_hold">Ja</string>
     <string name="say_pass">Passe</string>
@@ -164,6 +171,9 @@
     <string name="say_kontra">Kontra!</string>
     <string name="say_re">Re!</string>
     <string name="say_no_re">Na gut …</string>
+    <string name="say_agree">Na gut, geschenkt!</string>
+    <string name="say_accept">Einverstanden!</string>
+    <string name="say_refuse">Nein, da geht noch was!</string>
 
     <!-- Result: %1$s game, %2$s player -->
     <string name="you_won">Gewonnen! %1$s geht an dich.</string>
@@ -171,6 +181,8 @@
     <string name="they_won">%2$s gewinnt %1$s.</string>
     <string name="they_lost">%2$s verliert %1$s!</string>
     <string name="augen">%1$d : %2$d Augen</string>
+    <string name="given_away">geschenkt</string>
+    <string name="given_up">aufgegeben</string>
     <string name="overbid">überreizt (gereizt bis %1$d)</string>
     <string name="with">mit %1$d</string>
     <string name="without">ohne %1$d</string>

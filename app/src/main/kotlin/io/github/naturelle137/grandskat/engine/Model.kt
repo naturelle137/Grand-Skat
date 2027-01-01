@@ -92,6 +92,7 @@ data class Legal(
     val kontra: Boolean,
     val kontraQuestion: Boolean,
     val reQuestion: Boolean,
+    val concede: Boolean,
 )
 
 @Serializable
@@ -120,6 +121,7 @@ enum class BockTrigger {
 data class Result(
     val won: Boolean,
     val overbid: Boolean,
+    val conceded: Boolean,
     val augen: Int,
     val schneider: Boolean,
     val schwarz: Boolean,
@@ -200,6 +202,9 @@ enum class EventKind {
     @SerialName("reveal") REVEAL,
     @SerialName("card") CARD,
     @SerialName("trick") TRICK,
+    @SerialName("concede") CONCEDE,
+    @SerialName("agree") AGREE,
+    @SerialName("refuse") REFUSE,
     @SerialName("finish") FINISH,
 }
 

@@ -10,6 +10,7 @@
 pub mod ai;
 #[cfg(target_os = "android")]
 mod android;
+pub mod concede;
 pub mod mephisto;
 pub mod scoring;
 pub mod session;
@@ -17,4 +18,5 @@ pub mod view;
 pub mod wire;
 
 pub use ai::{Players, Work};
+pub use concede::Answer;
 pub use session::{Config, Level, Mode, Scoring, Session};

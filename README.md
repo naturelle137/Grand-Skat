@@ -33,6 +33,9 @@ Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Ger�
 - **Sprache:** Deutsch, auf Wunsch Englisch
 - Länge der Serie, Spieltempo und ob du jede Karte bestätigen möchtest
 
+Ist ein Spiel aussichtslos, kannst du es schenken oder als Alleinspieler aufgeben – wenn dein
+Mitspieler oder ein Gegner zustimmt.
+
 Eine angefangene Serie wird gespeichert; du kannst jederzeit aufhören und später weiterspielen.
 
 ### Noch nie Skat gespielt?
@@ -100,6 +103,9 @@ Android 8 or newer and is deliberately light, so that older devices are fun, too
 - **Language:** the app starts in German; for English, tap the sliders at the top right of the home
   screen and choose “English” under “Sprache”
 - Length of the series, pace, and whether you want to confirm every card
+
+If a game is hopeless, you can concede it, or give up as the declarer – if your partner or an
+opponent agrees.
 
 A series is saved while you play; stop whenever you like and continue later.
 

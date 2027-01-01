@@ -23,6 +23,7 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 use skat_ai::{NeuralOpponent, Opponent, Player, Profile};
 use skat_analysis::bid_value::sure_value;
+use skat_analysis::sampling::World;
 use skat_analysis::{Budget, Cancel, with_max_threads};
 use skat_core::{
     Action, Announcement, CardSet, Contract, Deal, Game, Phase, PlayerView, RuleConfig, Seat,
@@ -30,6 +31,7 @@ use skat_core::{
 };
 use skat_nn::{Choice, ModelError, NeuralModel, PolicyLevel};
 
+use crate::concede::{self, Answer, Stage};
 use crate::mephisto::{self, SureGame, SureGames, Table};
 use crate::scoring::{player_of, seat_of};
 use crate::session::{HUMAN, Level, Mode, Session, deal_seed, dealer_of, mix};
@@ -134,6 +136,19 @@ fn spare_threads() -> NonZeroUsize {
     NonZeroUsize::new(cores / 2).unwrap_or(NonZeroUsize::MIN)
 }
 
+/// Whether the computer player on `seat` knows every card. At the Mephisto
+/// table the human's partner in defence plays fair; in God Mode the cards lie
+/// open for everybody.
+fn sees(session: &Session, seat: Seat) -> bool {
+    let declarer = session.game().declarer();
+    let human = seat_of(HUMAN, session.dealer());
+    match session.config().mode {
+        Mode::Classic => false,
+        Mode::God => true,
+        Mode::Mephisto => declarer.is_none_or(|d| d == human || d == seat),
+    }
+}
+
 fn profile(level: Level) -> Profile {
     let plan = |samples, floor| Profile {
         plan: Some(Budget {
@@ -200,20 +215,55 @@ impl Players {
         let config = session.config();
         with_max_threads(live_threads(), || {
             if config.mode != Mode::Classic {
-                // At the Mephisto table the human's partner in defence plays
-                // fair; in God Mode the cards lie open for everybody.
-                let human_declares = game.declarer() == Some(seat_of(HUMAN, session.dealer()));
-                let sees = config.mode == Mode::God
-                    || game.declarer().is_none()
-                    || human_declares
-                    || game.declarer() == game.current_seat();
-                if sees {
+                if game.current_seat().is_some_and(|seat| sees(session, seat)) {
                     return self.all_seeing(session.deal_id(), game);
                 }
                 return self.by_view(Level::Strong, session, player);
             }
             self.by_view(config.level, session, player)
         })
+    }
+
+    /// What the computer players say if the human wants to give up now; `None`
+    /// while that is not possible. Blocks for up to some seconds.
+    pub fn answer(&self, session: &Session) -> Option<Answer> {
+        if !session.can_concede() {
+            return None;
+        }
+        let (game, dealer) = (session.game(), session.dealer());
+        let human = seat_of(HUMAN, dealer);
+        let declares = game.declarer() == Some(human);
+        let mut answer = Answer {
+            refused: Vec::new(),
+            agreed: None,
+            stage: Stage::Plain,
+        };
+        if declares && game.view(human).hand.len() >= concede::FREE_CARDS {
+            return Some(answer);
+        }
+        with_max_threads(live_threads(), || {
+            // The declarer needs one defender, a defender the partner.
+            for player in [1, 2] {
+                let seat = seat_of(player, dealer);
+                if game.declarer() == Some(seat) {
+                    continue;
+                }
+                let known =
+                    sees(session, seat).then(|| World::from_omniscient(&game.omniscient_view()));
+                let trick = game.tricks().len() as u64;
+                let seed = mix(mix(mix(session.seed(), 4), player as u64), trick);
+                let seed = mix(seed, u64::from(session.number()));
+                if concede::agrees(&game.view(seat), human, known, seed) {
+                    answer.agreed = Some(player);
+                    break;
+                }
+                answer.refused.push(player);
+            }
+            if answer.agreed.is_some() && !declares {
+                answer.stage = concede::sure_stage(game);
+            }
+        });
+        Some(answer)
     }
 
     fn by_view(&self, level: Level, session: &Session, player: usize) -> Option<Action> {

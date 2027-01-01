@@ -85,6 +85,12 @@ class Session private constructor(private val id: Long) : AutoCloseable {
         NativeEngine.decide(id)
     }
 
+    /** What the computer players say to giving up, as an action for [act]. */
+    suspend fun answer(): String? = withContext(thinking) {
+        Engine.ready()
+        NativeEngine.answer(id)
+    }
+
     /**
      * Lets the computer players think about the auction of this deal or the
      * [next] one in the background; replaces other work.

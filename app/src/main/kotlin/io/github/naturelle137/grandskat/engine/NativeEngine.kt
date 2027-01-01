@@ -17,6 +17,7 @@ internal object NativeEngine {
     @JvmStatic external fun act(session: Long, action: String): String?
     @JvmStatic external fun nextDeal(session: Long): Boolean
     @JvmStatic external fun decide(session: Long): String?
+    @JvmStatic external fun answer(session: Long): String?
     @JvmStatic external fun work(session: Long, ahead: Int): String?
     @JvmStatic external fun prepare(work: String)
     @JvmStatic external fun stop()

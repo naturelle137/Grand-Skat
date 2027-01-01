@@ -91,6 +91,9 @@ fun TableScreen(
     // Cards put aside for the Skat or, with confirmation, the card to play.
     var raised by remember(view.number, view.phase) { mutableStateOf(emptySet<Int>()) }
     var launch by remember { mutableStateOf<Spot?>(null) }
+    // The human is asked whether they really want to give up.
+    var conceding by remember(view.version) { mutableStateOf(false) }
+    BackHandler(conceding) { conceding = false }
     BackHandler(sheet != Sheet.NONE) { sheet = Sheet.NONE }
 
     Box(Modifier.fillMaxSize()) {
@@ -166,7 +169,14 @@ fun TableScreen(
                 val above = view.legal.announce.isNotEmpty() && (LEFT..RIGHT).any { !view.open[it].isNullOrEmpty() }
                 val bias = if (above) { if (tablet) -0.62f else -0.95f } else { if (tablet) 0.06f else -0.08f }
                 Prompt(view, raised, table::act, Modifier.align(BiasAlignment(0f, bias)))
-                KontraButton(view, table::act, Modifier.align(Alignment.BottomEnd))
+                if (conceding) {
+                    ConcedeQuestion(view, { conceding = false }, { conceding = false; table.act(Table.CONCEDE) }, Modifier.align(BiasAlignment(0f, bias)))
+                }
+                // One above the other: side by side they cover the last card on phones.
+                Column(Modifier.align(Alignment.BottomEnd), Arrangement.spacedBy(8.dp), Alignment.End) {
+                    if (view.legal.concede) ConcedeButton(view) { conceding = true }
+                    KontraButton(view, table::act)
+                }
             }
         }
 
@@ -384,6 +394,8 @@ private fun spoken(event: TableEvent, view: TableView): String = when (event.kin
     EventKind.KONTRA -> stringResource(R.string.say_kontra)
     EventKind.RE -> stringResource(R.string.say_re)
     EventKind.NO_RE -> stringResource(R.string.say_no_re)
+    EventKind.AGREE -> stringResource(if (view.declarer == HUMAN) R.string.say_accept else R.string.say_agree)
+    EventKind.REFUSE -> stringResource(R.string.say_refuse)
     else -> "…"
 }
 

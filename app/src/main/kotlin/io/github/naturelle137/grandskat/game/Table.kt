@@ -131,7 +131,7 @@ class Table(
     private suspend fun run() {
         prepareNext()
         while (!view.phase.isOver) {
-            val action = if (view.current == HUMAN) ask() else think()
+            val action = if (view.current == HUMAN) ask().let { if (it == CONCEDE) consult() else it } else think()
             val events = action?.let(session::act)
             if (events == null) continue
             val before = view.phase
@@ -169,19 +169,29 @@ class Table(
     }
 
     private suspend fun think(): String? {
+        val pace = if (view.phase == Phase.PLAY) CARD else CALL
+        return wait(view.current, pace, session::decide)
+    }
+
+    /** Asks the partner, or as declarer the opponents, whether the game may end here. */
+    private suspend fun consult(): String? {
+        val asked = (1..2).first { it != view.declarer }
+        return wait(asked, CALL, session::answer)
+    }
+
+    /** The [answer] of [player], not faster than [pace]. */
+    private suspend fun wait(player: Int?, pace: Long, answer: suspend () -> String?): String? {
         val start = SystemClock.uptimeMillis()
-        val player = view.current
         val patience = scope.launch {
             delay(900)
             thinking = player
         }
         val action = try {
-            session.decide()
+            answer()
         } finally {
             patience.cancel()
             thinking = null
         }
-        val pace = if (view.phase == Phase.PLAY) CARD else CALL
         // The pause grows with the factor; the time spent thinking does not.
         pause(pace - ((SystemClock.uptimeMillis() - start) / speed().factor.coerceAtLeast(1f)).toLong())
         return action
@@ -205,7 +215,12 @@ class Table(
                     taker = null
                     tricks = next.tricks
                 }
-                EventKind.REVEAL, EventKind.FINISH -> Unit
+                EventKind.REVEAL, EventKind.FINISH, EventKind.CONCEDE -> Unit
+                EventKind.AGREE, EventKind.REFUSE -> {
+                    // One after the other: two long answers do not fit side by side.
+                    event.player?.let { speech = mapOf(it to Speech(event, ++serial)) }
+                    pause(ANSWER)
+                }
                 else -> {
                     view = next
                     if (event.kind == EventKind.ANNOUNCE) speech = emptyMap()
@@ -217,7 +232,7 @@ class Table(
         if (next.phase.isOver) {
             records = session.records()
             // A Null game can end before the trick is complete.
-            pause(TRICK)
+            if (view.result?.conceded != true) pause(TRICK)
             trick = emptyList()
         } else if (view.phase != Phase.PLAY && events.any { it.kind == EventKind.WON }) {
             pause(CALL)
@@ -239,5 +254,9 @@ class Table(
         const val TRICK = 1400L
         const val ANNOUNCE = 1600L
         const val SWEEP = 380L
+        const val ANSWER = 1500L
+
+        /** For [act]: the human wants to give up the game. */
+        const val CONCEDE = "concede"
     }
 }
