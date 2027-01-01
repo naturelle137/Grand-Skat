@@ -7,7 +7,8 @@
 use serde::{Deserialize, Serialize};
 use skat_core::{Action, Event, Game, GameResult, Phase, RuleConfig};
 
-use crate::scoring::{BOCK_ROUND, bock_trigger, player_of, points};
+use crate::concede::{self, Answer, Stage};
+use crate::scoring::{BOCK_ROUND, bock_trigger, player_of, points, seat_of};
 use crate::wire;
 
 /// The human player.
@@ -101,7 +102,7 @@ pub struct Record {
 pub struct TableEvent {
     /// Kind: `bid`, `hold`, `pass`, `won`, `passedOut`, `hand`, `take`,
     /// `discard`, `announce`, `kontra`, `noKontra`, `re`, `noRe`, `reveal`,
-    /// `card`, `trick` or `finish`.
+    /// `card`, `trick`, `concede`, `agree`, `refuse` or `finish`.
     pub kind: &'static str,
     /// Acting player (for `trick` its winner).
     pub player: Option<usize>,
@@ -122,6 +123,10 @@ pub struct Session {
     records: Vec<Record>,
     /// Games of Bock rounds still to play, the current one included.
     bock_left: u32,
+    /// The human gave the current game up, and how high it counts.
+    conceded: Option<Stage>,
+    /// Trick in which the others last refused that.
+    refused: Option<usize>,
     version: u32,
 }
 
@@ -134,6 +139,10 @@ struct Save {
     records: Vec<Record>,
     bock_left: u32,
     history: Vec<String>,
+    #[serde(default)]
+    conceded: Option<Stage>,
+    #[serde(default)]
+    refused: Option<usize>,
 }
 
 /// SplitMix64 step; separates the streams derived from one series seed.
@@ -172,6 +181,8 @@ impl Session {
             history: Vec::new(),
             records: Vec::new(),
             bock_left: 0,
+            conceded: None,
+            refused: None,
             version: 0,
         }
     }
@@ -236,8 +247,60 @@ impl Session {
 
     /// Player whose turn it is.
     pub fn current(&self) -> Option<usize> {
+        if self.conceded.is_some() {
+            return None;
+        }
         let dealer = self.dealer();
         self.game.current_seat().map(|s| player_of(s, dealer))
+    }
+
+    /// The settled game, played out or given up.
+    pub fn result(&self) -> Option<GameResult> {
+        match self.conceded {
+            Some(stage) => concede::result(&self.game, seat_of(HUMAN, self.dealer()), stage),
+            None => self.game.result().copied(),
+        }
+    }
+
+    /// The human gave up the current game.
+    pub fn is_conceded(&self) -> bool {
+        self.conceded.is_some()
+    }
+
+    /// The human may offer to give up: on turn in card play with a choice
+    /// left, and once per trick.
+    pub fn can_concede(&self) -> bool {
+        let question = |a: &Action| matches!(a, Action::KeinKontra | Action::Re | Action::KeinRe);
+        self.current() == Some(HUMAN)
+            && self.game.phase() == Phase::Spiel
+            && self.game.tricks().len() < 9
+            && self.refused != Some(self.game.tricks().len())
+            && !self.game.legal_actions().iter().any(question)
+    }
+
+    /// The human gives up; `answer` is what [`crate::Players::answer`] said.
+    pub fn concede(&mut self, answer: &Answer) -> Result<Vec<TableEvent>, String> {
+        if !self.can_concede() {
+            return Err("giving up is not possible now".into());
+        }
+        let said = |kind, player| TableEvent {
+            kind,
+            player,
+            value: 0,
+            cards: vec![],
+        };
+        let mut events = vec![said("concede", Some(HUMAN))];
+        events.extend(answer.refused.iter().map(|&p| said("refuse", Some(p))));
+        events.extend(answer.agreed.map(|p| said("agree", Some(p))));
+        self.version += 1;
+        if answer.accepted() {
+            self.conceded = Some(answer.stage);
+            self.settle();
+            events.push(said("finish", None));
+        } else {
+            self.refused = Some(self.game.tricks().len());
+        }
+        Ok(events)
     }
 
     /// The record of the current game once it is over.
@@ -254,6 +317,9 @@ impl Session {
 
     /// Applies an action of the player to move.
     pub fn act(&mut self, action: Action) -> Result<Vec<TableEvent>, String> {
+        if self.conceded.is_some() {
+            return Err("the game was given up".into());
+        }
         let events = self.game.apply(action).map_err(|e| format!("{e:?}"))?;
         self.history.push(action);
         self.version += 1;
@@ -264,8 +330,12 @@ impl Session {
         Ok(events.iter().map(|e| table_event(e, dealer)).collect())
     }
 
-    /// [`Session::act`] for the text form.
+    /// [`Session::act`] for the text form, or [`Session::concede`] for an
+    /// answer as `concede:` and JSON.
     pub fn act_text(&mut self, action: &str) -> Result<Vec<TableEvent>, String> {
+        if let Some(answer) = action.strip_prefix("concede:") {
+            return self.concede(&serde_json::from_str(answer).map_err(|e| e.to_string())?);
+        }
         let action = wire::decode(action).ok_or_else(|| format!("malformed action {action}"))?;
         self.act(action)
     }
@@ -274,7 +344,7 @@ impl Session {
         let dealer = self.dealer();
         let bock = self.bock_left > 0;
         let before = self.totals();
-        let record = match self.game.result().copied() {
+        let record = match self.result() {
             Some(result) => {
                 let by_seat = points(&result, self.config.scoring, bock);
                 let mut by_player = [0; 3];
@@ -329,6 +399,8 @@ impl Session {
         }
         self.number += 1;
         self.game = deal(&self.config, self.seed, self.number);
+        self.conceded = None;
+        self.refused = None;
         self.history.clear();
         self.version += 1;
         true
@@ -344,6 +416,8 @@ impl Session {
             records: self.records.clone(),
             bock_left: self.bock_left,
             history: self.history.iter().map(|&a| wire::encode(a)).collect(),
+            conceded: self.conceded,
+            refused: self.refused,
         };
         serde_json::to_string(&save).expect("a session is plain data")
     }
@@ -362,7 +436,11 @@ impl Session {
             game.apply(action).ok()?;
             history.push(action);
         }
-        let over = matches!(game.phase(), Phase::Beendet | Phase::Eingepasst);
+        if save.conceded.is_some() && game.phase() != Phase::Spiel {
+            return None;
+        }
+        let over =
+            save.conceded.is_some() || matches!(game.phase(), Phase::Beendet | Phase::Eingepasst);
         let settled = save.records.last().is_some_and(|r| r.number == save.number);
         let finished = save.records.len() as u32;
         if over != settled || finished != save.number - u32::from(!settled) {
@@ -376,6 +454,8 @@ impl Session {
             history,
             records: save.records,
             bock_left: save.bock_left,
+            conceded: save.conceded,
+            refused: save.refused,
             version: 0,
         })
     }

@@ -72,6 +72,8 @@ pub struct Legal {
     pub kontra_question: bool,
     /// Re must be answered yes or no.
     pub re_question: bool,
+    /// The human may offer to give up the game.
+    pub concede: bool,
 }
 
 /// A step of the multiplier and the count it reached.
@@ -92,6 +94,8 @@ pub struct ResultView {
     pub won: bool,
     /// The value did not reach the bid.
     pub overbid: bool,
+    /// Given up by the human; `augen` mean nothing then.
+    pub conceded: bool,
     /// Card points of the declarer with the Skat.
     pub augen: u8,
     /// Schneider counted.
@@ -222,7 +226,13 @@ impl Session {
         let own = game.view(seat_of(HUMAN, dealer));
         let all = game.omniscient_view();
         let god = self.config().mode == Mode::God;
-        let over = matches!(game.phase(), Phase::Beendet | Phase::Eingepasst);
+        let conceded = self.is_conceded();
+        let over = conceded || matches!(game.phase(), Phase::Beendet | Phase::Eingepasst);
+        let mut legal = match conceded {
+            true => Legal::default(),
+            false => legal(&own.legal_actions, own.bid),
+        };
+        legal.concede = self.can_concede();
         let by = |seat: Seat| player_of(seat, dealer);
 
         let mut calls = [None; 3];
@@ -251,12 +261,13 @@ impl Session {
         } else {
             own.own_skat
         };
-        let result = own.result.map(|r| {
+        let result = self.result().map(|r| {
             let calculation = r.calculation();
             let spitzen = calculation.as_ref().map(|c| c.spitzen);
             ResultView {
                 won: r.won,
                 overbid: r.ueberreizt,
+                conceded,
                 augen: r.outcome.declarer_augen,
                 schneider: r.schneider,
                 schwarz: r.schwarz,
@@ -284,6 +295,7 @@ impl Session {
             config: *self.config(),
             number: self.number(),
             phase: match own.phase {
+                _ if conceded => "finished",
                 Phase::Reizen => "bidding",
                 Phase::SkatAufnahme => "skat",
                 Phase::Druecken => "discard",
@@ -296,7 +308,7 @@ impl Session {
             dealer,
             current: self.current(),
             hand: cards(own.hand),
-            legal: legal(&own.legal_actions, own.bid),
+            legal,
             hand_sizes: std::array::from_fn(|p| own.hand_sizes[seat_of(p, dealer).index()]),
             bid: own.bid,
             calls,

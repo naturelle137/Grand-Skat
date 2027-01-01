@@ -222,6 +222,27 @@ pub extern "system" fn Java_io_github_naturelle137_grandskat_engine_NativeEngine
     reply(&env, action)
 }
 
+/// `answer(session: Long): String?` – what the computer players say to giving
+/// up, as an action for `act`; `null` if that is not possible. Blocks like
+/// `decide`.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_io_github_naturelle137_grandskat_engine_NativeEngine_answer(
+    env: JNIEnv,
+    _: JClass,
+    session: jlong,
+) -> jstring {
+    let action = guarded(None, || {
+        let snapshot = with(session, |s| s.clone())?;
+        let answer = PLAYERS.get()?.answer(&snapshot)?;
+        Some(
+            serde_json::to_string(&answer)
+                .ok()
+                .map(|a| format!("concede:{a}")),
+        )
+    });
+    reply(&env, action)
+}
+
 /// `work(session: Long, ahead: Int): String?` – what [`Work`] the auction of
 /// the current deal (0) or the next one (1) is. Equal texts are equal work.
 #[unsafe(no_mangle)]

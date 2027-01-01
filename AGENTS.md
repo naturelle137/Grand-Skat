@@ -10,6 +10,9 @@ All other docs: English, for agents, current state only, no more than necessary.
 - Never tell the player how Mephisto works: not in the app, not in README or release notes.
 - Greenhorn, Easy: Grand-Coach classic AI. Medium, Hard: Grand-Coach card-play network.
 - Defaults: German, French four-colour deck, Seeger-Fabian, Kontra/Re on, Bock off.
+- Giving up (`engine/src/concede.rs`) follows ISkO 4.4.1 to 4.4.3. The button is always there on the
+  human's turn; never show it, or hint, because a game is lost. Who answers uses only what their seat
+  may know.
 - Reference device: Galaxy Tab A 2016 (SM-T580): Android 8.1, 32-bit ARM, 8 × Cortex-A53, 2 GB,
   1920 × 1200. Every change must stay fluid there. The network is only
   for the update check (`Updates.kt`); the game must work without it.
