@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Grand Skat</string>
+
+    <!-- Cards and games -->
+    <string-array name="suits">
+        <item>Kreuz</item>
+        <item>Pik</item>
+        <item>Herz</item>
+        <item>Karo</item>
+    </string-array>
+    <string-array name="suits_german">
+        <item>Eichel</item>
+        <item>Grün</item>
+        <item>Herz</item>
+        <item>Schellen</item>
+    </string-array>
+    <string-array name="ranks">
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>Bube</item>
+        <item>Dame</item>
+        <item>König</item>
+        <item>Ass</item>
+    </string-array>
+    <string-array name="ranks_german">
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>Unter</item>
+        <item>Ober</item>
+        <item>König</item>
+        <item>Ass</item>
+    </string-array>
+    <string name="card_name">%1$s-%2$s</string>
+    <string name="grand">Grand</string>
+    <string name="null_game">Null</string>
+    <string name="hand">Hand</string>
+    <string name="ouvert">Ouvert</string>
+    <string name="schneider">Schneider</string>
+    <string name="schwarz">Schwarz</string>
+    <string name="schneider_announced">Schneider angesagt</string>
+    <string name="schwarz_announced">Schwarz angesagt</string>
+    <string name="skat">Skat</string>
+    <string name="kontra">Kontra</string>
+    <string name="re">Re</string>
+    <string-array name="players">
+        <item>Du</item>
+        <item>Gerda</item>
+        <item>Hinnerk</item>
+    </string-array>
+
+    <!-- Home and new game -->
+    <string-array name="modes">
+        <item>Klassisches Spiel</item>
+        <item>Mephisto-Spiel</item>
+        <item>God-Mode-Spiel</item>
+    </string-array>
+    <string-array name="mode_hints">
+        <item>Skat wie am Stammtisch, von leicht bis schwer</item>
+        <item>Lässt du dich auf eine Partie gegen den Teufel ein?</item>
+        <item>Alle Karten liegen offen. Für alle.</item>
+    </string-array>
+    <string-array name="levels">
+        <item>Grünschnabel</item>
+        <item>Leicht</item>
+        <item>Mittel</item>
+        <item>Schwer</item>
+    </string-array>
+    <string-array name="level_hints">
+        <item>Kennen die Regeln, machen aber noch viele Fehler.</item>
+        <item>Spielen solide nach den üblichen Faustregeln.</item>
+        <item>Erfahrene Spieler, denen ab und zu etwas entgeht.</item>
+        <item>Reizen überlegt und verschenken kaum einen Stich.</item>
+    </string-array>
+    <string name="continue_series">Weiterspielen</string>
+    <string name="learn">Skat lernen</string>
+    <string name="settings">Einstellungen</string>
+    <string name="about">Über die App</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="level">Schwierigkeit</string>
+    <string name="series_length">Spiele</string>
+    <string name="endless">Endlos</string>
+    <string name="scoring">Zählweise</string>
+    <string name="tournament">Turnier</string>
+    <string name="pub">Kneipe</string>
+    <string name="scoring_tournament_hint">Seeger-Fabian: +50 für gewonnene, −50 für verlorene Spiele; verliert der Alleinspieler, bekommen die Gegner je 40 Punkte.</string>
+    <string name="scoring_pub_hint">Nur der Spielwert zählt, verlorene Spiele doppelt minus.</string>
+    <string name="kontra_re">Kontra und Re</string>
+    <string name="kontra_re_hint">Kontra verdoppelt das Spiel, Re noch einmal. Kontra darf sagen, wer gereizt oder gehalten hat, und Hinterhand, wenn sie erst über 18 passen musste.</string>
+    <string name="bock_rounds">Bockrunden</string>
+    <string name="bock_rounds_hint">Nach 60:60, erfolgreichem Kontra, jedem Re oder gewonnenem Grand Hand zählen drei Spiele doppelt.</string>
+    <string name="start">Karten geben</string>
+    <string name="ends_running_series">Deine laufende Serie wird damit beendet.</string>
+
+    <!-- Settings -->
+    <string name="language">Sprache</string>
+    <string name="deck">Kartenblatt</string>
+    <string-array name="decks">
+        <item>Französisch, Turnier</item>
+        <item>Französisch, zweifarbig</item>
+        <item>Deutsch</item>
+    </string-array>
+    <string name="speed">Spieltempo</string>
+    <string-array name="speeds">
+        <item>Gemütlich</item>
+        <item>Normal</item>
+        <item>Schnell</item>
+    </string-array>
+    <string name="confirm_card">Karte bestätigen</string>
+    <string name="confirm_card_hint">Erst antippen, dann noch einmal tippen zum Ausspielen.</string>
+
+    <!-- Table -->
+    <string name="home">Start</string>
+    <string name="scores">Spielliste</string>
+    <string name="last_trick">Letzter Stich</string>
+    <string name="last_trick_of">Letzter Stich: %1$s</string>
+    <string name="game_number">Spiel %1$d</string>
+    <string name="game_number_of">Spiel %1$d von %2$d</string>
+    <string name="bock_left">Bock: noch %1$d×</string>
+    <string name="kontra_said">Kontra: zählt doppelt</string>
+    <string name="re_said">Re: zählt vierfach</string>
+    <string name="play_second">spielst</string>
+    <string name="play_third">spielt</string>
+    <string name="thinking">überlegt …</string>
+    <plurals name="tricks">
+        <item quantity="one">%1$d Stich</item>
+        <item quantity="other">%1$d Stiche</item>
+    </plurals>
+    <string name="forehand">Vorhand</string>
+    <string name="middlehand">Mittelhand</string>
+    <string name="rearhand">Hinterhand, gibt</string>
+    <string name="your_bid">Was reizt du?</string>
+    <string name="bid_so_far">Bisher %1$d</string>
+    <string name="hold_question">Hältst du %1$d?</string>
+    <string name="hold_hint">%1$s reizt dich</string>
+    <string name="pass">Passe</string>
+    <string name="hold">Ja</string>
+    <string name="you_play">Du bekommst das Spiel</string>
+    <string name="bid_reached">Gereizt bis %1$d</string>
+    <string name="take_skat">Skat aufnehmen</string>
+    <string name="play_hand">Hand spielen</string>
+    <string name="discard_title">Drücke zwei Karten</string>
+    <string name="discard_hint">%1$d von 2 gewählt</string>
+    <string name="discard">In den Skat legen</string>
+    <string name="which_game">Was spielst du?</string>
+    <string name="which_game_hand">Was spielst du aus der Hand?</string>
+    <string name="announce">Ansagen</string>
+    <string name="kontra_question">Kontra sagen?</string>
+    <string name="re_question">Re sagen?</string>
+    <string name="kontra_by">%1$s sagt Kontra</string>
+    <string name="no">Nein</string>
+    <string name="say_hold">Ja</string>
+    <string name="say_pass">Passe</string>
+    <string name="say_won">Ich spiele!</string>
+    <string name="say_hand">Hand!</string>
+    <string name="say_take">Ich nehme auf</string>
+    <string name="say_kontra">Kontra!</string>
+    <string name="say_re">Re!</string>
+    <string name="say_no_re">Na gut …</string>
+
+    <!-- Result: %1$s game, %2$s player -->
+    <string name="you_won">Gewonnen! %1$s geht an dich.</string>
+    <string name="you_lost">%1$s verloren.</string>
+    <string name="they_won">%2$s gewinnt %1$s.</string>
+    <string name="they_lost">%2$s verliert %1$s!</string>
+    <string name="augen">%1$d : %2$d Augen</string>
+    <string name="overbid">überreizt (gereizt bis %1$d)</string>
+    <string name="with">mit %1$d</string>
+    <string name="without">ohne %1$d</string>
+    <string name="step_game">Spiel %1$d</string>
+    <string name="step_hand">Hand %1$d</string>
+    <string name="step_schneider">Schneider %1$d</string>
+    <string name="step_schneider_announced">angesagt %1$d</string>
+    <string name="step_schwarz">Schwarz %1$d</string>
+    <string name="step_schwarz_announced">angesagt %1$d</string>
+    <string name="step_ouvert">Ouvert %1$d</string>
+    <string name="null_value">Spielwert %1$d</string>
+    <string name="counted_as">zählt %1$d</string>
+    <string name="kontra_factor">Kontra ×2</string>
+    <string name="re_factor">Re ×4</string>
+    <string name="bock_factor">Bock ×2</string>
+    <string name="bock_split">60 : 60</string>
+    <string name="bock_kontra">Kontra hat gesessen</string>
+    <string name="bock_re">Re gesagt</string>
+    <string name="bock_grand_hand">Grand Hand gewonnen</string>
+    <plurals name="bock_follow">
+        <item quantity="one">%1$d Bockspiel folgt</item>
+        <item quantity="other">%1$d Bockspiele folgen</item>
+    </plurals>
+    <string name="passed_out">Eingepasst</string>
+    <string name="passed_out_hint">Niemand wollte spielen. Es wird neu gegeben.</string>
+    <string name="passed_out_short">eingepasst</string>
+    <string name="next_game">Nächstes Spiel</string>
+    <string name="new_series">Neue Serie</string>
+    <string name="series_won">Du gewinnst die Serie!</string>
+    <string name="series_lost">%1$s gewinnt die Serie.</string>
+    <string name="series_draw">Die Serie endet unentschieden.</string>
+    <string name="game">Spiel</string>
+    <string name="total">Stand</string>
+    <string name="no_games_yet">Noch kein Spiel zu Ende.</string>
+    <string name="scoring_tournament">Turnier (Seeger-Fabian)</string>
+    <string name="scoring_pub">Kneipenskat</string>
+    <plurals name="games_left">
+        <item quantity="one">Noch %1$d Spiel</item>
+        <item quantity="other">Noch %1$d Spiele</item>
+    </plurals>
+
+    <!-- About -->
+    <string name="version">Version %1$s</string>
+    <string name="about_text">Grand Skat ist freie Software, ohne Werbung und ohne Internetzugriff. Regeln, Computergegner und Spielstärke stammen aus dem Lernprogramm Grand-Coach.</string>
+    <string name="about_licence">Programm: EUPL-1.2. Bilder und Texte: CC BY-SA 4.0. Die Figuren und Hintergründe wurden mit einem lokalen Bildmodell erzeugt und nachbearbeitet.</string>
+    <string name="source_code">Quellcode</string>
+    <string name="third_party">Fremde Bestandteile</string>
+</resources>

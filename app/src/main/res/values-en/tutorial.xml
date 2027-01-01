@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text between asterisks is shown in gold, see TutorialScreen.kt. -->
+<resources>
+    <string name="tut_next">Next</string>
+    <string name="tut_previous">Back</string>
+    <string name="tut_progress">%1$d / %2$d</string>
+    <string name="tut_progress_spoken">Lesson %1$d of %2$d</string>
+    <string name="tut_exercise">Exercise</string>
+    <string name="tut_exercise_of">Exercise %1$d of %2$d</string>
+    <string name="tut_next_exercise">Next exercise</string>
+    <string name="tut_again">Repeat</string>
+    <string name="tut_right">Right</string>
+    <string name="tut_wrong">Wrong</string>
+    <string name="tut_chosen">Chosen</string>
+    <string name="tut_led">Card led</string>
+    <string name="tut_trick">In the trick</string>
+    <string name="tut_hand">Your cards</string>
+    <string name="tut_first">first</string>
+    <string name="tut_second">second</string>
+    <string name="tut_third">third</string>
+    <string name="tut_jacks">Jacks</string>
+    <string name="tut_jacks_german">Unters</string>
+    <string name="tut_declarer">Declarer</string>
+    <string name="tut_defender">Defender</string>
+    <string name="tut_defenders">Defenders</string>
+    <string name="tut_nobody">Nobody</string>
+    <string name="tut_skat">Skat</string>
+    <string name="tut_forehand">Forehand</string>
+    <string name="tut_middlehand">Middlehand</string>
+    <string name="tut_rearhand">Rearhand</string>
+
+    <!-- Right answers with more to find -->
+    <string name="tut_follows">Right, you may play the %1$s. Can you find another card?</string>
+    <string name="tut_is_trump">Right, the %1$s is a trump. Can you find more?</string>
+    <string name="tut_jack_is_trump">Right, the %1$s is a trump, like all four %2$s. Can you find more?</string>
+    <!-- Wrong answers -->
+    <string name="tut_must_follow">You can’t play the %1$s here: you hold %2$s, so you must follow suit.</string>
+    <string name="tut_must_follow_trump">You can’t play the %1$s here: a trump was led. You have a trump too, so you must play it.</string>
+    <string name="tut_jack_does_not_follow">Careful: the %1$s is a trump and doesn’t count as one of the %2$s. You must follow suit with one of your %2$s.</string>
+    <string name="tut_lower">The %1$s is not the highest card here. Remember: the 10 comes right after the %2$s.</string>
+    <string name="tut_lower_in_null">The %1$s is not the highest card here. In Null, the 10 sits between the %2$s and the 9.</string>
+    <string name="tut_other_suit">The %1$s can’t win here: the suit led was %2$s. Other suits can’t take the trick.</string>
+    <string name="tut_beaten_by_trump">The %1$s is not enough here: there is a trump in this trick.</string>
+    <string name="tut_no_trump">The %1$s is not a trump. Only the four %2$s and all the %3$s are trumps.</string>
+    <string name="tut_fewer_points">You may play the %1$s. But another card brings your side even more points.</string>
+
+    <!-- 1 -->
+    <string name="tut_aim">What is Skat about?</string>
+    <string name="tut_aim_1">Skat is a card game for *three players* with 32 cards. Everyone is dealt ten cards. Two cards stay face down on the table: they are called *the Skat*.</string>
+    <string name="tut_aim_2">In every game, *one plays against two*. The one who plays alone is the *declarer* (Alleinspieler). The other two are the *defenders* (Gegenspieler) and work together.</string>
+    <string name="tut_aim_3">Each player in turn puts one card on the table. These three cards are a *trick* (Stich). Whoever played the strongest card takes it.</string>
+    <string name="tut_aim_4">After ten tricks you count: if the declarer has collected enough points, the declarer wins. Otherwise the other two win.</string>
+    <string name="tut_aim_5">Who plays alone is decided afresh before every game. You’ll learn how later on.</string>
+
+    <!-- 2 -->
+    <string name="tut_cards">Cards and card points</string>
+    <string name="tut_cards_1">There are four *suits*: %1$s, %2$s, %3$s and %4$s. Each suit has eight cards.</string>
+    <string name="tut_cards_letters">The letters on the cards are German: *A* is the Ace (Ass), *K* the King (König), *D* the Queen (Dame) and *B* the Jack (Bube).</string>
+    <string name="tut_cards_letters_german">The letters on the cards are German: *A* is the Ace (Ass), *K* the King (König), *O* the Ober and *U* the Unter. These two take the place of Queen and Jack.</string>
+    <string name="tut_cards_2">Every card is worth a fixed number of *card points* (Augen):</string>
+    <string name="tut_cards_3">All 32 cards together are worth *120 points*. The declarer needs at least *61* of them. At 60 to 60, the declarer has lost.</string>
+    <string name="tut_cards_q">These three cards are a trick. How many card points is it worth?</string>
+    <string name="tut_cards_21">Almost! 11 + 10 makes 21. But the third card counts for something too.</string>
+    <string name="tut_cards_24">Right: 11 + 10 + 3 = 24 card points.</string>
+    <string name="tut_cards_25">Close! Check again how much the third card is worth.</string>
+
+    <!-- 3 -->
+    <string name="tut_tricks">Following suit, taking tricks</string>
+    <string name="tut_tricks_1">One player *leads*, which means playing the first card. The other two each add a card, going clockwise.</string>
+    <string name="tut_tricks_2">You must *follow suit* (bedienen): if %1$s are led, you must play %1$s as long as you have any. If you have none, you may play any card.</string>
+    <string name="tut_tricks_3">The *highest card of the suit led* takes the trick. Remember the order – the 10 comes right after the %1$s:</string>
+    <string name="tut_tricks_4">Whoever takes the trick leads to the next one.</string>
+    <string name="tut_tricks_5">One card is still missing here: the %1$s. The four %2$s are special. You’ll meet them in the next lesson.</string>
+    <string name="tut_follow_q">The %1$s was led. Tap all the cards you may play now.</string>
+    <string name="tut_follow_done">Exactly! You have two %1$s, so you must play one of them.</string>
+    <string name="tut_winner_q">Which card takes this trick? Tap it.</string>
+    <string name="tut_winner_done">Right! The 10 beats the King. The %1$s is a high card, but from the wrong suit.</string>
+
+    <!-- 4 -->
+    <string name="tut_trumps">Trumps in a suit game</string>
+    <string name="tut_trumps_1">In a *suit game* (Farbspiel) the declarer names one suit as *trumps*. Trumps beat all the other suits.</string>
+    <string name="tut_trumps_2">The four *%1$s* are always trumps too, whatever suit they show. In fact they are the highest trumps. Their order: %2$s, %3$s, %4$s, %5$s.</string>
+    <string name="tut_trumps_3">That makes eleven trumps. If %1$s are trumps, for example, the eleven are these, with the highest on the left:</string>
+    <string name="tut_trumps_4">If a trump is led, you must play a trump if you have one.</string>
+    <string name="tut_trumps_5">If you don’t have the suit led, you may *ruff*, which means playing a trump. Or you may *throw off* any other card.</string>
+    <string name="tut_trumps_q">%1$s are trumps. Tap all the trumps.</string>
+    <string name="tut_trumps_done">Perfect, those are all four trumps: two %1$s and two %2$s.</string>
+    <string name="tut_jack_q">%1$s are trumps. The %2$s was led. Tap all the cards you may play.</string>
+    <string name="tut_jack_done">Exactly! The %1$s belongs to the trumps, not to the %2$s.</string>
+    <string name="tut_ruff_q">%1$s are trumps. Which card takes the trick?</string>
+    <string name="tut_ruff_done">Right! Even the smallest trump beats the %1$s of another suit.</string>
+
+    <!-- 5 -->
+    <string name="tut_grand">Grand</string>
+    <string name="tut_grand_1">In a *Grand* there is no trump suit. Only the four *%1$s* are trumps, in this order:</string>
+    <string name="tut_grand_2">All four suits are equally strong. Each has the order you already know: %1$s, 10, King, %2$s, 9, 8, 7.</string>
+    <string name="tut_grand_3">If one of the %1$s is led, you must play one too if you have one. It doesn’t matter which suit it shows.</string>
+    <string name="tut_grand_4">“Grand” means “big”: it usually earns more points than a suit game.</string>
+    <string name="tut_grand_winner_q">The game is Grand. Which card takes the trick?</string>
+    <string name="tut_grand_winner_done">Right! The %1$s is a trump and beats even the %2$s.</string>
+    <string name="tut_grand_follow_q">The game is Grand. The %1$s was led. What may you play?</string>
+    <string name="tut_grand_follow_done">Exactly! The %1$s is your only trump. You must play it.</string>
+
+    <!-- 6 -->
+    <string name="tut_null">Null</string>
+    <string name="tut_null_1">In *Null* everything is upside down: the declarer wants to take *no trick at all*. Taking even one means losing on the spot.</string>
+    <string name="tut_null_2">There are *no trumps*. Even the four %1$s are ordinary cards of their suit.</string>
+    <string name="tut_null_3">The order is different as well. The 10 moves down:</string>
+    <string name="tut_null_4">Card points don’t matter in Null. But you still have to follow suit.</string>
+    <string name="tut_null_winner_q">The game is Null. Which card takes the trick?</string>
+    <string name="tut_null_winner_done">Right! In Null, the %1$s beats the 10.</string>
+    <string name="tut_null_follow_q">The game is Null. The %1$s was led. Tap all the cards you may play.</string>
+    <string name="tut_null_follow_done">Exactly! In Null, the %1$s is simply one of the %2$s.</string>
+
+    <!-- 7 -->
+    <string name="tut_bidding">Dealing and bidding</string>
+    <string name="tut_bidding_1">One player is the *dealer* and hands out the cards: three each, two for the Skat, then four each and another three each.</string>
+    <string name="tut_bidding_2">To the dealer’s left sits *forehand* (Vorhand), who leads to the first trick. Next come *middlehand* (Mittelhand) and *rearhand* (Hinterhand). With three players, the dealer is rearhand.</string>
+    <string name="tut_bidding_3">The *bidding* (Reizen) settles who plays alone. One player calls numbers (Sagen). The other listens (Hören) and answers “Yes” or “Pass”:</string>
+    <string name="tut_bidding_duel">Middlehand calls, forehand listens.</string>
+    <string name="tut_bidding_duel_2">Rearhand calls, the winner listens.</string>
+    <string name="tut_bidding_4">The numbers are possible game values: %1$s and so on. “Yes” means: my game is worth at least that much.</string>
+    <string name="tut_bidding_5">Whoever passes is out. The last one left becomes the declarer. If nobody wants to play, the cards are dealt again.</string>
+    <string name="tut_bidding_q">This is the bidding so far. Who calls the next number?</string>
+    <string name="tut_bidding_yes">Yes</string>
+    <string name="tut_bidding_pass">Pass</string>
+    <string name="tut_bidding_fore">No, forehand has passed and is out of the bidding.</string>
+    <string name="tut_bidding_middle">Not quite: middlehand has won and now listens. Who hasn’t had a turn yet?</string>
+    <string name="tut_bidding_rear">Exactly! Rearhand can now call 22 or pass. If rearhand passes, middlehand plays alone.</string>
+
+    <!-- 8 -->
+    <string name="tut_value">What is your game worth?</string>
+    <string name="tut_value_1">You can work out how high you may bid. Every game has a *base value*:</string>
+    <string name="tut_value_2">Then you count your *matadors* (Spitzen). These are the highest trumps in order. The first one is always the %1$s.</string>
+    <string name="tut_value_3">If you hold the highest trump, you play *with* (mit): count from the top how many you have without a gap. If you don’t, you play *without* (ohne): count from the top how many are missing before your first trump.</string>
+    <string name="tut_value_4">Add *one for the game* and multiply by the base value. For example %1$s with 1: “With 1, game 2, times 10 makes 20.”</string>
+    <string name="tut_value_5">*Beware of overbidding!* If your game turns out to be worth less than your bid, you have lost, even with 61 card points. The two cards in the Skat count as matadors too and can still change the value.</string>
+    <string name="tut_value_6">Null has fixed values: Null&#160;23, Null&#160;Hand&#160;35, Null&#160;Ouvert&#160;46, Null&#160;Ouvert&#160;Hand&#160;59. “Hand” and “Ouvert” are explained shortly.</string>
+    <string name="tut_value_q">You want %1$s as trumps. What is this game worth?</string>
+    <string name="tut_value_with_20">Almost! “With&#160;2” is right. You still need to add one for the game.</string>
+    <string name="tut_value_with_30">Right: with 2, game 3, times 10 makes 30. You may bid up to 30.</string>
+    <string name="tut_value_with_40">Not quite: you don’t have the %1$s. At this gap you stop counting.</string>
+    <string name="tut_value_without_22">Almost! “Without&#160;2” is right. You still need to add one for the game.</string>
+    <string name="tut_value_without_33">Right: without 2, game 3, times 11 makes 33.</string>
+    <string name="tut_value_without_44">Not quite: from the top, only the %1$s and the %2$s are missing. That is “without&#160;2”.</string>
+
+    <!-- 9 -->
+    <string name="tut_discard">The Skat</string>
+    <string name="tut_discard_1">If you win the bidding, you may *pick up the Skat*. Now you have twelve cards.</string>
+    <string name="tut_discard_2">You put any two cards back face down. This is called *discarding* (Drücken). Then you announce which game you play.</string>
+    <string name="tut_discard_3">The card points of your discards are yours. They are added to your tricks at the end.</string>
+    <string name="tut_discard_4">You may also leave the Skat where it is and announce your game at once. This is a *Hand game*. It counts one step more: “With 1, game 2, *Hand 3*.”</string>
+    <string name="tut_discard_5">In a Hand game the card points in the Skat are yours too. But you may not look at it until the game is over.</string>
+    <string name="tut_discard_q">Discard two cards. The choice is yours.</string>
+    <string name="tut_discard_one">Good, and one more. To change your mind, tap the card again.</string>
+    <string name="tut_discard_points">Done! These two cards already bring you %1$d card points.</string>
+    <string name="tut_discard_zero">Done! These two cards are worth no points. That is allowed too.</string>
+
+    <!-- 10 -->
+    <string name="tut_level">Schneider, Ouvert, Kontra</string>
+    <string name="tut_level_1">A big win is worth more. If the declarer has at least *90 card points*, the others are *Schneider*. That counts one step more. The declarer can be Schneider too: with 30 points or fewer.</string>
+    <string name="tut_level_2">A side that takes no trick at all is *Schwarz* (black). That is one more step.</string>
+    <string name="tut_level_3">In a Hand game you can *announce* both beforehand. Each announcement adds another step. But if you then fall short, you lose.</string>
+    <string name="tut_level_4">*Ouvert* means playing with your cards face up. In Null you can always do it. In a suit game or Grand it needs Hand and announced Schwarz.</string>
+    <string name="tut_level_5">A defender who doubts that you’ll win can say *Kontra*: the game counts double. This is possible before their first card, if they bid or held. If you answer *Re*, it counts four times. Kontra is not in the official rules, but it is very popular.</string>
+    <string name="tut_level_q">The declarer has 92 card points. The defenders have taken two tricks. What kind of win is it?</string>
+    <string name="tut_level_simple">Simple</string>
+    <string name="tut_level_schneider">Schneider</string>
+    <string name="tut_level_schwarz">Schwarz</string>
+    <string name="tut_level_simple_a">It is even better: the defenders have only 28 card points.</string>
+    <string name="tut_level_schneider_a">Right! With 28 card points, the defenders are Schneider.</string>
+    <string name="tut_level_schwarz_a">Not quite: for Schwarz, the defenders must not have a single trick.</string>
+    <string name="tut_level_value_q">%1$s with 1, won with 95 card points. The base value is 10. What does the game count?</string>
+    <string name="tut_level_value_20">Almost! “With 1, game 2” is right. But Schneider adds one more step.</string>
+    <string name="tut_level_value_30">Exactly: with 1, game 2, Schneider 3, times 10 makes 30.</string>
+    <string name="tut_level_value_40">A little too much: Schneider adds only one step, because it was not announced.</string>
+
+    <!-- 11 -->
+    <string name="tut_defence">Two against one</string>
+    <string name="tut_defence_1">When someone else plays alone, you are a *defender*. The two of you are a team, but only for this one game.</string>
+    <string name="tut_defence_2">Your tricks count together. *60 card points* are enough for you, because the declarer needs 61.</string>
+    <string name="tut_defence_3">When your partner takes the trick, you like to add a card with many points. This is called *Schmieren*.</string>
+    <string name="tut_defence_4">Against a Null your aim is different: you want the declarer to take a trick.</string>
+    <string name="tut_defence_5">Agreements and secret signals are forbidden. Only the cards you play may tell your partner something.</string>
+    <string name="tut_split_q">The declarer has 60 card points. The two of you have 60 as well. Who wins?</string>
+    <string name="tut_split_declarer">No, the declarer is exactly one point short. It takes 61.</string>
+    <string name="tut_split_defenders">Right! 60 card points are enough for the two of you.</string>
+    <string name="tut_split_nobody">There are no draws in Skat. Think of the 61 points.</string>
+    <string name="tut_feed_q">%1$s are trumps. Your partner played the %2$s. Which card brings your side the most points?</string>
+    <string name="tut_feed_done">Exactly, that is Schmieren: the %1$s adds ten points to your trick.</string>
+
+    <!-- 12 -->
+    <string name="tut_score">Keeping score</string>
+    <string name="tut_score_1">If you win as the declarer, you get the game value as points. If you lose, you are *charged double*.</string>
+    <string name="tut_score_2">In the *pub* (Kneipe) that is all: only the declarer’s points are written down.</string>
+    <string name="tut_score_3">Skat clubs and tournaments use *Seeger-Fabian* scoring. You get 50 extra points for every game you win as the declarer, and lose another 50 for every game you lose.</string>
+    <string name="tut_score_4">If the declarer loses, each of the two defenders gets 40 points. So good defence pays off as well.</string>
+    <string name="tut_score_5">Whoever has the most points after the last round wins.</string>
+    <string name="tut_pub_q">You play alone and lose. The game is worth %1$d. What is written down in the pub?</string>
+    <string name="tut_pub_20">Not quite: a lost game counts double.</string>
+    <string name="tut_pub_40">Right: a lost game counts double, so twice 20.</string>
+    <string name="tut_pub_90">That would be the Seeger-Fabian score. In the pub the value is only doubled.</string>
+    <string name="tut_league_q">The same game, worth %1$d, lost again. What is the Seeger-Fabian score?</string>
+    <string name="tut_league_40">That is only the doubled game value. Another 50 points come off.</string>
+    <string name="tut_league_70">Almost! First double the game value, then take off 50.</string>
+    <string name="tut_league_90">Right: minus 40 and minus 50 make −90. The other two get 40 points each.</string>
+
+    <!-- 13 -->
+    <string name="tut_ready">Ready to play</string>
+    <string name="tut_ready_1">You’ve made it! Now you know everything you need for your first game. The main points once more:</string>
+    <string name="tut_ready_2">*Follow suit* as long as you have the suit led.</string>
+    <string name="tut_ready_3">The four *%1$s* are always trumps, except in Null.</string>
+    <string name="tut_ready_4">The declarer needs *61 card points*. For the defenders, 60 are enough.</string>
+    <string name="tut_ready_5">Never bid more than your game is *worth*.</string>
+    <string name="tut_ready_6">This app won’t let you play a forbidden card by mistake. So just give it a try!</string>
+    <string name="tut_play">First easy game</string>
+    <string name="tut_leave">Play later</string>
+</resources>

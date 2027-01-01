@@ -1,0 +1,44 @@
+# AGENTS.md
+
+Android Skat game. No coaching in the game; the only teaching is the optional tutorial.
+README.md and CONTRIBUTING.md are written for humans (README: German and English in one file).
+All other docs: English, for agents, current state only, no more than necessary.
+
+## Fixed decisions
+- One difficulty for both opponents. Modes: Classic (Greenhorn, Easy, Medium, Hard), Mephisto, God
+  Mode. Never show algorithm names (Monte Carlo, network, hybrid) in the UI.
+- Never tell the player how Mephisto works: not in the app, not in README or release notes.
+- Greenhorn, Easy: Grand-Coach classic AI. Medium, Hard: Grand-Coach card-play network.
+- Defaults: German, French four-colour deck, Seeger-Fabian, Kontra/Re on, Bock off.
+- Reference device: Galaxy Tab A 2016 (SM-T580): Android 8.1, 32-bit ARM, 8 × Cortex-A53, 2 GB,
+  1920 × 1200. Every change must stay fluid there. No network permission.
+
+## Structure
+- `engine/`: Rust, owns rules, series, scoring, saved state and opponents. Kotlin sends action
+  strings and renders the JSON view (`src/view.rs` ↔ `engine/Model.kt`).
+- Contract: `engine/tests/contract.rs` writes `app/src/test/resources/engine.txt`, read by
+  `ModelTest.kt`. After a format change: `UPDATE_FIXTURES=1 cargo test --profile fast --test contract`.
+- Grand-Coach crates are pinned by revision in `engine/Cargo.toml`. Rule errors are fixed there.
+- Opponents think ahead (`Players::prepare`); live waits are bounded in `src/ai.rs`. Keep both.
+- Pictures in `app/src/main/assets` are generated: `art/cards.py`, `art/scene.py`. Edit `art/`, run
+  the script, commit both. Hands of the figures: four fingers each, thumbs behind the cards.
+
+## Traps
+- No mipmaps on HARDWARE bitmaps: the renderer of Android 8 aborts.
+- `engine/tests/games.rs` guards that prepared and live opponents decide alike; no wall clock in
+  decisions other than the bounded waits.
+- Texts exist twice: `values/` (German) and `values-en/`.
+
+## Checks
+Commands: CONTRIBUTING.md. UI changes: look at tablet (1920 × 1200, 240 dpi, API 27) and phone.
+Dependencies: `scripts/notices.py`. New files from others: `docs/third-party.md` first.
+
+## Release
+1. `versionCode`, `versionName` in `app/build.gradle.kts`.
+2. Signing key: properties file named by `GRANDSKAT_SIGNING_PROPERTIES` (default
+   `~/Android/keystores/grand-skat.properties`), never in git. Always the same key.
+3. Smoke test on API 27. The release APK is ARM only; for an x86_64 emulator build it with
+   `-Pgrandskat.abis=x86_64` first. Then, last and without that property:
+   `./gradlew :app:lintRelease :app:assembleRelease`; the APK must hold `lib/arm64-v8a` and
+   `lib/armeabi-v7a`.
+4. Tag `vX.Y.Z`, GitHub release with `Grand-Skat-X.Y.Z.apk` and its SHA-256, notes German first.

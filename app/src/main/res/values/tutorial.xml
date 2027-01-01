@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text between asterisks is shown in gold, see TutorialScreen.kt. -->
+<resources>
+    <string name="tut_next">Weiter</string>
+    <string name="tut_previous">Zurück</string>
+    <string name="tut_progress">%1$d / %2$d</string>
+    <string name="tut_progress_spoken">Lektion %1$d von %2$d</string>
+    <string name="tut_exercise">Übung</string>
+    <string name="tut_exercise_of">Übung %1$d von %2$d</string>
+    <string name="tut_next_exercise">Nächste Übung</string>
+    <string name="tut_again">Noch einmal</string>
+    <string name="tut_right">Richtig</string>
+    <string name="tut_wrong">Falsch</string>
+    <string name="tut_chosen">Gewählt</string>
+    <string name="tut_led">Ausgespielt</string>
+    <string name="tut_trick">Im Stich</string>
+    <string name="tut_hand">Deine Karten</string>
+    <string name="tut_first">zuerst</string>
+    <string name="tut_second">dann</string>
+    <string name="tut_third">zuletzt</string>
+    <string name="tut_jacks">Buben</string>
+    <string name="tut_jacks_german">Unter</string>
+    <string name="tut_declarer">Alleinspieler</string>
+    <string name="tut_defender">Gegenspieler</string>
+    <string name="tut_defenders">Gegenspieler</string>
+    <string name="tut_nobody">Niemand</string>
+    <string name="tut_skat">Skat</string>
+    <string name="tut_forehand">Vorhand</string>
+    <string name="tut_middlehand">Mittelhand</string>
+    <string name="tut_rearhand">Hinterhand</string>
+
+    <!-- Right answers with more to find -->
+    <string name="tut_follows">Richtig, %1$s darfst du spielen. Findest du noch eine Karte?</string>
+    <string name="tut_is_trump">Richtig, %1$s ist Trumpf. Findest du noch mehr?</string>
+    <string name="tut_jack_is_trump">Richtig, der %1$s ist Trumpf – wie alle vier %2$s. Findest du noch mehr?</string>
+    <!-- Wrong answers -->
+    <string name="tut_must_follow">%1$s geht hier nicht: Du hast %2$s auf der Hand und musst bedienen.</string>
+    <string name="tut_must_follow_trump">%1$s geht hier nicht: Ausgespielt ist Trumpf. Du hast auch einen Trumpf, also musst du ihn legen.</string>
+    <string name="tut_jack_does_not_follow">Vorsicht: Der %1$s ist Trumpf und zählt nicht als %2$s. Du musst mit einer Karte in %2$s bedienen.</string>
+    <string name="tut_lower">%1$s ist hier nicht die höchste Karte. Denk daran: Die 10 kommt gleich nach dem %2$s.</string>
+    <string name="tut_lower_in_null">%1$s ist hier nicht die höchste Karte. Beim Null steht die 10 zwischen %2$s und 9.</string>
+    <string name="tut_other_suit">%1$s gewinnt hier nicht: Ausgespielt wurde %2$s. Andere Farben können den Stich nicht bekommen.</string>
+    <string name="tut_beaten_by_trump">%1$s reicht hier nicht: In diesem Stich liegt ein Trumpf.</string>
+    <string name="tut_no_trump">%1$s ist kein Trumpf. Trumpf sind nur die vier %2$s und alle Karten in %3$s.</string>
+    <string name="tut_fewer_points">%1$s ist erlaubt. Eine andere Karte bringt euch aber noch mehr Augen.</string>
+
+    <!-- 1 -->
+    <string name="tut_aim">Worum geht es?</string>
+    <string name="tut_aim_1">Skat spielt man zu *dritt* mit 32 Karten. Jeder bekommt zehn Karten auf die Hand. Zwei Karten bleiben verdeckt liegen: Sie heißen *der Skat*.</string>
+    <string name="tut_aim_2">In jedem Spiel tritt *einer gegen zwei* an. Wer allein spielt, heißt *Alleinspieler*. Die beiden anderen sind die *Gegenspieler* und halten zusammen.</string>
+    <string name="tut_aim_3">Reihum legt jeder eine Karte auf den Tisch. Diese drei Karten sind ein *Stich*. Wer die stärkste Karte gelegt hat, bekommt ihn.</string>
+    <string name="tut_aim_4">Nach zehn Stichen wird gezählt: Hat der Alleinspieler genug Punkte gesammelt, gewinnt er. Sonst gewinnen die beiden anderen.</string>
+    <string name="tut_aim_5">Wer allein spielt, entscheidet sich vor jedem Spiel neu. Wie das geht, erfährst du später.</string>
+
+    <!-- 2 -->
+    <string name="tut_cards">Karten und Augen</string>
+    <string name="tut_cards_1">Es gibt vier *Farben*: %1$s, %2$s, %3$s und %4$s. Jede Farbe hat acht Karten.</string>
+    <string name="tut_cards_letters">Die Buchstaben auf den Karten: *A* ist das Ass, *K* der König, *D* die Dame und *B* der Bube.</string>
+    <string name="tut_cards_letters_german">Die Buchstaben auf den Karten: *A* ist das Ass, *K* der König, *O* der Ober und *U* der Unter.</string>
+    <string name="tut_cards_2">Jede Karte hat einen festen Zählwert. Diese Punkte heißen *Augen*:</string>
+    <string name="tut_cards_3">Alle 32 Karten zusammen haben *120 Augen*. Der Alleinspieler braucht mindestens *61* davon. Bei 60 zu 60 hat er verloren.</string>
+    <string name="tut_cards_q">Diese drei Karten sind ein Stich. Wie viele Augen sind das?</string>
+    <string name="tut_cards_21">Fast! 11 + 10 sind 21. Die dritte Karte zählt aber auch etwas.</string>
+    <string name="tut_cards_24">Richtig: 11 + 10 + 3 = 24 Augen.</string>
+    <string name="tut_cards_25">Knapp daneben. Schau noch einmal nach, wie viel die dritte Karte zählt.</string>
+
+    <!-- 3 -->
+    <string name="tut_tricks">Bedienen und Stiche machen</string>
+    <string name="tut_tricks_1">Einer legt die erste Karte: Er *spielt aus*. Die beiden anderen legen im Uhrzeigersinn je eine Karte dazu.</string>
+    <string name="tut_tricks_2">Dabei musst du *bedienen*: Wird %1$s ausgespielt, musst du %1$s legen, solange du diese Farbe hast. Hast du sie nicht, darfst du jede Karte legen.</string>
+    <string name="tut_tricks_3">Den Stich bekommt die *höchste Karte der ausgespielten Farbe*. Merk dir die Reihenfolge – die 10 kommt gleich nach dem %1$s:</string>
+    <string name="tut_tricks_4">Wer den Stich bekommt, spielt zum nächsten Stich aus.</string>
+    <string name="tut_tricks_5">Eine Karte fehlt hier noch: der %1$s. Die vier %2$s sind etwas Besonderes. Mehr dazu in der nächsten Lektion.</string>
+    <string name="tut_follow_q">Der %1$s wurde ausgespielt. Tippe alle Karten an, die du jetzt legen darfst.</string>
+    <string name="tut_follow_done">Genau! Du hast zwei Karten in %1$s, also musst du eine davon legen.</string>
+    <string name="tut_winner_q">Welche Karte bekommt diesen Stich? Tippe sie an.</string>
+    <string name="tut_winner_done">Richtig! Die 10 schlägt den König. Das %1$s ist zwar hoch, hat aber die falsche Farbe.</string>
+
+    <!-- 4 -->
+    <string name="tut_trumps">Trumpf im Farbspiel</string>
+    <string name="tut_trumps_1">Beim *Farbspiel* bestimmt der Alleinspieler eine Farbe zum *Trumpf*. Trumpf schlägt alle anderen Farben.</string>
+    <string name="tut_trumps_2">Auch die vier *%1$s* sind immer Trumpf, egal welche Farbe sie zeigen. Sie sind sogar die höchsten Trümpfe. Ihre Reihenfolge: %2$s, %3$s, %4$s, %5$s.</string>
+    <string name="tut_trumps_3">So gibt es elf Trümpfe. Ist zum Beispiel %1$s Trumpf, dann sind es diese – der höchste steht links:</string>
+    <string name="tut_trumps_4">Wird Trumpf ausgespielt, musst du Trumpf legen, wenn du einen hast.</string>
+    <string name="tut_trumps_5">Hast du die ausgespielte Farbe nicht, darfst du mit einem Trumpf *stechen*. Du darfst aber auch eine andere Karte *abwerfen*.</string>
+    <string name="tut_trumps_q">%1$s ist Trumpf. Tippe alle Trümpfe an.</string>
+    <string name="tut_trumps_done">Perfekt, das sind alle vier Trümpfe: zwei %1$s und zwei Karten in %2$s.</string>
+    <string name="tut_jack_q">%1$s ist Trumpf. Ausgespielt wurde die %2$s. Tippe alle Karten an, die du legen darfst.</string>
+    <string name="tut_jack_done">Genau! Der %1$s zählt zum Trumpf, nicht zu %2$s.</string>
+    <string name="tut_ruff_q">%1$s ist Trumpf. Welche Karte bekommt den Stich?</string>
+    <string name="tut_ruff_done">Richtig! Schon der kleinste Trumpf schlägt das %1$s einer anderen Farbe.</string>
+
+    <!-- 5 -->
+    <string name="tut_grand">Der Grand</string>
+    <string name="tut_grand_1">Beim *Grand* gibt es keine Trumpffarbe. Nur die vier *%1$s* sind Trumpf, in dieser Reihenfolge:</string>
+    <string name="tut_grand_2">Alle vier Farben sind gleich stark. In jeder gilt, was du schon kennst: %1$s, 10, König, %2$s, 9, 8, 7.</string>
+    <string name="tut_grand_3">Wird einer der %1$s ausgespielt und du hast auch einen, musst du ihn legen. Welche Farbe er zeigt, ist egal.</string>
+    <string name="tut_grand_4">„Grand“ heißt „groß“: Er bringt meist mehr Punkte als ein Farbspiel.</string>
+    <string name="tut_grand_winner_q">Es wird Grand gespielt. Welche Karte bekommt den Stich?</string>
+    <string name="tut_grand_winner_done">Richtig! Der %1$s ist Trumpf und sticht sogar das %2$s.</string>
+    <string name="tut_grand_follow_q">Es wird Grand gespielt. Ausgespielt wurde der %1$s. Was darfst du legen?</string>
+    <string name="tut_grand_follow_done">Genau! Der %1$s ist dein einziger Trumpf. Du musst ihn legen.</string>
+
+    <!-- 6 -->
+    <string name="tut_null">Das Nullspiel</string>
+    <string name="tut_null_1">Beim *Null* ist alles umgekehrt: Der Alleinspieler will *keinen einzigen Stich* bekommen. Bekommt er doch einen, hat er sofort verloren.</string>
+    <string name="tut_null_2">Es gibt *keinen Trumpf*. Auch die vier %1$s sind ganz normale Karten ihrer Farbe.</string>
+    <string name="tut_null_3">Die Reihenfolge ist anders als sonst. Die 10 rutscht nach unten:</string>
+    <string name="tut_null_4">Augen zählen beim Null nicht. Bedienen musst du trotzdem.</string>
+    <string name="tut_null_winner_q">Es wird Null gespielt. Welche Karte bekommt den Stich?</string>
+    <string name="tut_null_winner_done">Richtig! Beim Null schlägt der %1$s die 10.</string>
+    <string name="tut_null_follow_q">Es wird Null gespielt. Ausgespielt wurde die %1$s. Tippe alle Karten an, die du legen darfst.</string>
+    <string name="tut_null_follow_done">Genau! Beim Null zählt der %1$s ganz normal als %2$s.</string>
+
+    <!-- 7 -->
+    <string name="tut_bidding">Geben und Reizen</string>
+    <string name="tut_bidding_1">Einer ist der *Geber* und verteilt die Karten: jedem drei, zwei in den Skat, dann jedem vier und noch einmal drei.</string>
+    <string name="tut_bidding_2">Links vom Geber sitzt *Vorhand* und spielt zum ersten Stich aus. Danach kommen *Mittelhand* und *Hinterhand*. Zu dritt ist der Geber selbst Hinterhand.</string>
+    <string name="tut_bidding_3">Beim *Reizen* klärt ihr, wer allein spielt. Einer nennt Zahlen, das heißt *Sagen*. Der andere antwortet „Ja“ oder „Passe“, das heißt *Hören*:</string>
+    <string name="tut_bidding_duel">Mittelhand sagt, Vorhand hört.</string>
+    <string name="tut_bidding_duel_2">Hinterhand sagt, der Sieger hört.</string>
+    <string name="tut_bidding_4">Die Zahlen sind mögliche Spielwerte: %1$s und so weiter. „Ja“ heißt: Mein Spiel ist mindestens so viel wert.</string>
+    <string name="tut_bidding_5">Wer passt, ist raus. Wer übrig bleibt, wird Alleinspieler. Will niemand spielen, wird neu gegeben.</string>
+    <string name="tut_bidding_q">So lief das Reizen bisher. Wer nennt die nächste Zahl?</string>
+    <string name="tut_bidding_yes">Ja</string>
+    <string name="tut_bidding_pass">Passe</string>
+    <string name="tut_bidding_fore">Nein, Vorhand hat gepasst und darf nicht mehr mitreizen.</string>
+    <string name="tut_bidding_middle">Nicht ganz: Mittelhand hat gewonnen und hört jetzt zu. Wer war noch nicht dran?</string>
+    <string name="tut_bidding_rear">Genau! Hinterhand kann jetzt 22 sagen oder passen. Passt Hinterhand, spielt Mittelhand allein.</string>
+
+    <!-- 8 -->
+    <string name="tut_value">Was ist dein Spiel wert?</string>
+    <string name="tut_value_1">Wie hoch du reizen darfst, rechnest du aus. Jedes Spiel hat einen *Grundwert*:</string>
+    <string name="tut_value_2">Dann zählst du deine *Spitzen*. Das sind die höchsten Trümpfe der Reihe nach. Der erste ist immer der %1$s.</string>
+    <string name="tut_value_3">Hast du den höchsten Trumpf, spielst du *mit*: Zähle von oben, wie viele du ohne Lücke hast. Hast du ihn nicht, spielst du *ohne*: Zähle von oben, wie viele dir bis zu deinem ersten Trumpf fehlen.</string>
+    <string name="tut_value_4">Dazu kommt *eins für das Spiel*. Das Ergebnis nimmst du mal Grundwert. Zum Beispiel %1$s mit 1: „Mit 1, Spiel 2, mal 10 = 20.“</string>
+    <string name="tut_value_5">*Vorsicht beim Überreizen!* Ist dein Spiel am Ende weniger wert als deine gereizte Zahl, hast du verloren – auch mit 61 Augen. Die zwei Karten im Skat zählen bei den Spitzen mit und können den Wert noch ändern.</string>
+    <string name="tut_value_6">Null hat feste Werte: Null&#160;23, Null&#160;Hand&#160;35, Null&#160;Ouvert&#160;46, Null&#160;Ouvert&#160;Hand&#160;59. Was „Hand“ und „Ouvert“ bedeuten, kommt gleich.</string>
+    <string name="tut_value_q">%1$s soll Trumpf sein. Was ist dieses Spiel wert?</string>
+    <string name="tut_value_with_20">Fast! „Mit&#160;2“ stimmt. Es fehlt noch die Eins für das Spiel.</string>
+    <string name="tut_value_with_30">Richtig: mit 2, Spiel 3, mal 10 = 30. Bis 30 darfst du reizen.</string>
+    <string name="tut_value_with_40">Nicht ganz: Der %1$s fehlt dir. Bei dieser Lücke hörst du auf zu zählen.</string>
+    <string name="tut_value_without_22">Fast! „Ohne&#160;2“ stimmt. Es fehlt noch die Eins für das Spiel.</string>
+    <string name="tut_value_without_33">Richtig: ohne 2, Spiel 3, mal 11 = 33.</string>
+    <string name="tut_value_without_44">Nicht ganz: Von oben fehlen dir nur der %1$s und der %2$s. Das ist „ohne&#160;2“.</string>
+
+    <!-- 9 -->
+    <string name="tut_discard">Der Skat</string>
+    <string name="tut_discard_1">Hast du das Reizen gewonnen, darfst du den *Skat aufnehmen*. Dann hast du zwölf Karten.</string>
+    <string name="tut_discard_2">Zwei beliebige Karten legst du verdeckt wieder weg. Das heißt *Drücken*. Danach sagst du an, was du spielst.</string>
+    <string name="tut_discard_3">Die Augen der gedrückten Karten gehören dir. Sie zählen am Ende zu deinen Stichen.</string>
+    <string name="tut_discard_4">Du kannst den Skat auch liegen lassen und gleich ansagen. Das ist ein *Handspiel*. Es zählt eine Stufe mehr: „Mit 1, Spiel 2, *Hand 3*.“</string>
+    <string name="tut_discard_5">Auch beim Handspiel zählen die Augen im Skat für dich. Ansehen darfst du ihn aber erst nach dem Spiel.</string>
+    <string name="tut_discard_q">Drücke zwei Karten. Du darfst frei wählen.</string>
+    <string name="tut_discard_one">Gut, und noch eine. Willst du tauschen, tippe die Karte noch einmal an.</string>
+    <string name="tut_discard_points">Gedrückt! Diese zwei Karten bringen dir schon %1$d Augen.</string>
+    <string name="tut_discard_zero">Gedrückt! Diese zwei Karten haben keine Augen. Erlaubt ist auch das.</string>
+
+    <!-- 10 -->
+    <string name="tut_level">Schneider, Ouvert, Kontra</string>
+    <string name="tut_level_1">Ein hoher Sieg ist mehr wert. Hat der Alleinspieler mindestens *90 Augen*, sind die anderen *Schneider*. Das zählt eine Stufe mehr. Auch der Alleinspieler kann Schneider werden: wenn er höchstens 30 Augen hat.</string>
+    <string name="tut_level_2">Bekommt eine Seite gar keinen Stich, ist sie *schwarz*. Das ist noch eine Stufe mehr.</string>
+    <string name="tut_level_3">Bei einem Handspiel kannst du beides vorher *ansagen*. Jede Ansage bringt eine weitere Stufe. Schaffst du es dann nicht, hast du verloren.</string>
+    <string name="tut_level_4">*Ouvert* heißt: Du spielst mit offenen Karten. Beim Null geht das immer. Bei Farbspiel und Grand geht es nur mit Hand und angesagtem Schwarz.</string>
+    <string name="tut_level_5">Glaubt ein Gegenspieler nicht an deinen Sieg, sagt er *Kontra*: Das Spiel zählt doppelt. Das darf er vor seiner ersten Karte, wenn er gereizt oder gehalten hat. Antwortest du mit *Re*, zählt es vierfach. Kontra steht nicht in der offiziellen Skatordnung, ist aber sehr beliebt.</string>
+    <string name="tut_level_q">Der Alleinspieler hat 92 Augen. Die Gegenspieler haben zwei Stiche bekommen. Wie hat er gewonnen?</string>
+    <string name="tut_level_simple">Einfach</string>
+    <string name="tut_level_schneider">Schneider</string>
+    <string name="tut_level_schwarz">Schwarz</string>
+    <string name="tut_level_simple_a">Es ist sogar mehr: Die Gegenspieler haben nur 28 Augen.</string>
+    <string name="tut_level_schneider_a">Richtig! Mit 28 Augen sind die Gegenspieler Schneider.</string>
+    <string name="tut_level_schwarz_a">Nicht ganz: Für Schwarz dürften die Gegenspieler keinen einzigen Stich haben.</string>
+    <string name="tut_level_value_q">%1$s mit 1, gewonnen mit 95 Augen. Der Grundwert ist 10. Was zählt das Spiel?</string>
+    <string name="tut_level_value_20">Fast! „Mit 1, Spiel 2“ stimmt. Aber Schneider bringt noch eine Stufe.</string>
+    <string name="tut_level_value_30">Genau: mit 1, Spiel 2, Schneider 3, mal 10 = 30.</string>
+    <string name="tut_level_value_40">Etwas zu viel: Schneider bringt nur eine Stufe, denn es war nicht angesagt.</string>
+
+    <!-- 11 -->
+    <string name="tut_defence">Zu zweit gegen einen</string>
+    <string name="tut_defence_1">Spielt jemand anders allein, bist du *Gegenspieler*. Zu zweit seid ihr dann ein Team, aber nur für dieses eine Spiel.</string>
+    <string name="tut_defence_2">Eure Stiche zählen zusammen. Euch reichen *60 Augen*, denn der Alleinspieler braucht 61.</string>
+    <string name="tut_defence_3">Bekommt dein Partner den Stich, legst du ihm gern viele Augen dazu. Das heißt *Schmieren*.</string>
+    <string name="tut_defence_4">Gegen einen Null ist euer Ziel ein anderes: Der Alleinspieler soll einen Stich bekommen.</string>
+    <string name="tut_defence_5">Absprachen und heimliche Zeichen sind verboten. Nur die gelegten Karten dürfen etwas verraten.</string>
+    <string name="tut_split_q">Der Alleinspieler hat 60 Augen. Ihr beide habt auch 60. Wer gewinnt?</string>
+    <string name="tut_split_declarer">Nein, dem Alleinspieler fehlt genau ein Auge. Er braucht 61.</string>
+    <string name="tut_split_defenders">Richtig! Euch beiden reichen 60 Augen.</string>
+    <string name="tut_split_nobody">Ein Unentschieden gibt es beim Skat nicht. Denk an die 61 Augen.</string>
+    <string name="tut_feed_q">%1$s ist Trumpf. Dein Partner hat das %2$s gelegt. Welche Karte bringt euch die meisten Augen?</string>
+    <string name="tut_feed_done">Genau, das ist Schmieren: Die %1$s bringt eurem Stich zehn Augen mehr.</string>
+
+    <!-- 12 -->
+    <string name="tut_score">Die Abrechnung</string>
+    <string name="tut_score_1">Gewinnst du als Alleinspieler, bekommst du den Spielwert als Punkte. Verlierst du, wird er dir *doppelt abgezogen*.</string>
+    <string name="tut_score_2">In der *Kneipe* war es das schon: Nur die Punkte des Alleinspielers werden aufgeschrieben.</string>
+    <string name="tut_score_3">In Vereinen und Turnieren rechnet man nach *Seeger-Fabian*. Als Alleinspieler bekommst du für jeden Sieg 50 Punkte dazu. Für jedes verlorene Spiel gehen noch einmal 50 ab.</string>
+    <string name="tut_score_4">Verliert der Alleinspieler, bekommen die beiden Gegenspieler je 40 Punkte. So lohnt sich auch gutes Gegenspiel.</string>
+    <string name="tut_score_5">Wer nach der letzten Runde die meisten Punkte hat, gewinnt.</string>
+    <string name="tut_pub_q">Du spielst allein und verlierst. Das Spiel ist %1$d wert. Was wird in der Kneipe aufgeschrieben?</string>
+    <string name="tut_pub_20">Nicht ganz: Ein verlorenes Spiel zählt doppelt.</string>
+    <string name="tut_pub_40">Richtig: Verloren zählt doppelt, also zweimal 20.</string>
+    <string name="tut_pub_90">So viel wäre es nach Seeger-Fabian. In der Kneipe wird nur verdoppelt.</string>
+    <string name="tut_league_q">Dasselbe Spiel, Wert %1$d, wieder verloren. Was wird nach Seeger-Fabian aufgeschrieben?</string>
+    <string name="tut_league_40">Das ist erst der doppelte Spielwert. Es gehen noch einmal 50 Punkte ab.</string>
+    <string name="tut_league_70">Fast! Erst den Spielwert verdoppeln, dann 50 abziehen.</string>
+    <string name="tut_league_90">Richtig: 40 und 50 Minuspunkte sind −90. Die beiden anderen bekommen je 40 Punkte.</string>
+
+    <!-- 13 -->
+    <string name="tut_ready">Bereit zum Spielen</string>
+    <string name="tut_ready_1">Geschafft! Jetzt weißt du alles, was du für dein erstes Spiel brauchst. Das Wichtigste noch einmal:</string>
+    <string name="tut_ready_2">*Bedienen*, solange du die ausgespielte Farbe hast.</string>
+    <string name="tut_ready_3">Die vier *%1$s* sind immer Trumpf, nur beim Null nicht.</string>
+    <string name="tut_ready_4">Der Alleinspieler braucht *61 Augen*. Den Gegenspielern reichen 60.</string>
+    <string name="tut_ready_5">Reize nur so hoch, wie dein Spiel *wert* ist.</string>
+    <string name="tut_ready_6">Eine verbotene Karte kannst du in dieser App nicht aus Versehen spielen. Probier es einfach aus!</string>
+    <string name="tut_play">Erstes leichtes Spiel</string>
+    <string name="tut_leave">Später spielen</string>
+</resources>

@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: EUPL-1.2
+package io.github.naturelle137.grandskat
+
+import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.naturelle137.grandskat.engine.Config
+import io.github.naturelle137.grandskat.engine.Engine
+import io.github.naturelle137.grandskat.engine.Mode
+import io.github.naturelle137.grandskat.engine.Session
+import io.github.naturelle137.grandskat.game.Table
+import kotlinx.coroutines.launch
+import java.security.SecureRandom
+
+enum class Screen { HOME, SETUP, TABLE, TUTORIAL, SETTINGS, ABOUT }
+
+/** Navigation, settings and the life of the running series. */
+class AppViewModel(app: Application) : AndroidViewModel(app) {
+    private val store = Store(app)
+
+    var settings by mutableStateOf(store.settings)
+        private set
+
+    /** Open screens, the visible one last. */
+    var stack by mutableStateOf(listOf(Screen.HOME))
+        private set
+
+    /** Mode chosen on the home screen for [Screen.SETUP]. */
+    var mode by mutableStateOf(Mode.CLASSIC)
+        private set
+
+    var table by mutableStateOf<Table?>(null)
+        private set
+
+    /** A series can be continued. */
+    var canContinue by mutableStateOf(store.series != null)
+        private set
+
+    /** Lesson of the tutorial. */
+    var lesson by mutableIntStateOf(store.lesson)
+        private set
+
+    val screen get() = stack.last()
+
+    private var seed = 0L
+
+    /** The series being set up. */
+    private var next: Session? = null
+
+    init {
+        viewModelScope.launch { Engine.load(app) }
+    }
+
+    fun open(screen: Screen) {
+        if (this.screen == screen) return
+        // The computer players wait until the human looks at the table again.
+        if (this.screen == Screen.TABLE) table?.pause()
+        stack = stack + screen
+    }
+
+    /** `false` if there is nothing to go back to. */
+    fun back(): Boolean {
+        if (stack.size == 1) return false
+        if (screen == Screen.TABLE) leaveTable()
+        if (screen == Screen.SETUP) {
+            Engine.stop()
+            next?.close()
+            next = null
+        }
+        stack = stack.dropLast(1)
+        onForeground()
+        return true
+    }
+
+    fun change(settings: Settings) {
+        this.settings = settings
+        store.settings = settings
+    }
+
+    fun reach(lesson: Int) {
+        this.lesson = lesson
+        store.lesson = lesson
+    }
+
+    /** Opens the choices for a new series; its first deal is drawn now. */
+    fun setUp(mode: Mode) {
+        this.mode = mode
+        seed = SecureRandom().nextLong()
+        open(Screen.SETUP)
+        shuffle()
+    }
+
+    /** Changes a choice for the new series. */
+    fun choose(table: Config) {
+        change(settings.copy(table = table))
+        shuffle()
+    }
+
+    /** Lets the computer players look at their first cards while the human chooses. */
+    private fun shuffle() {
+        next?.close()
+        next = Session.start(settings.table.copy(mode = mode), seed).also { it.prepare(next = false) }
+    }
+
+    fun start() {
+        sit(next ?: return)
+        next = null
+    }
+
+    /** Continues the saved series; a damaged one is dropped. */
+    fun resume() {
+        val session = store.series?.let(Session::restore)
+        if (session == null) keep(null) else sit(session)
+    }
+
+    private fun sit(session: Session) {
+        table?.close()
+        keep(session.save())
+        table = Table(session, viewModelScope, { settings.speed }, ::keep).also { it.resume() }
+        stack = listOf(Screen.HOME, Screen.TABLE)
+    }
+
+    private fun keep(save: String?) {
+        store.series = save
+        canContinue = save != null
+    }
+
+    private fun leaveTable() {
+        // A finished series leaves nothing to continue.
+        if (table?.view?.let { it.over && it.phase.isOver } == true) {
+            keep(null)
+        }
+        table?.close()
+        table = null
+    }
+
+    fun onForeground() {
+        if (screen == Screen.TABLE) table?.resume()
+        if (screen == Screen.SETUP) next?.prepare(next = false)
+    }
+
+    fun onBackground() {
+        table?.pause()
+        Engine.stop()
+    }
+
+    override fun onCleared() {
+        Engine.stop()
+        table?.close()
+        next?.close()
+    }
+}

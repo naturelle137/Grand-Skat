@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: EUPL-1.2
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+# Only main writes caches, pull requests read them.
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo fmt --check
+      - name: Licences and notices
+        run: |
+          python3 -B -m doctest ../scripts/notices.py
+          ../scripts/notices.py --check
+      - run: cargo clippy --locked --profile fast --all-targets -- -D warnings
+      - name: cargo clippy (Android bridge)
+        run: cargo clippy --locked --profile fast --lib --target aarch64-linux-android -- -D warnings
+      - run: cargo test --locked --profile fast
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Install Android SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-37.2" "build-tools;36.0.0" "ndk;28.2.13676358" > /dev/null
+      - name: Install Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+        working-directory: engine
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Test, lint and build the unsigned release
+        run: ./gradlew :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+      - name: Libraries in the APK match the notices
+        run: |
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath \
+            | scripts/notices.py --classpath
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: reports
+          path: app/build/reports/
+          if-no-files-found: ignore
+
+  # The only required check.
+  ci-ok:
+    if: always()
+    needs: [engine, app]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Both jobs succeeded
+        env:
+          ENGINE: ${{ needs.engine.result }}
+          APP: ${{ needs.app.result }}
+        run: |
+          echo "engine: $ENGINE, app: $APP"
+          test "$ENGINE" = success
+          test "$APP" = success
