@@ -42,13 +42,18 @@ class ModelTest {
             Cards.sorted(hand, GameType.SPADES),
         )
         assertEquals(
-            listOf(jackClubs, jackDiamonds, tenHearts, kingHearts, aceSpades, sevenSpades),
+            listOf(jackClubs, jackDiamonds, aceSpades, sevenSpades, tenHearts, kingHearts),
             Cards.sorted(hand, GameType.GRAND),
         )
         // No trumps, and the ten is a low card.
         assertEquals(
-            listOf(jackClubs, kingHearts, tenHearts, aceSpades, sevenSpades, jackDiamonds),
+            listOf(jackClubs, aceSpades, sevenSpades, kingHearts, tenHearts, jackDiamonds),
             Cards.sorted(hand, GameType.NULL),
         )
+        // Clubs, spades, hearts, diamonds; only a trump suit moves to the front.
+        val aces = List(4) { Cards.of(it, Cards.ACE) }
+        for (game in listOf(null, GameType.NULL, GameType.GRAND, GameType.CLUBS)) assertEquals(aces, Cards.sorted(aces.reversed(), game))
+        assertEquals(listOf(2, 0, 1, 3), Cards.sorted(aces, GameType.HEARTS).map(Cards::suit))
+        assertEquals(listOf(3, 0, 1, 2), Cards.sorted(aces, GameType.DIAMONDS).map(Cards::suit))
     }
 }

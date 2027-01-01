@@ -180,7 +180,7 @@ internal object Exercises {
     val follow = CardExercise(
         Goal.LEGAL,
         GameType.GRAND,
-        cards(HEARTS, Cards.TEN, Cards.EIGHT) + cards(CLUBS, Cards.ACE) + cards(SPADES, Cards.QUEEN) +
+        cards(CLUBS, Cards.ACE) + cards(SPADES, Cards.QUEEN) + cards(HEARTS, Cards.TEN, Cards.EIGHT) +
             cards(DIAMONDS, Cards.TEN, Cards.SEVEN),
         cards(HEARTS, Cards.TEN, Cards.EIGHT).toSet(),
         cards(HEARTS, Cards.KING),
@@ -227,7 +227,7 @@ internal object Exercises {
     val grandFollow = CardExercise(
         Goal.LEGAL,
         GameType.GRAND,
-        jacks(HEARTS) + cards(CLUBS, Cards.TEN) + cards(HEARTS, Cards.ACE) + cards(SPADES, Cards.NINE) +
+        jacks(HEARTS) + cards(CLUBS, Cards.TEN) + cards(SPADES, Cards.NINE) + cards(HEARTS, Cards.ACE) +
             cards(DIAMONDS, Cards.ACE, Cards.SEVEN),
         jacks(HEARTS).toSet(),
         jacks(DIAMONDS),
@@ -243,7 +243,7 @@ internal object Exercises {
     val nullFollow = CardExercise(
         Goal.LEGAL,
         GameType.NULL,
-        cards(CLUBS, Cards.JACK, Cards.EIGHT) + cards(HEARTS, Cards.NINE) + cards(SPADES, Cards.JACK, Cards.SEVEN) +
+        cards(CLUBS, Cards.JACK, Cards.EIGHT) + cards(SPADES, Cards.JACK, Cards.SEVEN) + cards(HEARTS, Cards.NINE) +
             cards(DIAMONDS, Cards.KING),
         cards(SPADES, Cards.JACK, Cards.SEVEN).toSet(),
         cards(SPADES, Cards.EIGHT),
@@ -263,12 +263,12 @@ internal object Exercises {
         listOf(22, 33, 44),
         33,
         jacks(HEARTS, DIAMONDS) + cards(SPADES, Cards.ACE, Cards.KING, Cards.QUEEN, Cards.NINE) +
-            cards(HEARTS, Cards.ACE, Cards.TEN) + cards(CLUBS, Cards.EIGHT) + cards(DIAMONDS, Cards.ACE),
+            cards(CLUBS, Cards.EIGHT) + cards(HEARTS, Cards.ACE, Cards.TEN) + cards(DIAMONDS, Cards.ACE),
     )
 
     val discard = DiscardExercise(
         jacks(CLUBS, HEARTS) + cards(CLUBS, Cards.ACE, Cards.TEN, Cards.QUEEN, Cards.EIGHT, Cards.SEVEN) +
-            cards(HEARTS, Cards.ACE, Cards.NINE) + cards(SPADES, Cards.TEN) + cards(DIAMONDS, Cards.KING, Cards.SEVEN),
+            cards(SPADES, Cards.TEN) + cards(HEARTS, Cards.ACE, Cards.NINE) + cards(DIAMONDS, Cards.KING, Cards.SEVEN),
     )
 
     /** The defenders have two tricks. */

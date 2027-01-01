@@ -246,30 +246,22 @@ object Cards {
 
     /**
      * The order in which a player holds the cards for [game]: trumps first,
-     * then the suits by turns black and red. Before the announcement (`null`)
+     * then clubs, spades, hearts, diamonds. Before the announcement (`null`)
      * jacks lead as in a Grand.
      */
     fun sorted(cards: Collection<Int>, game: GameType?): List<Int> {
         if (game == GameType.NULL) {
-            return cards.sortedWith(compareBy({ SUITS.indexOf(suit(it)) }, { -rank(it) }))
+            return cards.sortedWith(compareBy({ suit(it) }, { -rank(it) }))
         }
         val trump = game?.suit
-        val suits = if (trump == null) SUITS else rotateTo(trump)
         return cards.sortedWith(
             compareBy(
-                { if (rank(it) == JACK) 0 else 1 + suits.indexOf(suit(it)) },
+                { if (rank(it) == JACK) 0 else if (suit(it) == trump) 1 else 2 + suit(it) },
                 { if (rank(it) == JACK) suit(it) else -STRENGTH[rank(it)] },
             ),
         )
     }
 
-    private val SUITS = listOf(0, 2, 1, 3)
-
     /** Strength outside Null by rank: 7 8 9 D K 10 A. */
     private val STRENGTH = intArrayOf(0, 1, 2, 5, 0, 3, 4, 6)
-
-    private fun rotateTo(first: Int): List<Int> {
-        val at = SUITS.indexOf(first)
-        return List(4) { SUITS[(at + it) % 4] }
-    }
 }
