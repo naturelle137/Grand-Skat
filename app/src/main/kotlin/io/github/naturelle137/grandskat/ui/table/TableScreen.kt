@@ -170,11 +170,12 @@ fun TableScreen(
                 val bias = if (above) { if (tablet) -0.62f else -0.95f } else { if (tablet) 0.06f else -0.08f }
                 Prompt(view, raised, table::act, Modifier.align(BiasAlignment(0f, bias)))
                 if (conceding) {
-                    ConcedeQuestion(view, { conceding = false }, { table.act(Table.CONCEDE) }, Modifier.align(BiasAlignment(0f, bias)))
+                    ConcedeQuestion(view, { conceding = false }, { conceding = false; table.act(Table.CONCEDE) }, Modifier.align(BiasAlignment(0f, bias)))
                 }
-                Row(Modifier.align(Alignment.BottomEnd), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                    KontraButton(view, table::act)
+                // One above the other: side by side they cover the last card on phones.
+                Column(Modifier.align(Alignment.BottomEnd), Arrangement.spacedBy(8.dp), Alignment.End) {
                     if (view.legal.concede) ConcedeButton(view) { conceding = true }
+                    KontraButton(view, table::act)
                 }
             }
         }

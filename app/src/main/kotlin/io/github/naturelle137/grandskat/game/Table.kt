@@ -217,7 +217,8 @@ class Table(
                 }
                 EventKind.REVEAL, EventKind.FINISH, EventKind.CONCEDE -> Unit
                 EventKind.AGREE, EventKind.REFUSE -> {
-                    event.player?.let { speech = speech + (it to Speech(event, ++serial)) }
+                    // One after the other: two long answers do not fit side by side.
+                    event.player?.let { speech = mapOf(it to Speech(event, ++serial)) }
                     pause(ANSWER)
                 }
                 else -> {

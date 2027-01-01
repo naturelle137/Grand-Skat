@@ -94,7 +94,7 @@ pub struct ResultView {
     pub won: bool,
     /// The value did not reach the bid.
     pub overbid: bool,
-    /// Given up by the human; `augen` mean nothing then.
+    /// Lost because the human gave up; `augen` mean nothing then.
     pub conceded: bool,
     /// Card points of the declarer with the Skat.
     pub augen: u8,
@@ -267,7 +267,7 @@ impl Session {
             ResultView {
                 won: r.won,
                 overbid: r.ueberreizt,
-                conceded,
+                conceded: conceded && r.won != (own.declarer == Some(own.seat)),
                 augen: r.outcome.declarer_augen,
                 schneider: r.schneider,
                 schwarz: r.schwarz,

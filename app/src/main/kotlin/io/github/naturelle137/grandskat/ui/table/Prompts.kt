@@ -265,7 +265,7 @@ internal fun ConcedeQuestion(view: TableView, onCancel: () -> Unit, onConcede: (
         else -> stringResource(R.string.give_up_hint)
     }
     Question(stringResource(if (declares) R.string.give_up_question else R.string.give_away_question), hint, modifier) {
-        SkatButton(stringResource(R.string.play_on), onCancel, Modifier.weight(1f))
+        SkatButton(stringResource(R.string.no), onCancel, Modifier.weight(1f))
         SkatButton(stringResource(if (declares) R.string.give_up else R.string.give_away), onConcede, Modifier.weight(1f), primary = true)
     }
 }

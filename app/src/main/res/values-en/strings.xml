@@ -160,7 +160,6 @@
     <string name="give_up_question">Give up the game?</string>
     <string name="give_up_hint">One opponent has to agree.</string>
     <string name="give_up_free_hint">With nine or ten cards nobody has to agree.</string>
-    <string name="play_on">Play on</string>
     <string name="no">No</string>
     <string name="say_hold">Yes</string>
     <string name="say_pass">Pass</string>

@@ -87,6 +87,13 @@ pub fn result(game: &Game, by: Seat, stage: Stage) -> Option<GameResult> {
         })
     };
     if by == declarer {
+        // What is won already stays won (ISkO 4.1.3).
+        let own = || game.tricks().iter().filter(|t| t.winner == declarer);
+        let augen = all.skat.augen() + own().map(|t| t.augen()).sum::<u8>();
+        let now = settled(augen, own().count() as u8, 10);
+        if contract.game != GameType::Null && now.won {
+            return Some(now);
+        }
         // One trick loses a Null game; elsewhere it only rules out Schwarz.
         return Some(settled(31, 1, 10));
     }

@@ -183,7 +183,7 @@ fn a_refusal_lasts_for_one_trick() {
 fn a_declarer_gives_in_freely_at_first_and_then_with_consent() {
     let players = players();
     let mut session = Session::new(config(Mode::Classic, Level::Rookie), 33);
-    let mut later = [0; 2];
+    let (mut later, mut won) = ([0; 2], 0);
     for game in 0..40 {
         while session.current().is_some() {
             if session.can_concede() && session.view().declarer == Some(0) {
@@ -200,8 +200,18 @@ fn a_declarer_gives_in_freely_at_first_and_then_with_consent() {
                 if said.accepted() {
                     let result = given.view().result.unwrap();
                     let contract = given.view().contract.unwrap();
-                    assert!(!result.won && result.conceded);
-                    assert!(!result.schneider || contract.schneider);
+                    // Only a game that is decided already stays won.
+                    let cards = session.game().omniscient_view();
+                    let tricks = session.game().tricks().iter();
+                    let own = tricks.filter(|t| Some(t.winner) == session.game().declarer());
+                    let augen = cards.skat.augen() + own.map(|t| t.augen()).sum::<u8>();
+                    let plain = !contract.schneider && contract.game != "null";
+                    if plain && !result.overbid {
+                        assert_eq!(result.won, augen >= 61);
+                        won += u32::from(result.won);
+                    }
+                    assert_eq!(result.conceded, !result.won);
+                    assert!(result.won || !result.schneider || contract.schneider);
                     assert!(result.bock_trigger.is_none() || result.kontra > 1);
                 }
             }
@@ -217,7 +227,7 @@ fn a_declarer_gives_in_freely_at_first_and_then_with_consent() {
         }
         session.next_deal();
     }
-    assert!(later[0] > 0 && later[1] > 0, "{later:?}");
+    assert!(later[0] > 0 && later[1] > 0 && won > 0, "{later:?} {won}");
 }
 
 #[test]

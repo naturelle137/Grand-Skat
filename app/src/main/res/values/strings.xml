@@ -162,7 +162,6 @@
     <string name="give_up_question">Das Spiel aufgeben?</string>
     <string name="give_up_hint">Ein Gegner muss zustimmen.</string>
     <string name="give_up_free_hint">Mit neun oder zehn Karten geht das ohne Zustimmung.</string>
-    <string name="play_on">Weiterspielen</string>
     <string name="no">Nein</string>
     <string name="say_hold">Ja</string>
     <string name="say_pass">Passe</string>
