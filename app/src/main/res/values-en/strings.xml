@@ -111,12 +111,20 @@
     </string-array>
     <string name="confirm_card">Confirm cards</string>
     <string name="confirm_card_hint">Tap once to choose a card, again to play it.</string>
+    <string name="sound">Sound</string>
+    <string name="sound_hint">Cards, shuffling and the knock for a pass.</string>
+    <string name="room_sound">Room</string>
+    <string name="room_sound_hint">Quiet sounds of the pub, heaven and hell.</string>
+    <string name="haptics">Vibration</string>
+    <string name="haptics_hint">When you play a card or pass.</string>
     <string name="check_updates">Look for updates</string>
     <string name="check_updates_hint">Asks GitHub for a new version once a day. Apart from that the game does not use the internet.</string>
 
     <!-- Table -->
     <string name="home">Home</string>
     <string name="scores">Score sheet</string>
+    <string name="sound_off">Turn sound off</string>
+    <string name="sound_on">Turn sound on</string>
     <string name="last_trick">Last trick</string>
     <string name="last_trick_of">Last trick: %1$s</string>
     <string name="game_number">Game %1$d</string>
@@ -234,7 +242,7 @@
     <string name="update_failed">GitHub does not answer. Are you connected to the internet?</string>
     <string name="update_download">Get version %1$s</string>
     <string name="about_text">Grand Skat is free software without adverts and without an account. It only goes online to look for updates. Rules, computer opponents and playing strength come from the learning program Grand-Coach.</string>
-    <string name="about_licence">Program: EUPL-1.2. Pictures and texts: CC BY-SA 4.0. The characters and backgrounds were made with a local image model and then edited.</string>
+    <string name="about_licence">Program: EUPL-1.2. Pictures, sounds and texts: CC BY-SA 4.0. The characters and backgrounds were made with a local image model and then edited.</string>
     <string name="source_code">Source code</string>
     <string name="third_party">Third-party components</string>
 </resources>

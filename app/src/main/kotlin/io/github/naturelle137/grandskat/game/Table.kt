@@ -33,6 +33,7 @@ class Table(
     private val session: Session,
     private val scope: CoroutineScope,
     private val speed: () -> Speed,
+    private val onCue: (Cue) -> Unit,
     private val onChange: (save: String?) -> Unit,
 ) {
     /** The state of the game; behind it the pictures below may lag a moment. */
@@ -114,6 +115,7 @@ class Table(
     fun nextDeal() {
         if (!settled || view.over || !session.nextDeal()) return
         speech = emptyMap()
+        onCue(Cue(Sound.SHUFFLE))
         sync()
         onChange(session.save())
         resume()
@@ -206,10 +208,12 @@ class Table(
                     if (trick.isEmpty()) speech = emptyMap()
                     view = next
                     trick = trick + Played(event.player ?: HUMAN, event.cards.single())
+                    cue(event, (LANDING * speed().factor).toLong())
                 }
                 EventKind.TRICK -> {
                     pause(TRICK)
                     taker = event.player
+                    cue(event)
                     delay((SWEEP * speed().factor).toLong())
                     trick = emptyList()
                     taker = null
@@ -225,6 +229,7 @@ class Table(
                     view = next
                     if (event.kind == EventKind.ANNOUNCE) speech = emptyMap()
                     event.player?.let { speech = speech + (it to Speech(event, ++serial)) }
+                    cue(event)
                 }
             }
         }
@@ -241,6 +246,12 @@ class Table(
         }
     }
 
+    /** Lets [event] be heard, a played card only when it reaches the table. */
+    private fun cue(event: TableEvent, after: Long = 0) {
+        val cue = Cue(Cue.of(event.kind) ?: return, event.player ?: HUMAN)
+        if (after == 0L) onCue(cue) else scope.launch { delay(after); onCue(cue) }
+    }
+
     private suspend fun pause(millis: Long) {
         if (millis <= 0) return
         while (hurry.tryReceive().isSuccess) { /* taps from before */ }
@@ -254,6 +265,9 @@ class Table(
         const val TRICK = 1400L
         const val ANNOUNCE = 1600L
         const val SWEEP = 380L
+
+        /** A card flies for 230; it is nearly there by now, and the speaker takes a moment, too. */
+        const val LANDING = 110L
         const val ANSWER = 1500L
 
         /** For [act]: the human wants to give up the game. */

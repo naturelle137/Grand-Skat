@@ -3,6 +3,7 @@ package io.github.naturelle137.grandskat
 
 import android.content.Context
 import android.content.res.Configuration
+import android.media.AudioManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -49,6 +50,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        // The volume keys mean the game, even while nothing is to be heard.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         setContent { SkatTheme(model.settings.deck) { App(model, { touches }, ::recreate) } }
     }
 
@@ -68,7 +71,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        model.onForeground()
+        model.onStart()
         model.checkUpdatesDaily()
     }
 
@@ -110,7 +113,7 @@ private fun App(model: AppViewModel, touches: () -> Int, onLanguage: () -> Unit)
         Screen.SETUP -> SetupScreen(model.mode, model.settings.table, model.canContinue, model::choose, model::start, back)
         Screen.TABLE -> model.table?.let { table ->
             key(table) {
-                TableScreen(table, model.settings, back, { model.open(Screen.SETTINGS) }) {
+                TableScreen(table, model.settings, back, { model.open(Screen.SETTINGS) }, model::toggleSound) {
                     back()
                     model.setUp(table.view.config.mode)
                 }

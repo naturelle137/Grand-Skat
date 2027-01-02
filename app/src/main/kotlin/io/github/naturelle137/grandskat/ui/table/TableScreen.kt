@@ -73,6 +73,7 @@ import io.github.naturelle137.grandskat.ui.Stage
 import io.github.naturelle137.grandskat.ui.announced
 import io.github.naturelle137.grandskat.ui.contractName
 import io.github.naturelle137.grandskat.ui.playerName
+import io.github.naturelle137.grandskat.ui.rememberHaptics
 
 private enum class Sheet { NONE, SCORES, LAST_TRICK }
 
@@ -82,6 +83,8 @@ private enum class Sheet { NONE, SCORES, LAST_TRICK }
  */
 private const val OFFER_REACTION = 500
 
+private const val PASS = "pass"
+
 /** The game itself. */
 @Composable
 fun TableScreen(
@@ -89,11 +92,13 @@ fun TableScreen(
     settings: Settings,
     onHome: () -> Unit,
     onSettings: () -> Unit,
+    onSound: () -> Unit,
     onNewSeries: () -> Unit,
 ) {
     val view = table.view
     val mode = view.config.mode
     val pace = settings.speed.factor
+    val haptics = rememberHaptics(settings.haptics)
     var sheet by remember { mutableStateOf(Sheet.NONE) }
     // Cards put aside for the Skat or, with confirmation, the card to play.
     var raised by remember(view.number, view.phase) { mutableStateOf(emptySet<Int>()) }
@@ -146,6 +151,7 @@ fun TableScreen(
                         else -> {
                             launch = from
                             raised = emptySet()
+                            haptics?.card()
                             table.act("play:$card")
                         }
                     }
@@ -158,7 +164,7 @@ fun TableScreen(
             for (player in LEFT..RIGHT) SpeechBubble(table, player, stage)
         }
 
-        Header(view, table, onHome, onSettings) { sheet = Sheet.SCORES }
+        Header(view, table, onSettings) { sheet = Sheet.SCORES }
         OwnPlate(view, table, Modifier.align(Alignment.BottomCenter))
 
         val tablet = LocalMetrics.current.tablet
@@ -177,7 +183,10 @@ fun TableScreen(
                 val bias = if (above) { if (tablet) -0.62f else -0.95f } else { if (tablet) 0.06f else -0.08f }
                 val answer = { action: String ->
                     val meant = !view.legal.offer || SystemClock.uptimeMillis() >= table.turnSince + OFFER_REACTION
-                    if (meant) table.act(action)
+                    if (meant) {
+                        if (action == PASS) haptics?.knock()
+                        table.act(action)
+                    }
                 }
                 Prompt(view, raised, answer, Modifier.align(BiasAlignment(0f, bias)))
                 if (conceding) {
@@ -192,6 +201,8 @@ fun TableScreen(
         }
 
         if (table.settled) ResultPanel(view, table.records, table::nextDeal, { sheet = Sheet.SCORES }, onHome, onNewSeries)
+        // Above the result: the room can be heard there, too.
+        Corner(settings.sound, onHome, onSound)
         when (sheet) {
             Sheet.SCORES -> ScoreSheet(view, table.records) { sheet = Sheet.NONE }
             Sheet.LAST_TRICK -> LastTrick(view) { sheet = Sheet.NONE }
@@ -228,7 +239,12 @@ private val plateColour = Color(0xCC140B06)
 
 /** Name plates of the opponents, the game number and the buttons at the top. */
 @Composable
-private fun Header(view: TableView, table: Table, onHome: () -> Unit, onSettings: () -> Unit, onScores: () -> Unit) {
+private fun Header(
+    view: TableView,
+    table: Table,
+    onSettings: () -> Unit,
+    onScores: () -> Unit,
+) {
     val metrics = LocalMetrics.current
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val stage = with(LocalDensity.current) { Stage(maxWidth.toPx(), maxHeight.toPx()) }
@@ -261,15 +277,28 @@ private fun Header(view: TableView, table: Table, onHome: () -> Unit, onSettings
             }
         }
         Row(
-            Modifier.align(Alignment.TopStart).windowInsetsPadding(WindowInsets.displayCutout).padding(4.dp),
-        ) { IconAction(R.drawable.ic_home, stringResource(R.string.home), onHome) }
-        Row(
             Modifier.align(Alignment.TopEnd).windowInsetsPadding(WindowInsets.displayCutout).padding(4.dp),
         ) {
             IconAction(R.drawable.ic_scores, stringResource(R.string.scores), onScores)
             IconAction(R.drawable.ic_settings, stringResource(R.string.settings), onSettings)
         }
     }
+}
+
+/** Home and mute. */
+@Composable
+private fun Corner(sound: Boolean, onHome: () -> Unit, onSound: () -> Unit) {
+    val modifier = Modifier.windowInsetsPadding(WindowInsets.displayCutout).padding(4.dp)
+    val buttons = @Composable {
+        IconAction(R.drawable.ic_home, stringResource(R.string.home), onHome)
+        IconAction(
+            if (sound) R.drawable.ic_sound else R.drawable.ic_sound_off,
+            stringResource(if (sound) R.string.sound_off else R.string.sound_on),
+            onSound,
+        )
+    }
+    // On phones the name plate leaves no room for a second button beside the first.
+    if (LocalMetrics.current.tablet) Row(modifier) { buttons() } else Column(modifier) { buttons() }
 }
 
 @Composable
