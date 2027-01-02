@@ -9,28 +9,32 @@ import io.github.naturelle137.grandskat.engine.HUMAN
 import io.github.naturelle137.grandskat.engine.TableEvent
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlin.random.Random
 
 /** Who speaks; recordings in `assets/voices/<folder>`. The human is [MAN] or [WOMAN]. */
 enum class Voice(val folder: String) { GERDA("gerda"), HINNERK("hinnerk"), MAN("man"), WOMAN("woman") }
 
-/** Something said aloud: its words, and the recording, which lasts [millis]. */
-data class Line(val text: String, val file: String, val millis: Long)
+/** Something said aloud: its words, what they mean in [english] if that is known, and the recording, which lasts [millis]. */
+data class Line(val text: String, val english: String?, val file: String, val millis: Long)
 
 /** Everything that can be said: `assets/voices/lines.json`, written by `art/voices.py`. */
-class Lines(json: String) {
+class Lines(json: String, private val random: Random = Random) {
     @Serializable
-    private class Take(val text: String, val millis: Long)
+    private class Take(val text: String, val millis: Long, val english: String? = null)
 
     /** By folder and key. */
     private val takes = Json.decodeFromString<Map<String, Map<String, List<Take>>>>(json)
+
+    /** The last choice by path. */
     private val said = mutableMapOf<String, Int>()
 
     /** What [voice] says for [key], each time in other words, if there are some. */
     fun next(voice: Voice, key: String): Line? {
         val choices = takes[voice.folder]?.get(key) ?: return null
         val path = "${voice.folder}/$key"
-        val i = said.merge(path, 1, Int::plus)!! % choices.size
-        return Line(choices[i].text, "$path-$i.ogg", choices[i].millis)
+        val i = (said[path]?.plus(1) ?: random.nextInt(choices.size)) % choices.size
+        said[path] = i
+        return choices[i].run { Line(text, english, "$path-$i.ogg", millis) }
     }
 
     companion object {

@@ -40,6 +40,9 @@ Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Ger�
 Ist ein Spiel aussichtslos, kannst du es schenken oder als Alleinspieler aufgeben – wenn dein
 Mitspieler oder ein Gegner zustimmt. Sehen beide Gegner keine Chance mehr, schenken sie dir das Spiel.
 
+Nach einem Schneider, einem verlorenen Grand oder einem gelungenen Kontra haben Gerda und Hinnerk
+gern einen Spruch auf Lager.
+
 Eine angefangene Serie wird gespeichert; du kannst jederzeit aufhören und später weiterspielen.
 
 ### Noch nie Skat gespielt?
@@ -116,6 +119,8 @@ Android 8 or newer and is deliberately light, so that older devices are fun, too
 
 If a game is hopeless, you can concede it, or give up as the declarer – if your partner or an
 opponent agrees. If both opponents see no chance, they offer you the game.
+
+After a Schneider, a lost Grand or a successful Kontra, Gerda and Hinnerk like to have the last word.
 
 A series is saved while you play; stop whenever you like and continue later.
 

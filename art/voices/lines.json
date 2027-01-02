@@ -29,6 +29,95 @@
       "offer": ["Komm, den schenken wir dir!", "Is deins, woll!"],
       "accept": ["Jau, einverstanden!", "Jau, abgemacht!"],
       "refuse": ["Nee, da is noch wat drin!", "Nix da, weiter!"]
+    },
+    "remarks": {
+      "grand-lost": [
+        ["Schöner Grang. Also, für uns.", "Lovely Grand. For us, I mean."],
+        ["Grang is schnell gesacht, woll?", "Grand is easily said, isn't it?"],
+        ["Den Grang rahm ich ein, Schätzken.", "I'm framing that Grand, sweetie."]
+      ],
+      "my-grand-lost": [
+        ["Der sah vorhin noch gut aus.", "It looked fine a minute ago."],
+        ["Den Grang hab ich euch gegönnt.", "I let you two have that Grand."],
+        ["Dat war kein Grang, dat war Krampf.", "That was no Grand, that was a grind."]
+      ],
+      "kontra-won": [
+        ["Kontra sach ich nich zum Spaß.", "I don't say Kontra for fun."],
+        ["Mit Kontra schmeckt dat besser.", "It all tastes better with Kontra."],
+        ["Ich hatte da so'n Gefühl, woll.", "I had a little feeling, you know."]
+      ],
+      "kontra-praise": [
+        ["Feines Kontra. Du darfst bleiben.", "Nice Kontra. You can stay."],
+        ["Dat Kontra könnt von mir sein.", "That Kontra could have been mine."]
+      ],
+      "kontra-hit": [
+        ["Kontra. Und dat in meiner Kneipe.", "Kontra. And in my own pub, too."],
+        ["Gegen Kontra bin ich allergisch.", "I'm allergic to Kontra."]
+      ],
+      "kontra-lost": [
+        ["Kontra? Dat war nur der Husten.", "Kontra? That was just my cough."],
+        ["Kann ich dat Kontra zurückhaben?", "Can I have that Kontra back?"]
+      ],
+      "kontra-mocked": [
+        ["Ach, dat Kontra. Wie niedlich.", "Oh, that Kontra. How cute."],
+        ["Kontra? Ich zitter jetz noch.", "Kontra? I'm still trembling."],
+        ["Danke fürs Kontra, Schätzken!", "Thanks for the Kontra, sweetie!"]
+      ],
+      "schneider": [
+        ["Schneider. Nähzeug hab ich da.", "Schneider. I do have a sewing kit."],
+        ["Viel zu zählen is da ja nich.", "Not much to count over there."],
+        ["Hübsches Wort, woll? Schneider.", "Pretty word, isn't it? Schneider."],
+        ["Hier riecht dat nach Schneider!", "It smells of Schneider in here!"],
+        ["Schneider. Taschentuch, Schätzken?", "Schneider. Tissue, sweetie?"]
+      ],
+      "in-schneider": [
+        ["Dat bleibt hier inner Kneipe, woll.", "This doesn't leave the pub, right?"],
+        ["Schneider. Und dat kratzt.", "Schneider. And it itches."],
+        ["Sach nix. Ich seh et selber.", "Don't say it. I can see for myself."],
+        ["Ich mach ma dat Fenster auf.", "I'll just open a window."],
+        ["Hömma, dat zähl ich nich nach.", "Listen, I'm not recounting that."]
+      ],
+      "schwarz": [
+        ["Kein Stich? Nich ma aus Versehen?", "No trick? Not even by accident?"],
+        ["Schwarz. Soll ich ma Licht machen?", "Schwarz. Shall I put the light on?"]
+      ],
+      "in-schwarz": [
+        ["Schwarz macht schlank, sach ich ma.", "Well, they do say Schwarz is slimming."],
+        ["Kein Stich. Dat schont die Gelenke.", "No tricks. Easy on the old joints."]
+      ],
+      "overbid": [
+        ["Augen größer wie der Magen, woll?", "Eyes bigger than the belly, eh?"],
+        ["Schön gereizt. Bissken zu schön.", "Lovely bidding. A bit too lovely."]
+      ],
+      "my-overbid": [
+        ["Überreizt. Ich quatsch zu viel.", "Overbid. I talk too much."],
+        ["Wat lasst ihr mich so hoch reizen?", "Why did you lot let me bid so high?"]
+      ],
+      "split": [
+        ["Sechzig. Fast wär dat wat geworden.", "Sixty. That was almost something."],
+        ["Ein Auge, Schätzken. Ein einziges.", "One point, sweetie. Just the one."]
+      ],
+      "my-split": [
+        ["Ein Auge. Ich brauch ne Brille.", "One point. I need glasses."],
+        ["Sechzig. Dat is doch Schikane.", "Sixty. That's just spite."]
+      ],
+      "null-lost": [
+        ["Null. Bis auf den einen.", "Null. Except for that one."],
+        ["Stich is Stich, Schätzken.", "A trick's a trick, sweetie."]
+      ],
+      "my-null-lost": [
+        ["Den Stich hab ich nich bestellt.", "I never ordered that trick."],
+        ["Nix wollt ich. Und wat krich ich?", "I wanted nothing. And what do I get?"]
+      ],
+      "passed-out": [
+        ["Keiner? Und dafür heiz ich hier.", "Nobody? And for this I heat the place."],
+        ["Wat sind wir bloß für Helden!", "What a bunch of heroes we are!"]
+      ],
+      "retort": [
+        ["Bisse fertig, Schätzken?", "Are you finished, sweetie?"],
+        ["Und mein Kran tropft immer noch.", "And my tap is still dripping."],
+        ["Lach du ma. Die Rechnung mach ich.", "Go on, laugh. I write the bills here."]
+      ]
     }
   },
   "hinnerk": {
@@ -61,6 +150,95 @@
       "offer": ["Nimm man, is deins!", "Das schenken wir dir!"],
       "accept": ["Jou, geht klar!|Joh, geht klar!", "Jou, is gut!|Joh, is gut!"],
       "refuse": ["Nee nee, da geht noch was!", "Nee, das geht noch weiter!"]
+    },
+    "remarks": {
+      "grand-lost": [
+        ["Rohrbruch. Mitten im Grang.", "Burst pipe. Right in the Grand."],
+        ["Grang? Denn man gute Besserung.", "Grand? Get well soon, then."],
+        ["Tschüs, Grang. War nett mit dir.", "Bye, Grand. Nice knowing you."]
+      ],
+      "my-grand-lost": [
+        ["Der Grang war nich ganz dicht.", "That Grand wasn't quite watertight."],
+        ["Nu hatt ich mich grad gefreut.", "And I was just getting cheerful."],
+        ["Über den Grang sabbeln wir nich.", "We don't talk about that Grand."]
+      ],
+      "kontra-won": [
+        ["Jou. Kontra kann ich.|Joh. Kontra kann ich.", "Yep. Kontra I can do."],
+        ["Ich freu mich man bloß innerlich.", "I'm thrilled. On the inside."],
+        ["Mein Kontra is noch Handwerk.", "My Kontra is proper craftsmanship."]
+      ],
+      "kontra-praise": [
+        ["Gutes Kontra. Mehr sach ich nich.", "Good Kontra. That's all I'm saying."],
+        ["Mit dir geh ich auf Montage.", "You can come on a job with me."]
+      ],
+      "kontra-hit": [
+        ["Das Kontra tat nu nich nötig.", "No call for that Kontra, really."],
+        ["Kontra. Immer auf die Lütten.", "Kontra. Always picking on the little guy."]
+      ],
+      "kontra-lost": [
+        ["Das Kontra war man gut gemeint.", "That Kontra was well meant, at least."],
+        ["Jou, Kontra. Ich und meine Klappe.|Joh, Kontra. Ich und meine Klappe.", "Yep, Kontra. Me and my big mouth."]
+      ],
+      "kontra-mocked": [
+        ["War das Kontra oder ne Möwe?", "Was that Kontra or a seagull?"],
+        ["Das perlt an mir ab, so'n Kontra.", "Rolls right off me, a Kontra like that."],
+        ["Na, hat das Kontra geholfen?", "So, did that Kontra help?"]
+      ],
+      "schneider": [
+        ["Ebbe da drüben. Schneider.", "Low tide over there. Schneider."],
+        ["Schneider. Nu lächel ich sogar.", "Schneider. Look, I'm even smiling."],
+        ["Passt und hat Luft, der Schneider.", "That Schneider fits. Room to spare."],
+        ["So'n Schneider wärmt die Knochen.", "A Schneider warms the old bones."],
+        ["Da kam nich viel aus der Leitung.", "Not much came out of that pipe."]
+      ],
+      "in-schneider": [
+        ["Schneider. Und nasse Füße.", "Schneider. And wet feet."],
+        ["Frag man nich. Schneider.", "Don't even ask. Schneider."],
+        ["Denn schmoll ich man ein büschen.", "I'll just go and sulk for a bit."],
+        ["Kuck da man nich so genau hin.", "Don't you look too closely."],
+        ["Da is irgendwo ein Rohr geplatzt.", "There's a pipe burst somewhere."]
+      ],
+      "schwarz": [
+        ["Schwarz. Der Hahn is zu.", "Schwarz. The tap's turned off."],
+        ["Gar nix? Dascha herrlich.", "Nothing at all? How delightful."]
+      ],
+      "in-schwarz": [
+        ["Meine Laune is nu auch schwarz.", "Schwarz. And so is my mood now."],
+        ["Schwarz. Denn geh ich lieber angeln.", "Schwarz. I'd rather go fishing."]
+      ],
+      "overbid": [
+        ["Viel Wind, lüttes Segel.", "Big wind, little sail."],
+        ["Überreizt. Zu viel Druck drauf.", "Overbid. Too much pressure."]
+      ],
+      "my-overbid": [
+        ["Überreizt. Ich Döskopp.", "Overbid. Silly old me."],
+        ["Falsch gemessen. Schiet.", "Measured it wrong. Blast."]
+      ],
+      "split": [
+        ["Kuck man unterm Tisch nach dem Auge.", "Try under the table for that point."],
+        ["Tut mir fast leid. Man bloß fast.", "I'm almost sorry. Only almost."]
+      ],
+      "my-split": [
+        ["So, wer hat nu mein letztes Auge?", "Right, who's got my last point?"],
+        ["Sechzig. Das gildet nich.", "Sixty. That doesn't count."]
+      ],
+      "null-lost": [
+        ["Null. Und da hängt was am Haken.", "Null. And there's one on the hook."],
+        ["Wer nix will, der kricht doch was.", "Ask for nothing, get something."]
+      ],
+      "my-null-lost": [
+        ["Nich mal nix krich ich hin.", "I can't even manage nothing."],
+        ["Null is auch nich mehr, was es war.", "Null isn't what it used to be."]
+      ],
+      "passed-out": [
+        ["Flaute. Denn man neu.", "Dead calm. Deal again, then."],
+        ["Jou, so verliert wenigstens keiner.|Joh, so verliert wenigstens keiner.", "Well, at least nobody loses."]
+      ],
+      "retort": [
+        ["Denn tropft dein Hahn eben weiter.", "Then your tap can keep on dripping."],
+        ["Sabbel nich, ich leide noch.", "Stop babbling, I'm still suffering."],
+        ["Das merk ich mir. Mit Datum.", "Noted. With the date."]
+      ]
     }
   },
   "woman": {

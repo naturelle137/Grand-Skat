@@ -22,13 +22,17 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** What a player says, in their own words if [words] are there; [serial] tells two equal calls apart. */
-data class Speech(val event: TableEvent, val serial: Int, val words: String?)
+/**
+ * What a player says at [event], in their own words if [line] is there; [serial] tells two equal
+ * calls apart. A remark belongs to [EventKind.FINISH].
+ */
+data class Speech(val event: TableEvent, val serial: Int, val line: Line?)
 
 /**
  * Runs one series: lets the computer players move, paces everything so that it
  * can be followed, and holds what the table screen shows. [say] speaks an event
- * aloud and returns the words, [silence] waits for the end, [hush] cuts it off.
+ * aloud and returns the words, [comment] does so with a remark, [silence] waits
+ * for the end, [hush] cuts it off.
  * Main thread only.
  */
 class Table(
@@ -36,7 +40,8 @@ class Table(
     private val scope: CoroutineScope,
     private val speed: () -> Speed,
     private val onCue: (Cue) -> Unit,
-    private val say: (TableEvent, TableView) -> String?,
+    private val say: (TableEvent, TableView) -> Line?,
+    private val comment: (Remark) -> Line?,
     private val silence: suspend () -> Unit,
     private val hush: () -> Unit,
     private val onChange: (save: String?) -> Unit,
@@ -85,6 +90,7 @@ class Table(
     private val hurry = Channel<Unit>(Channel.CONFLATED)
     private var loop: Job? = null
     private var serial = 0
+    private val remarks = Remarks()
 
     /** Starts or continues the game; call again after [pause]. */
     fun resume() {
@@ -243,13 +249,30 @@ class Table(
         if (view.version != next.version) view = next
         if (next.phase.isOver) {
             records = session.records()
-            // A Null game can end before the trick is complete.
-            if (view.result?.conceded != true) pause(TRICK)
+            conclude(swept = events.any { it.kind == EventKind.TRICK })
             trick = emptyList()
         } else if (view.phase != Phase.PLAY && events.any { it.kind == EventKind.WON }) {
             pause(CALL)
         } else if (events.any { it.kind == EventKind.ANNOUNCE }) {
             pause(ANNOUNCE)
+        }
+    }
+
+    /** The last look at the table before the result, and what the computer players say about it. */
+    private suspend fun conclude(swept: Boolean) {
+        val said = remarks.about(view)
+        if (said.isEmpty()) {
+            // A Null game can end before the trick is complete.
+            if (view.result?.conceded != true) pause(TRICK)
+            return
+        }
+        // Nobody remarks on the last pass before it is heard.
+        if (!swept && pause(CALL)) return
+        for (remark in said) {
+            val line = comment(remark) ?: break
+            speech = mapOf(remark.player to Speech(TableEvent(EventKind.FINISH, remark.player, 0, emptyList()), ++serial, line))
+            // The result covers it: also a fast game leaves time to read. Who taps wants the result, not the next remark.
+            if (pause((REMARK / speed().factor.coerceAtMost(1f)).toLong())) return
         }
     }
 
@@ -261,8 +284,9 @@ class Table(
         if (after == 0L) onCue(cue) else scope.launch { delay(after); onCue(cue) }
     }
 
-    /** Waits this long, and until everybody has finished speaking, or for a tap. */
-    private suspend fun pause(millis: Long) = coroutineScope {
+    /** Waits this long, and until everybody has finished speaking, or for a tap: then `true`. */
+    private suspend fun pause(millis: Long): Boolean = coroutineScope {
+        var tapped = false
         while (hurry.tryReceive().isSuccess) { /* taps from before */ }
         val rest = launch {
             delay((millis * speed().factor).toLong())
@@ -270,11 +294,13 @@ class Table(
         }
         val tap = launch {
             hurry.receive()
+            tapped = true
             rest.cancel()
             hush()
         }
         rest.join()
         tap.cancel()
+        tapped
     }
 
     companion object {
@@ -288,6 +314,7 @@ class Table(
         /** A card flies for 230; it is nearly there by now, and the speaker takes a moment, too. */
         const val LANDING = 110L
         const val ANSWER = 1500L
+        const val REMARK = 1900L
 
         /** For [act]: the human wants to give up the game. */
         const val CONCEDE = "concede"

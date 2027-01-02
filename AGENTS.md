@@ -16,6 +16,9 @@ All other docs: English, for agents, current state only, no more than necessary.
 - Calls: German in both languages. Gerda: old, deep, smoky, cheeky, Westphalian. Hinnerk: gruff, drawling,
   Hamburg, trilled r, "Jou". The human (woman or man): Frankfurt, German r. All say "Grang". Bids as at a
   real table: "Zwo", "Null" for 23; a hold is never a plain "Ja". Made-up voices only, never an imitation of a real person.
+- Remarks (`game/Remarks.kt`): after about every third game Gerda or Hinnerk says something short; never during
+  a game, never advice. A line must be true in every case of its topic, whoever lost; no names, no gender of the
+  human, friendly. Words with translation: `remarks` in `art/voices/lines.json`.
 - Giving up (`engine/src/concede.rs`) follows ISkO 4.4.1 to 4.4.3. The button is always there on the
   human's turn; never show it, or hint, because a game is lost.
   Opponents offer the human declarer the game once, only if both see no chance; one alone stays silent. Who answers uses only what their seat

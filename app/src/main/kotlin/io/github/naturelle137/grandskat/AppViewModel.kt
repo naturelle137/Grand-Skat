@@ -21,6 +21,7 @@ import io.github.naturelle137.grandskat.engine.TableView
 import io.github.naturelle137.grandskat.game.Cue
 import io.github.naturelle137.grandskat.game.Line
 import io.github.naturelle137.grandskat.game.Lines
+import io.github.naturelle137.grandskat.game.Remark
 import io.github.naturelle137.grandskat.game.Sound
 import io.github.naturelle137.grandskat.game.Table
 import io.github.naturelle137.grandskat.game.Voice
@@ -101,11 +102,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Speaks [event], if somebody is to be heard, and returns the words. */
-    private fun say(event: TableEvent, view: TableView): String? {
+    private fun say(event: TableEvent, view: TableView): Line? {
         val player = event.player ?: return null
         val key = Lines.key(event, view.contract, view.declarer, settings.deck) ?: return null
-        return say(player, key)?.text
+        return say(player, key)
     }
+
+    private fun say(remark: Remark) = say(remark.player, remark.topic.key)
 
     private fun say(player: Int, key: String): Line? {
         val voice = when (player) {
@@ -189,7 +192,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun sit(session: Session) {
         table?.close()
         keep(session.save())
-        table = Table(session, viewModelScope, { settings.speed }, ::play, ::say, voices::silence, voices::hush, ::keep).also { it.resume() }
+        table = Table(session, viewModelScope, { settings.speed }, ::play, ::say, ::say, voices::silence, voices::hush, ::keep).also { it.resume() }
         stack = listOf(Screen.HOME, Screen.TABLE)
     }
 
