@@ -69,9 +69,9 @@ If you changed dependencies, run `scripts/notices.py` as well and commit the fil
 | Folder | Content |
 |---|---|
 | `app/` | the Android app: Kotlin and Jetpack Compose |
-| `app/src/main/assets/` | finished pictures, cards, sounds and the model for the computer players |
+| `app/src/main/assets/` | finished pictures, cards, sounds, voices and the model for the computer players |
 | `engine/` | the Rust engine: series, scoring, computer players; `android.rs` is the bridge to Kotlin |
-| `art/` | sources of the graphics and sounds, and the scripts that turn them into assets |
+| `art/` | sources of the graphics, sounds and voices, and the scripts that turn them into assets |
 | `docs/` | origin and licences of everything we did not make ourselves |
 | `scripts/` | tools for the repository |
 
@@ -102,8 +102,8 @@ fix(engine): count Schneider in a lost Grand Hand
 By contributing you agree that your code is licensed under the [EUPL-1.2](LICENSE) and your
 graphics, sounds, texts and other content under [CC BY-SA 4.0](LICENSE-ASSETS). You keep your copyright.
 Please start new code files with `SPDX-License-Identifier: EUPL-1.2` in a comment, and only
-contribute what you made yourself or what one of the licences below allows. Tell us if a picture was
-made with an image generator, and with which one.
+contribute what you made yourself or what one of the licences below allows. Tell us if a picture or a
+voice was made with a generator, and with which one. Never imitate the voice of a real person.
 
 ### Allowed third-party licences
 
@@ -115,7 +115,7 @@ before you add them. These licences are fine (`scripts/notices.py` reads the fir
   `Unicode-3.0`, `Unicode-DFS-2016`, `Unlicense`, `0BSD`, `CC0-1.0`, `MPL-2.0`
 - **Fonts**: `OFL-1.1`, `Bitstream-Vera`, `Ubuntu-font-1.0` (unchanged only) and the licences for
   code
-- **Graphics, sounds, texts**: public domain, `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`
+- **Graphics, sounds, texts**: public domain, `CC-PDM-1.0`, `CC0-1.0`, `CC-BY-3.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`
   and the permissive licences for code
 - **Tools** that only run during development and are never shipped: any OSI-approved licence
 

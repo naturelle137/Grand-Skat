@@ -1,0 +1,110 @@
+{
+  "gerda": {
+    "person": "A heavy, stout woman of about 68 years, chain smoker for fifty years. Extremely low, gravelly, raspy contralto voice, as deep as a man's voice, thick and full from the chest, hoarse and scratchy. Slow, dry and cheeky, sarcastic, unimpressed. Relaxed low pitch all the time. German. Close, dry studio recording without music or noise.",
+    "sample": "Hömma, Schätzken, ich bin die Gerda. Dat is meine Kneipe hier. Jau, hab ich, woll. Nee, ohne mich, ich bin wech. Ein Kreuz hat jeder, sach ich ma. Komm, den schenken wir dir.",
+    "tongue": "German",
+    "tempo": 1.15,
+    "numbers": [["hundert", "hunnert "], ["zwound", "zwo und "], ["fünfzig", "fuffzig"], ["fünfund", "fümfund"], ["siebenund", "siebmund"], ["und", "un"], ["ig", "ich"]],
+    "games": {
+      "clubs": ["Kreuz!", "Ein Kreuz hat jeder!"],
+      "spades": ["Piek!", "Piek, sach ich ma!"],
+      "hearts": ["Herz!", "Herz, wat sonst!"],
+      "diamonds": ["Karo!", "Karo, reicht auch!"],
+      "acorns": ["Eichel!"],
+      "leaves": ["Grün!"],
+      "bells": ["Schellen!", "Schellen, reicht auch!"],
+      "grand": ["Grang!", "Grang, da kuckste!"],
+      "null": ["Null!", "Null, kein Stich!"]
+    },
+    "stages": {"hand": " Hand", "ouvert": " uwähr", "schneider": ", Schneider angesacht", "schwarz": ", Schwarz angesacht"},
+    "lines": {
+      "hold": ["Jau!", "Jau, sicher!", "Hab ich, woll!", "Jau, immer!"],
+      "pass": ["Passe.", "Bin wech.", "Nee, ohne mich."],
+      "won": ["Ich spiel!", "So, ich spiel!", "Dann spiel ich, woll!"],
+      "take": ["Ich nehm auf.", "Dann guck ich ma!"],
+      "kontra": ["Kontra!", "Kontra, Schätzken!"],
+      "re": ["Re!|Reh!", "Re, aber sicher!|Reh, aber sicher!"],
+      "no-re": ["Na gut.", "Nee, lass ma."],
+      "agree": ["Na gut, geschenkt!", "Is gut, geschenkt!"],
+      "offer": ["Komm, den schenken wir dir!", "Is deins, woll!"],
+      "accept": ["Jau, einverstanden!", "Jau, abgemacht!"],
+      "refuse": ["Nee, da is noch wat drin!", "Nix da, weiter!"]
+    }
+  },
+  "hinnerk": {
+    "person": "A man of about 58 years, plumber from the harbour. Raspy, throaty, nasal and drawling low voice, grumpy and comical, always a bit annoyed, chews his words, blunt, unhurried, low pitch, rough like gravel. German. Close, dry studio recording without music or noise.",
+    "sample": "Moin! Ich bin Hinnerk aus Hamburg. Drei Runden Korn, und raus damit. Kreuz ist Trumpf, Herz ist rot. Da sach ich Kontra, und denn man tau!",
+    "tongue": "Italian",
+    "tempo": 1.35,
+    "numbers": [["hundert", "hunnert "], ["zwound", "zwo und "], ["fünfzig", "fuffzig"], ["und", "un"], ["ig", "ich"]],
+    "games": {
+      "clubs": ["Kreuz!", "Denn man Kreuz!"],
+      "spades": ["Piek!", "Pikus, der Waldspecht!"],
+      "hearts": ["Herz!", "Herz is Trumpf!"],
+      "diamonds": ["Karo!", "Denn man Karo!"],
+      "acorns": ["Eichel!"],
+      "leaves": ["Grün!", "Denn man Grün!"],
+      "bells": ["Schellen!"],
+      "grand": ["Grang!", "Grang, denn man tau!"],
+      "null": ["Null!", "Null, ich will nix!"]
+    },
+    "stages": {"hand": " Hand", "ouvert": " uwähr", "schneider": ", Schneider angesacht", "schwarz": ", Schwarz angesacht"},
+    "lines": {
+      "hold": ["Jou!|Joouh!", "Jou, hab ich!|Joh, hab ich!", "Jo, das geht!|Joh, das geht!", "Jou, man zu!|Joh, man zu!"],
+      "pass": ["Wech.", "Nee, ich bin wech.", "Ich pass.", "Denn man ohne mich."],
+      "won": ["Das s-piel ich!|Das piel ich!", "Jetz s-piel ich!|Jetz piel ich!", "Na, denn man tau!"],
+      "take": ["Denn nehm ich man auf.", "Ich nehm auf."],
+      "kontra": ["Kontra!", "Da sach ich Kontra!"],
+      "re": ["Re!|Reh!", "Jou, Re!|Joh, Reh!"],
+      "no-re": ["Na schön.", "Nee, lass man."],
+      "agree": ["Na schön, geschenkt!", "Nimm man, geschenkt!"],
+      "offer": ["Nimm man, is deins!", "Das schenken wir dir!"],
+      "accept": ["Jou, geht klar!|Joh, geht klar!", "Jou, is gut!|Joh, is gut!"],
+      "refuse": ["Nee nee, da geht noch was!", "Nee, das geht noch weiter!"]
+    }
+  },
+  "woman": {
+    "person": "A woman of about 38 years from Frankfurt am Main. Natural medium-low pitched voice, calm, clear and self-assured, friendly and relaxed, a slight smile, like somebody playing cards with friends in the evening. Not excited, not childlike, no high pitch. Close, clean studio recording, no music, no noise.",
+    "sample": "Ei Guude, isch bin aus Frankfurt. Hab isch, des kannste glaube. Nee, isch bin weg, des is mir zu dumm. Da saach isch Kondra. Isch spiel en Grang aus de Hand, un dann is Ruh.",
+    "tongue": "German",
+    "tempo": 1.1,
+    "numbers": [["hundert", "hunnert "], ["zwound", "zwo und "], ["fünfzig", "fuffzig"], ["zehn", "zeh"], ["siebenund", "siwwenund"], ["sieben", "siwwe"], ["und", "un"], ["ig", "isch"]],
+    "games": {
+      "clubs": ["Kreuz!", "Kreuz, gell!"],
+      "spades": ["Piek!", "Piek, ihr Leut!"],
+      "hearts": ["Herz!", "Isch spiel Herz!"],
+      "diamonds": ["Karo!", "Karo, des reischt!"],
+      "acorns": ["Eichel!"],
+      "leaves": ["Grün!"],
+      "bells": ["Schelle!"],
+      "grand": ["Grang!", "Ei, Grang!"],
+      "null": ["Null!", "Null, isch will nix!"]
+    },
+    "stages": {"hand": " Hand", "ouvert": " uwähr", "schneider": ", Schneider angesaacht", "schwarz": ", Schwarz angesaacht"},
+    "lines": {
+      "hold": ["Ei jo!", "Jo, hab isch!", "Ei sischer!", "Klar, hab isch!"],
+      "pass": ["Isch passe.", "Basse.", "Nee, isch bin weg."],
+      "won": ["Isch spiel!", "So, isch spiel!", "Dann spiel isch!"],
+      "take": ["Isch nehm uff.", "Dann guck isch mal!"],
+      "kontra": ["Kondra!", "Da saach isch Kondra!"],
+      "re": ["Re!|Reh!", "Re, gell!|Reh, gell!"],
+      "no-re": ["Na gut."],
+      "give-up": ["Isch geb uff."],
+      "give-away": ["Von mir aus geschenkt!"]
+    }
+  },
+  "man": {
+    "person": "A man of about 60 years, earthy comedian. Low, throaty, gravelly, slightly croaky voice, dry deadpan humour, grumbling, chewing his words, relaxed and unhurried, full chest voice, low pitch. German. Close, dry studio recording without music or noise.",
+    "sample": "Ei Guude, isch bin de Karl aus Frankfurt. Hab isch, des kannste glaube. Nee, isch bin weg, des is mir zu dumm. Da saach isch Kondra. Isch spiel aus de Hand, un dann is Ruh.",
+    "tongue": "German",
+    "tempo": 1.2,
+    "like": "woman",
+    "lines": {
+      "hold": ["Ei jo!", "Jo, hab isch!", "Ei freilisch!", "Ei sischer!"],
+      "pass": ["Isch passe.", "Basse.", "Naa, isch bin fort.|Nah, isch bin fodd."],
+      "won": ["Isch spiel!", "So, isch spiel!", "Ei, dann spiel isch!"],
+      "no-re": ["Ei, dann halt net."],
+      "give-away": ["Ei, dann is er halt geschenkt!"]
+    }
+  }
+}

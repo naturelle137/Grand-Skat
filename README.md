@@ -32,6 +32,8 @@ Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Ger�
 - **Bockrunden:** aus, zuschaltbar
 - **Sprache:** Deutsch, auf Wunsch Englisch
 - **Ton:** Karten, Mischen, Klopfen beim Passen und leiser Raumklang; am Tisch mit einem Tipp stumm
+- **Ansagen:** Gerda spricht mit westfälischem, Hinnerk mit Hamburger und dein eigener Spieler mit
+  Frankfurter Einschlag, wahlweise als Frau oder Mann
 - **Vibration:** beim Ausspielen und Passen, wenn dein Gerät das kann
 - Länge der Serie, Spieltempo und ob du jede Karte bestätigen möchtest
 
@@ -69,7 +71,8 @@ Wie du die App selbst baust und Änderungen beisteuerst, steht in
 Regeln und Computergegner stammen aus [Grand-Coach](https://github.com/naturelle137/grand-coach),
 dem Skat-Trainer. Wer seine Spiele auswerten und besser werden möchte, ist dort richtig; wer nur
 spielen möchte, hier. Räume, Figuren und Hofkarten wurden mit einem Bildgenerator (FLUX.2 klein)
-erstellt und nachbearbeitet.
+erstellt und nachbearbeitet, die Stimmen mit einem Sprachgenerator (Qwen3-TTS). Sie gehören keinem
+echten Menschen.
 
 ### Lizenz
 
@@ -106,6 +109,8 @@ Android 8 or newer and is deliberately light, so that older devices are fun, too
   screen and choose “English” under “Sprache”
 - **Sound:** cards, shuffling, a knock for a pass and the quiet noise of the room; one tap at the
   table mutes it
+- **Calls:** everybody bids and announces aloud in German, each with a regional accent: Gerda from
+  Westphalia, Hinnerk from Hamburg, and you, as a woman or a man, from Frankfurt
 - **Vibration:** when you play a card or pass, if your device can do that
 - Length of the series, pace, and whether you want to confirm every card
 
@@ -142,7 +147,8 @@ How to build the app and contribute is described in [CONTRIBUTING.md](CONTRIBUTI
 The rules and the computer players come from
 [Grand-Coach](https://github.com/naturelle137/grand-coach), the Skat trainer. Go there to analyse
 your games and get better; stay here if you just want to play. The rooms, the characters and the
-court cards were made with an image generator (FLUX.2 klein) and retouched.
+court cards were made with an image generator (FLUX.2 klein) and retouched, the voices with a speech
+generator (Qwen3-TTS). They belong to no real person.
 
 ### Licence
 

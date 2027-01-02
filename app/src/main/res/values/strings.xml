@@ -117,6 +117,11 @@
     <string name="sound_hint">Karten, Mischen und das Klopfen beim Passen.</string>
     <string name="room_sound">Raumklang</string>
     <string name="room_sound_hint">Leise Geräusche aus Kneipe, Himmel und Hölle.</string>
+    <string name="calls">Ansagen</string>
+    <string name="calls_hint">Reizen und Ansagen sind zu hören. Gerda kommt aus Westfalen, Hinnerk aus Hamburg und du aus Frankfurt.</string>
+    <string name="own_voice">Deine Stimme</string>
+    <string name="voice_woman">Frau</string>
+    <string name="voice_man">Mann</string>
     <string name="haptics">Vibration</string>
     <string name="haptics_hint">Wenn du eine Karte spielst oder passt.</string>
     <string name="check_updates">Nach Updates suchen</string>
@@ -244,7 +249,7 @@
     <string name="update_failed">GitHub antwortet nicht. Bist du mit dem Internet verbunden?</string>
     <string name="update_download">Version %1$s laden</string>
     <string name="about_text">Grand Skat ist freie Software, ohne Werbung und ohne Konto. Ins Internet geht sie nur, um nach Updates zu suchen. Regeln, Computergegner und Spielstärke stammen aus dem Lernprogramm Grand-Coach.</string>
-    <string name="about_licence">Programm: EUPL-1.2. Bilder, Klänge und Texte: CC BY-SA 4.0. Die Figuren und Hintergründe wurden mit einem lokalen Bildmodell erzeugt und nachbearbeitet.</string>
+    <string name="about_licence">Programm: EUPL-1.2. Bilder, Klänge und Texte: CC BY-SA 4.0. Die Figuren und Hintergründe wurden mit einem lokalen Bildmodell erzeugt und nachbearbeitet, die Stimmen mit einer lokalen Sprachsynthese. Alle Stimmen sind erfunden.</string>
     <string name="source_code">Quellcode</string>
     <string name="third_party">Fremde Bestandteile</string>
 </resources>

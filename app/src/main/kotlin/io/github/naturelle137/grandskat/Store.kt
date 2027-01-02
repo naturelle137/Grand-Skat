@@ -4,6 +4,7 @@ package io.github.naturelle137.grandskat
 import android.content.Context
 import io.github.naturelle137.grandskat.engine.Config
 import io.github.naturelle137.grandskat.engine.EngineJson
+import io.github.naturelle137.grandskat.game.Voice
 import kotlinx.serialization.Serializable
 
 enum class Language(val tag: String) { GERMAN("de"), ENGLISH("en") }
@@ -25,6 +26,10 @@ data class Settings(
     val sound: Boolean = true,
     /** The murmur of the room behind the game, only with [sound]. */
     val room: Boolean = true,
+    /** Bids and announcements are spoken, only with [sound]. */
+    val calls: Boolean = true,
+    /** Of the human: [Voice.MAN] or [Voice.WOMAN]. */
+    val voice: Voice = Voice.MAN,
     val haptics: Boolean = true,
     /** Looks for a new version once a day. */
     val checkUpdates: Boolean = true,

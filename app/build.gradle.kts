@@ -149,9 +149,9 @@ androidComponents {
     }
 }
 
-// AdpcmTest reads the finished rooms.
+// AdpcmTest and LinesTest read the finished recordings.
 tasks.withType<Test>().configureEach {
-    inputs.dir("src/main/assets/sounds").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files("src/main/assets/sounds", "src/main/assets/voices").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 dependencies {
