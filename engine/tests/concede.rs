@@ -341,3 +341,26 @@ fn a_declined_offer_does_not_come_back() {
     assert_eq!(session.number(), number);
     assert!(!session.view().result.unwrap().conceded);
 }
+
+#[test]
+fn a_save_with_an_impossible_offer_is_refused() {
+    let players = players();
+    let restores = |session: &Session, offer: serde_json::Value| {
+        let mut save: serde_json::Value = serde_json::from_str(&session.save()).unwrap();
+        save["offer"] = offer;
+        Session::restore(&save.to_string()).is_some()
+    };
+    let mut session = Session::new(config(Mode::Classic, Level::Rookie), 1);
+    until_gift(&mut session, &players);
+    assert!(restores(&session, "declined".into()));
+    assert!(restores(&session, serde_json::json!({"open": "plain"})));
+    assert!(!restores(&session, "accepted".into()), "without an end");
+
+    let mut session = Session::new(config(Mode::Classic, Level::Rookie), 1);
+    until_offer(&mut session, &players, false, 1);
+    assert!(restores(&session, serde_json::Value::Null));
+    assert!(
+        !restores(&session, serde_json::json!({"open": "plain"})),
+        "to a defender"
+    );
+}

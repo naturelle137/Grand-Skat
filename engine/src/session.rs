@@ -527,6 +527,12 @@ impl Session {
         {
             return None;
         }
+        let human = seat_of(HUMAN, dealer_of(save.seed, save.number));
+        if save.offer.is_some() && game.declarer() != Some(human)
+            || save.offer == Some(Offer::Accepted) && save.conceded.is_none()
+        {
+            return None;
+        }
         let over =
             save.conceded.is_some() || matches!(game.phase(), Phase::Beendet | Phase::Eingepasst);
         let settled = save.records.last().is_some_and(|r| r.number == save.number);
