@@ -18,22 +18,27 @@ import io.github.naturelle137.grandskat.engine.TableView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 
-/** What a player says; [serial] tells two equal calls apart. */
-data class Speech(val event: TableEvent, val serial: Int)
+/** What a player says, in their own words if [words] are there; [serial] tells two equal calls apart. */
+data class Speech(val event: TableEvent, val serial: Int, val words: String?)
 
 /**
  * Runs one series: lets the computer players move, paces everything so that it
- * can be followed, and holds what the table screen shows. Main thread only.
+ * can be followed, and holds what the table screen shows. [say] speaks an event
+ * aloud and returns the words, [silence] waits for the end, [hush] cuts it off.
+ * Main thread only.
  */
 class Table(
     private val session: Session,
     private val scope: CoroutineScope,
     private val speed: () -> Speed,
     private val onCue: (Cue) -> Unit,
+    private val say: (TableEvent, TableView) -> String?,
+    private val silence: suspend () -> Unit,
+    private val hush: () -> Unit,
     private val onChange: (save: String?) -> Unit,
 ) {
     /** The state of the game; behind it the pictures below may lag a moment. */
@@ -177,6 +182,7 @@ class Table(
 
     /** Asks the partner, or as declarer the opponents, whether the game may end here. */
     private suspend fun consult(): String? {
+        say(TableEvent(EventKind.CONCEDE, HUMAN, 0, emptyList()), view)
         val asked = (1..2).first { it != view.declarer }
         return wait(asked, CALL, session::answer)
     }
@@ -219,17 +225,18 @@ class Table(
                     taker = null
                     tricks = next.tricks
                 }
+                // The human has said it before the others thought about it.
                 EventKind.REVEAL, EventKind.FINISH, EventKind.CONCEDE -> Unit
                 EventKind.OFFER, EventKind.AGREE, EventKind.REFUSE -> {
                     // One after the other: two long answers do not fit side by side.
-                    event.player?.let { speech = mapOf(it to Speech(event, ++serial)) }
+                    event.player?.let { speech = mapOf(it to speech(event, next)) }
                     pause(ANSWER)
                 }
                 else -> {
                     view = next
                     if (event.kind == EventKind.ANNOUNCE) speech = emptyMap()
-                    event.player?.let { speech = speech + (it to Speech(event, ++serial)) }
                     cue(event)
+                    event.player?.let { speech = speech + (it to speech(event, next)) }
                 }
             }
         }
@@ -246,16 +253,28 @@ class Table(
         }
     }
 
+    private fun speech(event: TableEvent, view: TableView) = Speech(event, ++serial, say(event, view))
+
     /** Lets [event] be heard, a played card only when it reaches the table. */
     private fun cue(event: TableEvent, after: Long = 0) {
         val cue = Cue(Cue.of(event.kind) ?: return, event.player ?: HUMAN)
         if (after == 0L) onCue(cue) else scope.launch { delay(after); onCue(cue) }
     }
 
-    private suspend fun pause(millis: Long) {
-        if (millis <= 0) return
+    /** Waits this long, and until everybody has finished speaking, or for a tap. */
+    private suspend fun pause(millis: Long) = coroutineScope {
         while (hurry.tryReceive().isSuccess) { /* taps from before */ }
-        withTimeoutOrNull((millis * speed().factor).toLong()) { hurry.receive() }
+        val rest = launch {
+            delay((millis * speed().factor).toLong())
+            silence()
+        }
+        val tap = launch {
+            hurry.receive()
+            rest.cancel()
+            hush()
+        }
+        rest.join()
+        tap.cancel()
     }
 
     companion object {

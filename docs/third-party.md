@@ -22,11 +22,12 @@ app: [THIRD-PARTY-NOTICES.txt](../app/src/main/assets/THIRD-PARTY-NOTICES.txt).
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` | <https://github.com/gradle/gradle> | Gradle, Inc. and contributors | Apache-2.0 | none; not in the APK |
 | `scripts/licences/*.txt` | font, Kotlin and NDK distributions | see files | licence texts | none |
 
-## Generated pictures
+## Generated pictures and voices
 
 | Files | Tool | Input | Changes |
 |---|---|---|---|
 | Scenes and opponents in `app/src/main/assets`, court figures in `art/courts` | FLUX.2 [klein] 4B, Black Forest Labs, run locally, weights Apache-2.0 (not distributed here) | text prompts; no third-party picture | cut out, retouched, scaled |
+| `art/voices/*.flac`, `app/src/main/assets/voices` | [Qwen3-TTS-12Hz-1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) VoiceDesign and Base, Alibaba Cloud, run locally, weights Apache-2.0 (not distributed here) | descriptions of made-up people in `art/voices/lines.json`; no recording of a real person | cut, evened out |
 
 ## Libraries in the APK
 

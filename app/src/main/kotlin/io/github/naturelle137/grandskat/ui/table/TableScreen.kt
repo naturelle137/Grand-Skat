@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import io.github.naturelle137.grandskat.Language
 import io.github.naturelle137.grandskat.R
 import io.github.naturelle137.grandskat.Settings
 import io.github.naturelle137.grandskat.engine.Cards
@@ -57,6 +58,7 @@ import io.github.naturelle137.grandskat.engine.Phase
 import io.github.naturelle137.grandskat.engine.RIGHT
 import io.github.naturelle137.grandskat.engine.TableEvent
 import io.github.naturelle137.grandskat.engine.TableView
+import io.github.naturelle137.grandskat.game.Speech
 import io.github.naturelle137.grandskat.game.Table
 import io.github.naturelle137.grandskat.ui.Backdrop
 import io.github.naturelle137.grandskat.ui.Bitter
@@ -161,7 +163,7 @@ fun TableScreen(
                     if (view.phase == Phase.PLAY) raised = emptySet()
                 },
             )
-            for (player in LEFT..RIGHT) SpeechBubble(table, player, stage)
+            for (player in LEFT..RIGHT) SpeechBubble(table, player, stage, settings.language)
         }
 
         Header(view, table, onSettings) { sheet = Sheet.SCORES }
@@ -380,11 +382,13 @@ private fun seatName(view: TableView, player: Int) = stringResource(
 
 /** What an opponent said last, beside the mouth. */
 @Composable
-private fun SpeechBubble(table: Table, player: Int, stage: Stage) {
+private fun SpeechBubble(table: Table, player: Int, stage: Stage, language: Language) {
     val speech = table.speech[player]
     val at = stage.mouth(player)
     val metrics = LocalMetrics.current
     val left = player == LEFT
+    // Both may speak at once: each has its half.
+    val room = with(LocalDensity.current) { ((stage.mouth(RIGHT).x - stage.mouth(LEFT).x) / 2).toDp() } - 4.dp
     Box(Modifier.fillMaxSize()) {
         AnimatedVisibility(
             speech != null,
@@ -395,10 +399,11 @@ private fun SpeechBubble(table: Table, player: Int, stage: Stage) {
             exit = fadeOut(),
         ) {
             val shown = remember { mutableStateOf(speech) }.apply { if (speech != null) value = speech }
-            val text = shown.value?.let { spoken(it.event, table.view) } ?: return@AnimatedVisibility
+            val text = shown.value?.let { words(it, language) ?: spoken(it.event, table.view) } ?: return@AnimatedVisibility
             Text(
                 text,
                 Modifier
+                    .widthIn(max = room)
                     .background(
                         Color(0xFFFDF6E6),
                         if (left) RoundedCornerShape(18.dp, 18.dp, 18.dp, 3.dp) else RoundedCornerShape(18.dp, 18.dp, 3.dp, 18.dp),
@@ -410,11 +415,14 @@ private fun SpeechBubble(table: Table, player: Int, stage: Stage) {
                 fontFamily = Bitter,
                 fontWeight = FontWeight.Bold,
                 fontSize = metrics.heading,
-                maxLines = 1,
             )
         }
     }
 }
+
+/** As it is heard; numbers and games are easier to read the usual way. All voices speak German. */
+private fun words(speech: Speech, language: Language): String? =
+    speech.words?.takeIf { language == Language.GERMAN && speech.event.kind != EventKind.BID && speech.event.kind != EventKind.ANNOUNCE }
 
 @Composable
 private fun spoken(event: TableEvent, view: TableView): String = when (event.kind) {

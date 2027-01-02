@@ -115,6 +115,11 @@
     <string name="sound_hint">Cards, shuffling and the knock for a pass.</string>
     <string name="room_sound">Room</string>
     <string name="room_sound_hint">Quiet sounds of the pub, heaven and hell.</string>
+    <string name="calls">Calls</string>
+    <string name="calls_hint">Bids and announcements are spoken, always in German. Gerda is from Westphalia, Hinnerk from Hamburg and you are from Frankfurt.</string>
+    <string name="own_voice">Your voice</string>
+    <string name="voice_woman">Woman</string>
+    <string name="voice_man">Man</string>
     <string name="haptics">Vibration</string>
     <string name="haptics_hint">When you play a card or pass.</string>
     <string name="check_updates">Look for updates</string>
@@ -242,7 +247,7 @@
     <string name="update_failed">GitHub does not answer. Are you connected to the internet?</string>
     <string name="update_download">Get version %1$s</string>
     <string name="about_text">Grand Skat is free software without adverts and without an account. It only goes online to look for updates. Rules, computer opponents and playing strength come from the learning program Grand-Coach.</string>
-    <string name="about_licence">Program: EUPL-1.2. Pictures, sounds and texts: CC BY-SA 4.0. The characters and backgrounds were made with a local image model and then edited.</string>
+    <string name="about_licence">Program: EUPL-1.2. Pictures, sounds and texts: CC BY-SA 4.0. The characters and backgrounds were made with a local image model and then edited, the voices with a local speech model. All voices are made up.</string>
     <string name="source_code">Source code</string>
     <string name="third_party">Third-party components</string>
 </resources>

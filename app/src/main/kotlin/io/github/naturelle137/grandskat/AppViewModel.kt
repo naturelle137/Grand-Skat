@@ -11,13 +11,23 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.naturelle137.grandskat.engine.Config
 import io.github.naturelle137.grandskat.engine.Engine
+import io.github.naturelle137.grandskat.engine.HUMAN
+import io.github.naturelle137.grandskat.engine.LEFT
 import io.github.naturelle137.grandskat.engine.Mode
+import io.github.naturelle137.grandskat.engine.RIGHT
 import io.github.naturelle137.grandskat.engine.Session
+import io.github.naturelle137.grandskat.engine.TableEvent
+import io.github.naturelle137.grandskat.engine.TableView
 import io.github.naturelle137.grandskat.game.Cue
+import io.github.naturelle137.grandskat.game.Line
+import io.github.naturelle137.grandskat.game.Lines
 import io.github.naturelle137.grandskat.game.Sound
 import io.github.naturelle137.grandskat.game.Table
+import io.github.naturelle137.grandskat.game.Voice
 import io.github.naturelle137.grandskat.ui.Scene
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.security.SecureRandom
 
 enum class Screen { HOME, SETUP, TABLE, TUTORIAL, SETTINGS, ABOUT }
@@ -28,6 +38,10 @@ enum class UpdateCheck { IDLE, RUNNING, UP_TO_DATE, FAILED }
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = Store(app)
     private val sounds = Sounds(app, viewModelScope)
+    private val voices = Voices(app.assets, viewModelScope)
+
+    /** `null` until it is read. */
+    private var lines: Lines? = null
 
     var settings by mutableStateOf(store.settings)
         private set
@@ -71,6 +85,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     init {
         viewModelScope.launch { Engine.load(app) }
         viewModelScope.launch { snapshotFlow(::room).collect(sounds::enter) }
+        viewModelScope.launch {
+            lines = withContext(Dispatchers.IO) { Lines(app.assets.open("voices/lines.json").use { it.reader().readText() }) }
+        }
     }
 
     /** The room heard behind the game, also while its settings are open. */
@@ -81,6 +98,22 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun play(cue: Cue) {
         if (visible && settings.sound) sounds.play(cue)
+    }
+
+    /** Speaks [event], if somebody is to be heard, and returns the words. */
+    private fun say(event: TableEvent, view: TableView): String? {
+        val player = event.player ?: return null
+        val key = Lines.key(event, view.contract, view.declarer, settings.deck) ?: return null
+        return say(player, key)?.text
+    }
+
+    private fun say(player: Int, key: String): Line? {
+        val voice = when (player) {
+            LEFT -> Voice.GERDA
+            RIGHT -> Voice.HINNERK
+            else -> settings.voice
+        }
+        return lines?.next(voice, key)?.also { if (visible && settings.sound && settings.calls) voices.say(it, player) }
     }
 
     fun toggleSound() = change(settings.copy(sound = !settings.sound))
@@ -96,6 +129,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun back(): Boolean {
         if (stack.size == 1) return false
         if (screen == Screen.TABLE) leaveTable()
+        voices.hush()
         if (screen == Screen.SETUP) {
             Engine.stop()
             next?.close()
@@ -107,8 +141,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun change(settings: Settings) {
+        val before = this.settings
         this.settings = settings
         store.settings = settings
+        if (!settings.sound || !settings.calls || settings.voice != before.voice) voices.hush()
+        // The new voice introduces itself.
+        if (settings.voice != before.voice) say(HUMAN, "won")
     }
 
     fun reach(lesson: Int) {
@@ -151,7 +189,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun sit(session: Session) {
         table?.close()
         keep(session.save())
-        table = Table(session, viewModelScope, { settings.speed }, ::play, ::keep).also { it.resume() }
+        table = Table(session, viewModelScope, { settings.speed }, ::play, ::say, voices::silence, voices::hush, ::keep).also { it.resume() }
         stack = listOf(Screen.HOME, Screen.TABLE)
     }
 
@@ -207,6 +245,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun onBackground() {
         visible = false
+        voices.hush()
         table?.pause()
         Engine.stop()
     }
@@ -214,6 +253,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         Engine.stop()
         sounds.close()
+        voices.close()
         table?.close()
         next?.close()
     }

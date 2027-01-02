@@ -175,5 +175,5 @@ private fun loop(assets: AssetManager, path: String): AudioTrack {
     return track
 }
 
-private fun attributes(content: Int) =
+internal fun attributes(content: Int) =
     AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(content).build()
