@@ -30,8 +30,8 @@ android {
         applicationId = "io.github.naturelle137.grandskat"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.1"
+        versionCode = 5
+        versionName = "0.4.0"
     }
 
     signingConfigs {
@@ -147,6 +147,11 @@ androidComponents {
         }
         variant.sources.jniLibs?.addGeneratedSourceDirectory(task, BuildEngine::output)
     }
+}
+
+// AdpcmTest reads the finished rooms.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets/sounds").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 dependencies {

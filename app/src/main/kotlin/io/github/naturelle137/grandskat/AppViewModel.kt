@@ -6,13 +6,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.naturelle137.grandskat.engine.Config
 import io.github.naturelle137.grandskat.engine.Engine
 import io.github.naturelle137.grandskat.engine.Mode
 import io.github.naturelle137.grandskat.engine.Session
+import io.github.naturelle137.grandskat.game.Cue
+import io.github.naturelle137.grandskat.game.Sound
 import io.github.naturelle137.grandskat.game.Table
+import io.github.naturelle137.grandskat.ui.Scene
 import kotlinx.coroutines.launch
 import java.security.SecureRandom
 
@@ -23,6 +27,7 @@ enum class UpdateCheck { IDLE, RUNNING, UP_TO_DATE, FAILED }
 /** Navigation, settings and the life of the running series. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = Store(app)
+    private val sounds = Sounds(app, viewModelScope)
 
     var settings by mutableStateOf(store.settings)
         private set
@@ -55,6 +60,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val screen get() = stack.last()
 
+    /** The app is on the screen. */
+    private var visible by mutableStateOf(false)
+
     private var seed = 0L
 
     /** The series being set up. */
@@ -62,7 +70,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch { Engine.load(app) }
+        viewModelScope.launch { snapshotFlow(::room).collect(sounds::enter) }
     }
+
+    /** The room heard behind the game, also while its settings are open. */
+    private fun room(): Scene? {
+        val mode = table?.view?.config?.mode
+        return if (visible && settings.sound && settings.room && mode != null) Scene.of(mode) else null
+    }
+
+    private fun play(cue: Cue) {
+        if (visible && settings.sound) sounds.play(cue)
+    }
+
+    fun toggleSound() = change(settings.copy(sound = !settings.sound))
 
     fun open(screen: Screen) {
         if (this.screen == screen) return
@@ -118,6 +139,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun start() {
         sit(next ?: return)
         next = null
+        play(Cue(Sound.SHUFFLE))
     }
 
     /** Continues the saved series; a damaged one is dropped. */
@@ -129,7 +151,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun sit(session: Session) {
         table?.close()
         keep(session.save())
-        table = Table(session, viewModelScope, { settings.speed }, ::keep).also { it.resume() }
+        table = Table(session, viewModelScope, { settings.speed }, ::play, ::keep).also { it.resume() }
         stack = listOf(Screen.HOME, Screen.TABLE)
     }
 
@@ -173,18 +195,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun onForeground() {
+    fun onStart() {
+        visible = true
+        onForeground()
+    }
+
+    private fun onForeground() {
         if (screen == Screen.TABLE) table?.resume()
         if (screen == Screen.SETUP) next?.prepare(next = false)
     }
 
     fun onBackground() {
+        visible = false
         table?.pause()
         Engine.stop()
     }
 
     override fun onCleared() {
         Engine.stop()
+        sounds.close()
         table?.close()
         next?.close()
     }

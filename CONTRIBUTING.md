@@ -69,9 +69,9 @@ If you changed dependencies, run `scripts/notices.py` as well and commit the fil
 | Folder | Content |
 |---|---|
 | `app/` | the Android app: Kotlin and Jetpack Compose |
-| `app/src/main/assets/` | finished pictures, cards and the model for the computer players |
+| `app/src/main/assets/` | finished pictures, cards, sounds and the model for the computer players |
 | `engine/` | the Rust engine: series, scoring, computer players; `android.rs` is the bridge to Kotlin |
-| `art/` | sources of the graphics and the script that draws the cards |
+| `art/` | sources of the graphics and sounds, and the scripts that turn them into assets |
 | `docs/` | origin and licences of everything we did not make ourselves |
 | `scripts/` | tools for the repository |
 
@@ -100,14 +100,14 @@ fix(engine): count Schneider in a lost Grand Hand
 ## Licences
 
 By contributing you agree that your code is licensed under the [EUPL-1.2](LICENSE) and your
-graphics, texts and other content under [CC BY-SA 4.0](LICENSE-ASSETS). You keep your copyright.
+graphics, sounds, texts and other content under [CC BY-SA 4.0](LICENSE-ASSETS). You keep your copyright.
 Please start new code files with `SPDX-License-Identifier: EUPL-1.2` in a comment, and only
 contribute what you made yourself or what one of the licences below allows. Tell us if a picture was
 made with an image generator, and with which one.
 
 ### Allowed third-party licences
 
-List third-party code, libraries, fonts and graphics in [docs/third-party.md](docs/third-party.md)
+List third-party code, libraries, fonts, graphics and sounds in [docs/third-party.md](docs/third-party.md)
 before you add them. These licences are fine (`scripts/notices.py` reads the first list):
 
 - **Code and libraries**: `EUPL-1.2`, `MIT`, `MIT-0`, `Apache-2.0`,

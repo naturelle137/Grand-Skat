@@ -11,6 +11,13 @@ app: [THIRD-PARTY-NOTICES.txt](../app/src/main/assets/THIRD-PARTY-NOTICES.txt).
 | `app/src/main/assets/model/card-play.gcnn` | [Grand-Coach](https://github.com/naturelle137/grand-coach) `assets/models/card-play.gcnn`, revision in `engine/Cargo.toml` | naturelle137 and contributors | CC-BY-SA-4.0 | none |
 | `art/backs/god.svg`, `art/backs/mephisto.svg` | Grand-Coach `assets/cards/*/back.svg` | naturelle137 and contributors | CC-BY-SA-4.0 | none; rendered to WebP for the app |
 | Suit symbols in `art/cards.py` | Grand-Coach `tools/cardgen` | naturelle137 and contributors | CC-BY-SA-4.0 | shapes unchanged, some colours changed; rendered to WebP for the app |
+| `art/sounds/card*.ogg` | [Casino Audio 1.0](https://kenney.nl/assets/casino-audio), copies from <https://github.com/cullumi/trinity> | Kenney Vleugels (Kenney) | CC0-1.0 | none; cut and filtered for the app, slaps mixed with the next |
+| `art/sounds/impactWood_light_*.ogg` | [Impact Sounds 1.0](https://kenney.nl/assets/impact-sounds), copies from <https://github.com/DickyDicky7/TokenTale-The-Elemental-Saga> | Kenney Vleugels (Kenney) | CC0-1.0 | as above |
+| `art/sounds/shuffle-256508.flac` | Freesound 256508 "Riffle Card Shuffle", from [FSD50K](https://zenodo.org/records/4060432) | Kodack | CC0-1.0 | cut; filtered for the app |
+| `art/sounds/shuffle-423767.flac` | Freesound 423767 "Card shuffling", from FSD50K | SomeoneCool14 | CC0-1.0 | cut; filtered for the app |
+| `art/sounds/knock-369710.flac` | Freesound 369710 "Wood Knock", from FSD50K | Mrguff | CC0-1.0 | cut; doubled for the app |
+| `art/sounds/pub-aporee-70581.ogg` | radio aporee, [Volles Wirtshaus Frauenhofer](https://archive.org/details/aporee_61369_70581) | jakob.roth | CC-PDM-1.0 | 65 s from 5:19 on, mono; filtered, evened out and made a loop for the app |
+| `art/sounds/fire-aporee-58876.ogg` | radio aporee, [Spadelsberg, fireplace](https://archive.org/details/aporee_51595_58876) | Hoerma | CC-PDM-1.0 | 65 s from 2:15 on, mono; as above, with a roar from `art/sounds.py` |
 | `app/src/main/res/font/bitter.ttf` | <https://github.com/google/fonts/tree/main/ofl/bitter> | The Bitter Project Authors | OFL-1.1, reserved name "Bitter Pro" | none |
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` | <https://github.com/gradle/gradle> | Gradle, Inc. and contributors | Apache-2.0 | none; not in the APK |
 | `scripts/licences/*.txt` | font, Kotlin and NDK distributions | see files | licence texts | none |

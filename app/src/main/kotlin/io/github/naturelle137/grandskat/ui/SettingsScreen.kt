@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -45,6 +46,31 @@ fun SettingsScreen(settings: Settings, onChange: (Settings) -> Unit, onBack: () 
                     Choice(Deck.entries.map { it to names[it.ordinal] }, settings.deck, { onChange(settings.copy(deck = it)) })
                     Row(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(8.dp)) {
                         for (card in SAMPLE) CardFace(card, Modifier.weight(1f))
+                    }
+                }
+                Panel(Modifier.fillMaxWidth()) {
+                    Toggle(
+                        stringResource(R.string.sound),
+                        stringResource(R.string.sound_hint),
+                        settings.sound,
+                        { onChange(settings.copy(sound = it)) },
+                    )
+                    Rule(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp))
+                    Toggle(
+                        stringResource(R.string.room_sound),
+                        stringResource(R.string.room_sound_hint),
+                        settings.sound && settings.room,
+                        { onChange(settings.copy(room = it)) },
+                        enabled = settings.sound,
+                    )
+                    if (rememberHasVibrator()) {
+                        Rule(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 4.dp))
+                        Toggle(
+                            stringResource(R.string.haptics),
+                            stringResource(R.string.haptics_hint),
+                            settings.haptics,
+                            { onChange(settings.copy(haptics = it)) },
+                        )
                     }
                 }
             }

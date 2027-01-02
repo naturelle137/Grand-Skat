@@ -31,6 +31,8 @@ Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Ger�
 - **Kontra und Re:** an, abschaltbar
 - **Bockrunden:** aus, zuschaltbar
 - **Sprache:** Deutsch, auf Wunsch Englisch
+- **Ton:** Karten, Mischen, Klopfen beim Passen und leiser Raumklang; am Tisch mit einem Tipp stumm
+- **Vibration:** beim Ausspielen und Passen, wenn dein Gerät das kann
 - Länge der Serie, Spieltempo und ob du jede Karte bestätigen möchtest
 
 Ist ein Spiel aussichtslos, kannst du es schenken oder als Alleinspieler aufgeben – wenn dein
@@ -71,7 +73,7 @@ erstellt und nachbearbeitet.
 
 ### Lizenz
 
-Der Code steht unter der [EUPL-1.2](LICENSE), Bilder, Texte und das Modell der Computergegner unter
+Der Code steht unter der [EUPL-1.2](LICENSE), Bilder, Klänge, Texte und das Modell der Computergegner unter
 [CC BY-SA 4.0](LICENSE-ASSETS). Fremde Bestandteile und ihre Lizenzen stehen in
 [docs/third-party.md](docs/third-party.md) und in der App unter „Über die App“.
 
@@ -102,6 +104,9 @@ Android 8 or newer and is deliberately light, so that older devices are fun, too
 - **Bock rounds:** off, can be switched on
 - **Language:** the app starts in German; for English, tap the sliders at the top right of the home
   screen and choose “English” under “Sprache”
+- **Sound:** cards, shuffling, a knock for a pass and the quiet noise of the room; one tap at the
+  table mutes it
+- **Vibration:** when you play a card or pass, if your device can do that
 - Length of the series, pace, and whether you want to confirm every card
 
 If a game is hopeless, you can concede it, or give up as the declarer – if your partner or an
@@ -141,6 +146,6 @@ court cards were made with an image generator (FLUX.2 klein) and retouched.
 
 ### Licence
 
-The code is licensed under the [EUPL-1.2](LICENSE), pictures, texts and the model of the computer
+The code is licensed under the [EUPL-1.2](LICENSE), pictures, sounds, texts and the model of the computer
 players under [CC BY-SA 4.0](LICENSE-ASSETS). Third-party parts and their licences are listed in
 [docs/third-party.md](docs/third-party.md) and in the app under “About”.

@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -226,11 +227,19 @@ fun <T> Choice(
 
 /** Switch with a name and an explanation; the whole row reacts. */
 @Composable
-fun Toggle(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+fun Toggle(
+    title: String,
+    hint: String?,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
     Row(
         modifier
             .fillMaxWidth()
-            .toggleable(checked, role = Role.Switch, onValueChange = onChange)
+            .alpha(if (enabled) 1f else 0.4f)
+            .toggleable(checked, enabled, role = Role.Switch, onValueChange = onChange)
             .padding(vertical = 4.dp),
         Arrangement.spacedBy(12.dp),
         Alignment.CenterVertically,

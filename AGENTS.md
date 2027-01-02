@@ -9,7 +9,10 @@ All other docs: English, for agents, current state only, no more than necessary.
   Mode. Never show algorithm names (Monte Carlo, network, hybrid) in the UI.
 - Never tell the player how Mephisto works: not in the app, not in README or release notes.
 - Greenhorn, Easy: Grand-Coach classic AI. Medium, Hard: Grand-Coach card-play network.
-- Defaults: German, French four-colour deck, Seeger-Fabian, Kontra/Re on, Bock off.
+- Defaults: German, French four-colour deck, Seeger-Fabian, Kontra/Re on, Bock off, sound on.
+- Sound: cards, shuffling, a double knock for "pass", a quiet room only at the table. The room never
+  plays over or stops the music of another app (`Room` in `Sounds.kt`); the short samples may play over
+  it. No VIBRATE permission (`ui/Haptics.kt`).
 - Giving up (`engine/src/concede.rs`) follows ISkO 4.4.1 to 4.4.3. The button is always there on the
   human's turn; never show it, or hint, because a game is lost.
   Opponents offer the human declarer the game once, only if both see no chance; one alone stays silent. Who answers uses only what their seat
@@ -25,11 +28,16 @@ All other docs: English, for agents, current state only, no more than necessary.
   `ModelTest.kt`. After a format change: `UPDATE_FIXTURES=1 cargo test --profile fast --test contract`.
 - Grand-Coach crates are pinned by revision in `engine/Cargo.toml`. Rule errors are fixed there.
 - Opponents think ahead (`Players::prepare`); live waits are bounded in `src/ai.rs`. Keep both.
-- Pictures in `app/src/main/assets` are generated: `art/cards.py`, `art/scene.py`. Edit `art/`, run
-  the script, commit both. Hands of the figures: four fingers each, thumbs behind the cards.
+- Pictures and sounds in `app/src/main/assets` are generated: `art/cards.py`, `art/scene.py`,
+  `art/sounds.py`. Edit `art/`, run the script, commit both. Hands of the figures: four fingers each,
+  thumbs behind the cards.
 
 ## Traps
 - No mipmaps on HARDWARE bitmaps: the renderer of Android 8 aborts.
+- Room loops: `MediaPlayer` has a gap at each turn and `MediaCodec` needs 5 s for a minute of Vorbis on
+  the SM-T580, so they are ADPCM in a static `AudioTrack`. `SoundPool` cuts samples at 1 MB of PCM;
+  its `play` blocks for some milliseconds.
+- To record what the app plays: emulator with `QEMU_AUDIO_DRV=wav QEMU_WAV_PATH=…`.
 - `engine/tests/games.rs` guards that prepared and live opponents decide alike; no wall clock in
   decisions other than the bounded waits.
 - Texts exist twice: `values/` (German) and `values-en/`.

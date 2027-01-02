@@ -1,5 +1,5 @@
-Grand-Skat – licence for graphics, texts and other content
-==========================================================
+Grand-Skat – licence for graphics, sounds, texts and other content
+==================================================================
 
 Copyright (c) 2026-2027 naturelle137 and contributors
 
@@ -7,9 +7,9 @@ Unless stated otherwise in the file itself or in docs/third-party.md, the
 following content is licensed under Creative Commons
 Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
 
-  - app/src/main/assets/   scenes, opponents, cards and the card-play model
+  - app/src/main/assets/   scenes, opponents, cards, sounds and the card-play model
   - app/src/main/res/      graphics and texts
-  - art/                   sources of the graphics
+  - art/                   sources of the graphics and sounds
   - docs/, README.md, CONTRIBUTING.md and other non-code texts
 
 Licence text: https://creativecommons.org/licenses/by-sa/4.0/legalcode

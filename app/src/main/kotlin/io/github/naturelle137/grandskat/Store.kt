@@ -21,6 +21,11 @@ data class Settings(
     val speed: Speed = Speed.NORMAL,
     /** First tap raises a card, the second plays it. */
     val confirmCard: Boolean = false,
+    /** Everything that can be heard; the mute switch. */
+    val sound: Boolean = true,
+    /** The murmur of the room behind the game, only with [sound]. */
+    val room: Boolean = true,
+    val haptics: Boolean = true,
     /** Looks for a new version once a day. */
     val checkUpdates: Boolean = true,
     /** Last choice on the "new game" screen. */
