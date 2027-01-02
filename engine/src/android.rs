@@ -207,8 +207,8 @@ pub extern "system" fn Java_io_github_naturelle137_grandskat_engine_NativeEngine
     guarded(0, || with(session, |s| u8::from(s.next_deal())))
 }
 
-/// `decide(session: Long): String?` – the computer player's action, `null` if
-/// the human is to move. Blocks; the session stays usable meanwhile.
+/// `decide(session: Long): String?` – the computer player's action or an
+/// offer to give up, `null` if the human is to move. Blocks; the session stays usable meanwhile.
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_io_github_naturelle137_grandskat_engine_NativeEngine_decide(
     env: JNIEnv,
@@ -217,7 +217,12 @@ pub extern "system" fn Java_io_github_naturelle137_grandskat_engine_NativeEngine
 ) -> jstring {
     let action = guarded(None, || {
         let snapshot = with(session, |s| s.clone())?;
-        Some(PLAYERS.get()?.decide(&snapshot).map(wire::encode))
+        let players = PLAYERS.get()?;
+        if let Some(offer) = players.offer(&snapshot) {
+            let offer = serde_json::to_string(&offer).ok()?;
+            return Some(Some(format!("offer:{offer}")));
+        }
+        Some(players.decide(&snapshot).map(wire::encode))
     });
     reply(&env, action)
 }

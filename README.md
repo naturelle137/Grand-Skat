@@ -34,7 +34,7 @@ Handys und Tablets ab Android 8 und ist bewusst sparsam, damit auch ältere Ger�
 - Länge der Serie, Spieltempo und ob du jede Karte bestätigen möchtest
 
 Ist ein Spiel aussichtslos, kannst du es schenken oder als Alleinspieler aufgeben – wenn dein
-Mitspieler oder ein Gegner zustimmt.
+Mitspieler oder ein Gegner zustimmt. Sehen beide Gegner keine Chance mehr, schenken sie dir das Spiel.
 
 Eine angefangene Serie wird gespeichert; du kannst jederzeit aufhören und später weiterspielen.
 
@@ -105,7 +105,7 @@ Android 8 or newer and is deliberately light, so that older devices are fun, too
 - Length of the series, pace, and whether you want to confirm every card
 
 If a game is hopeless, you can concede it, or give up as the declarer – if your partner or an
-opponent agrees.
+opponent agrees. If both opponents see no chance, they offer you the game.
 
 A series is saved while you play; stop whenever you like and continue later.
 

@@ -158,6 +158,9 @@
     <string name="give_away">Schenken</string>
     <string name="give_away_question">Das Spiel schenken?</string>
     <string name="give_away_hint">%1$s muss zustimmen.</string>
+    <string name="offer_question">Geschenk annehmen?</string>
+    <string name="offer_hint">%1$s und %2$s geben auf.</string>
+    <string name="offer_schneider">Ein sicherer Schneider zählt mit.</string>
     <string name="give_up">Aufgeben</string>
     <string name="give_up_question">Das Spiel aufgeben?</string>
     <string name="give_up_hint">Ein Gegner muss zustimmen.</string>
@@ -172,6 +175,7 @@
     <string name="say_re">Re!</string>
     <string name="say_no_re">Na gut …</string>
     <string name="say_agree">Na gut, geschenkt!</string>
+    <string name="say_offer">Das schenken wir dir!</string>
     <string name="say_accept">Einverstanden!</string>
     <string name="say_refuse">Nein, da geht noch was!</string>
 

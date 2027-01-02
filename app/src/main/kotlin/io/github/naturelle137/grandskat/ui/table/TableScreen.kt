@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: EUPL-1.2
 package io.github.naturelle137.grandskat.ui.table
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -74,6 +75,12 @@ import io.github.naturelle137.grandskat.ui.contractName
 import io.github.naturelle137.grandskat.ui.playerName
 
 private enum class Sheet { NONE, SCORES, LAST_TRICK }
+
+/**
+ * An offer comes unexpectedly and only once. A tap within this many
+ * milliseconds was meant to hurry the opponents, not to answer.
+ */
+private const val OFFER_REACTION = 500
 
 /** The game itself. */
 @Composable
@@ -168,7 +175,11 @@ fun TableScreen(
                 // The wide panel of the announcement goes above open hands.
                 val above = view.legal.announce.isNotEmpty() && (LEFT..RIGHT).any { !view.open[it].isNullOrEmpty() }
                 val bias = if (above) { if (tablet) -0.62f else -0.95f } else { if (tablet) 0.06f else -0.08f }
-                Prompt(view, raised, table::act, Modifier.align(BiasAlignment(0f, bias)))
+                val answer = { action: String ->
+                    val meant = !view.legal.offer || SystemClock.uptimeMillis() >= table.turnSince + OFFER_REACTION
+                    if (meant) table.act(action)
+                }
+                Prompt(view, raised, answer, Modifier.align(BiasAlignment(0f, bias)))
                 if (conceding) {
                     ConcedeQuestion(view, { conceding = false }, { conceding = false; table.act(Table.CONCEDE) }, Modifier.align(BiasAlignment(0f, bias)))
                 }
@@ -395,6 +406,7 @@ private fun spoken(event: TableEvent, view: TableView): String = when (event.kin
     EventKind.RE -> stringResource(R.string.say_re)
     EventKind.NO_RE -> stringResource(R.string.say_no_re)
     EventKind.AGREE -> stringResource(if (view.declarer == HUMAN) R.string.say_accept else R.string.say_agree)
+    EventKind.OFFER -> stringResource(R.string.say_offer)
     EventKind.REFUSE -> stringResource(R.string.say_refuse)
     else -> "…"
 }

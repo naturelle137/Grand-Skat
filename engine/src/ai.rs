@@ -248,12 +248,7 @@ impl Players {
                 if game.declarer() == Some(seat) {
                     continue;
                 }
-                let known =
-                    sees(session, seat).then(|| World::from_omniscient(&game.omniscient_view()));
-                let trick = game.tricks().len() as u64;
-                let seed = mix(mix(mix(session.seed(), 4), player as u64), trick);
-                let seed = mix(seed, u64::from(session.number()));
-                if concede::agrees(&game.view(seat), human, known, seed) {
+                if self.gives_up(session, player, human, sees(session, seat)) {
                     answer.agreed = Some(player);
                     break;
                 }
@@ -264,6 +259,39 @@ impl Players {
             }
         });
         Some(answer)
+    }
+
+    /// Who of the computer players offers the human declarer the game now and
+    /// what it would count; `None` if one of them still sees a chance. Nobody
+    /// says so then: it would tell the human about the cards.
+    pub fn offer(&self, session: &Session) -> Option<(usize, Stage)> {
+        if !session.can_offer() {
+            return None;
+        }
+        let first = session.current()?;
+        with_max_threads(live_threads(), || {
+            let agree = [first, 3 - first].into_iter().all(|player| {
+                let seat = seat_of(player, session.dealer());
+                // Who sees every card also waits until the game looks lost
+                // without that: the human can still go wrong, and the moment
+                // must not tell what they know.
+                self.gives_up(session, player, seat, false)
+                    && (!sees(session, seat) || self.gives_up(session, player, seat, true))
+            });
+            agree.then(|| (first, concede::sure_stage(session.game())))
+        })
+    }
+
+    /// Whether `player` agrees that the seat `by` gives up the current game,
+    /// judging from its own view or `seeing` every card.
+    fn gives_up(&self, session: &Session, player: usize, by: Seat, seeing: bool) -> bool {
+        let game = session.game();
+        let seat = seat_of(player, session.dealer());
+        let known = seeing.then(|| World::from_omniscient(&game.omniscient_view()));
+        let trick = game.tricks().len() as u64;
+        let seed = mix(mix(mix(session.seed(), 4), player as u64), trick);
+        let seed = mix(seed, u64::from(session.number()));
+        concede::agrees(&game.view(seat), by, known, seed)
     }
 
     fn by_view(&self, level: Level, session: &Session, player: usize) -> Option<Action> {

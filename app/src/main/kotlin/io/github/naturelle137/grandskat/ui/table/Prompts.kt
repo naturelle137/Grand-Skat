@@ -103,6 +103,15 @@ internal fun Prompt(view: TableView, chosen: Set<Int>, act: (String) -> Unit, mo
             SkatButton(stringResource(R.string.no), { act("nokontra") }, Modifier.weight(1f))
             SkatButton(stringResource(R.string.kontra), { act("kontra") }, Modifier.weight(1f), primary = true)
         }
+        legal.offer -> Question(
+            stringResource(R.string.offer_question),
+            stringResource(R.string.offer_hint, playerName(1), playerName(2)) +
+                if (view.contract?.game == GameType.NULL) "" else "\n" + stringResource(R.string.offer_schneider),
+            modifier,
+        ) {
+            SkatButton(stringResource(R.string.no), { act("decline") }, Modifier.weight(1f))
+            SkatButton(stringResource(R.string.hold), { act("accept") }, Modifier.weight(1f), primary = true)
+        }
         legal.reQuestion -> Question(
             stringResource(R.string.re_question),
             view.kontraBy?.let { stringResource(R.string.kontra_by, playerName(it)) },

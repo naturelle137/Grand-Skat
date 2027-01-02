@@ -154,7 +154,7 @@ private fun Outcome(view: TableView, result: Result, contract: Contract, declare
         lineHeight = metrics.heading * 1.35f,
     )
     val augen = if (result.conceded) {
-        stringResource(if (declarer == HUMAN) R.string.given_up else R.string.given_away)
+        stringResource(if (declarer == HUMAN && !result.won) R.string.given_up else R.string.given_away)
     } else if (result.base != null) {
         stringResource(R.string.augen, result.augen, 120 - result.augen)
     } else {
