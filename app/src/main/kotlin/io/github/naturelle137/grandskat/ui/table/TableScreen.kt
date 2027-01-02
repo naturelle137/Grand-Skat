@@ -420,9 +420,12 @@ private fun SpeechBubble(table: Table, player: Int, stage: Stage, language: Lang
     }
 }
 
-/** As it is heard; numbers and games are easier to read the usual way. All voices speak German. */
-private fun words(speech: Speech, language: Language): String? =
-    speech.words?.takeIf { language == Language.GERMAN && speech.event.kind != EventKind.BID && speech.event.kind != EventKind.ANNOUNCE }
+/** As it is heard, or translated; numbers and games are easier to read the usual way. All voices speak German. */
+private fun words(speech: Speech, language: Language): String? = when {
+    language == Language.ENGLISH -> speech.line?.english
+    speech.event.kind == EventKind.BID || speech.event.kind == EventKind.ANNOUNCE -> null
+    else -> speech.line?.text
+}
 
 @Composable
 private fun spoken(event: TableEvent, view: TableView): String = when (event.kind) {

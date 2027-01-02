@@ -66,6 +66,8 @@ def lines(voice):
             key = [game, "hand", "ouvert"] if said == ["ouvert"] and game != "null" else [game, *said]
             yield "-".join(key), [calls[0].rstrip("!") + "".join(me["stages"][s] for s in said) + "!"]
     yield from me["lines"].items()
+    for topic, remarks in me.get("remarks", {}).items():
+        yield topic, [german for german, _ in remarks]
 
 
 def spoken(voice):
@@ -240,7 +242,7 @@ def pick(folder):
                 + 0.3 * take["cut_off"] \
                 + max(0, 2 * abs(late) - 0.5) + 0.3 * max(0, late) \
                 + 50 * max(0, 0.01 - take["likeness"]) \
-                + (take["pause"] / tempo > (0.3 if "," in words else 0.12)) \
+                + (take["pause"] / tempo > (0.5 if re.search("[.!?] ", words) else 0.3 if "," in words else 0.12)) \
                 + ("zwo" in words.lower() and "tsva" in take["plain"])  # It likes to read "zwei".
         best[name] = min(options, key=flaws)
         take = options[best[name]]
@@ -306,6 +308,9 @@ def cut(folder):
                 for name, _ in spoken(voice)}
         mine = {key: [{"text": call.split("|")[0], "millis": jobs[f"{key}-{i}"].result()} for i, call in enumerate(calls)]
                 for key, calls in lines(voice)}
+    for topic, remarks in VOICES[voice].get("remarks", {}).items():
+        for line, (_, english) in zip(mine[topic], remarks):
+            line["english"] = english
     index = json.loads((OUT / "lines.json").read_text()) if (OUT / "lines.json").exists() else {}
     (OUT / "lines.json").write_text(json.dumps(index | {voice: mine}, ensure_ascii=False, separators=(",", ":")) + "\n")
     for old in (OUT / voice).glob("*.ogg"):

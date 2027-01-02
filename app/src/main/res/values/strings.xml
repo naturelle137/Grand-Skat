@@ -118,7 +118,7 @@
     <string name="room_sound">Raumklang</string>
     <string name="room_sound_hint">Leise Geräusche aus Kneipe, Himmel und Hölle.</string>
     <string name="calls">Ansagen</string>
-    <string name="calls_hint">Reizen und Ansagen sind zu hören. Gerda kommt aus Westfalen, Hinnerk aus Hamburg und du aus Frankfurt.</string>
+    <string name="calls_hint">Reizen, Ansagen und Sprüche nach dem Spiel sind zu hören. Gerda kommt aus Westfalen, Hinnerk aus Hamburg und du aus Frankfurt.</string>
     <string name="own_voice">Deine Stimme</string>
     <string name="voice_woman">Frau</string>
     <string name="voice_man">Mann</string>

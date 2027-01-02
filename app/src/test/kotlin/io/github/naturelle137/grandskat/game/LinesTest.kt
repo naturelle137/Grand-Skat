@@ -14,6 +14,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import kotlin.random.Random
 
 class LinesTest {
     private val folder = File("src/main/assets/voices")
@@ -37,6 +38,8 @@ class LinesTest {
     /** Only the computer players are asked and offer; only the human gives up. */
     private val answers = setOf(EventKind.OFFER, EventKind.AGREE, EventKind.REFUSE)
 
+    private val remarks = Topic.entries.map { it.key }
+
     private fun keys(human: Boolean) = buildSet {
         for (bid in bids) add(Lines.key(event(EventKind.BID, bid), null, null, Deck.TOURNAMENT))
         for (deck in Deck.entries) for (contract in contracts) add(Lines.key(event(EventKind.ANNOUNCE), contract, LEFT, deck))
@@ -44,14 +47,17 @@ class LinesTest {
             if (kind == EventKind.BID || kind == EventKind.ANNOUNCE) continue
             if (if (human) kind !in answers else kind != EventKind.CONCEDE) add(Lines.key(event(kind), null, declarer, Deck.TOURNAMENT))
         }
+        if (!human) addAll(remarks)
     }.filterNotNull()
+
+    /** Everything [voice] can say for [key]; the first is random, then it goes round. */
+    private fun all(voice: Voice, key: String) = List(9) { lines.next(voice, key) }
 
     private fun keys(voice: Voice) = keys(human = voice == Voice.MAN || voice == Voice.WOMAN)
 
     @Test
     fun everybodyHasWordsForEverything() {
-        for (voice in Voice.entries) for (key in keys(voice)) {
-            val line = lines.next(voice, key)
+        for (voice in Voice.entries) for (key in keys(voice)) for (line in all(voice, key)) {
             assertNotNull("${voice.folder} has no words for $key", line)
             assertTrue(line!!.file, folder.resolve(line.file).isFile)
             assertTrue("${line.file} lasts ${line.millis} ms", line.millis in 150..2600)
@@ -60,9 +66,28 @@ class LinesTest {
 
     @Test
     fun noFileIsForgotten() {
-        val spoken = Voice.entries.flatMap { voice -> keys(voice).flatMap { key -> List(9) { lines.next(voice, key)?.file } } }.toSet()
+        val spoken = Voice.entries.flatMap { voice -> keys(voice).flatMap { key -> all(voice, key).map { it?.file } } }.toSet()
         val there = folder.walk().filter { it.extension == "ogg" }.map { it.relativeTo(folder).path }.toSet()
         assertEquals(spoken, there)
+    }
+
+    @Test
+    fun remarksAreShortVariedAndTranslated() {
+        for (voice in listOf(Voice.GERDA, Voice.HINNERK)) for (key in remarks) {
+            val said = all(voice, key).filterNotNull()
+            said.zipWithNext { a, b -> assertNotEquals(a.text, b.text) }
+            for (line in said) {
+                assertTrue(line.text, line.text.length <= 40)
+                assertTrue("${line.text} is not translated", line.english.orEmpty().length in 1..46)
+            }
+        }
+    }
+
+    @Test
+    fun aNewEveningBeginsWithOtherWords() {
+        val json = folder.resolve("lines.json").readText()
+        val first = List(40) { Lines(json, Random(it)).next(Voice.GERDA, Topic.GRAND_LOST.key)!!.text }
+        assertTrue(first.toSet().size > 1)
     }
 
     @Test
